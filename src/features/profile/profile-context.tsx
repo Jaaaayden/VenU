@@ -6,14 +6,14 @@ import * as auth from '@/lib/auth';
 import { AVATAR_BUCKET, supabase } from '@/lib/supabase';
 
 import {
-  AVATAR_URL_TTL_S,
-  createLocalStore,
-  createSupabaseStore,
-  saveWithAvatar,
-  setAppLanguageIfCurrent,
-  type AvatarChange,
-  type PendingUpload,
-  type ProfileStore,
+    AVATAR_URL_TTL_S,
+    createLocalStore,
+    createSupabaseStore,
+    saveWithAvatar,
+    setAppLanguageIfCurrent,
+    type AvatarChange,
+    type PendingUpload,
+    type ProfileStore,
 } from './store';
 import type { Profile, ProfileDraft } from './types';
 
@@ -33,8 +33,15 @@ interface ProfileContextValue {
   userId: string | null;
   profile: Profile | null;
   avatarUrl: string | null;
+  /** True when the current session is a guest (no Supabase account, local profile only). */
+  isGuest: boolean;
   /** Re-reads the session and profile; returns the profile (null if none yet). */
   refresh(): Promise<Profile | null>;
+  /**
+   * Creates a local-only guest visitor session. No Supabase call; profile is stored in AsyncStorage.
+   * `firstName` may be empty; the profile shows a generic name. `language` defaults to 'en'.
+   */
+  signInAsGuest(firstName: string, language: string): Promise<void>;
   save(draft: ProfileDraft, avatar: AvatarChange): Promise<Profile>;
   /**
    * Saves only the app language (the language pills); consent and the rest of the profile stay as
@@ -234,9 +241,26 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     goSignedOut();
   }, [goSignedOut]);
 
+  /**
+   * Creates a local-only guest visitor session. Writes a minimal profile to AsyncStorage under
+   * LOCAL_USER_ID — no Supabase call, no username, no password. Volunteers must use a real account.
+   */
+  const signInAsGuest = useCallback(async (firstName: string, language: string) => {
+    // Establish the guest session key — no Supabase call.
+    await auth.signInAsGuest();
+    // Write a minimal visitor profile to AsyncStorage so the app doesn't redirect to onboarding.
+    const localStore = createLocalStore(AsyncStorage);
+    const draft = { ...emptyDraft('visitor', language), firstName: firstName.trim() || 'Guest', appLanguage: language };
+    await localStore.save(auth.LOCAL_USER_ID, draft, null);
+    // Load the session into context (currentUserId → LOCAL_USER_ID → store.get → AsyncStorage).
+    await load(false).catch(() => {});
+  }, [load]);
+
+  const isGuest = userId === auth.LOCAL_USER_ID;
+
   const value = useMemo(
-    () => ({ status, loadError, userId, profile, avatarUrl, refresh, save, saveAppLanguage, deleteAll, signOut }),
-    [status, loadError, userId, profile, avatarUrl, refresh, save, saveAppLanguage, deleteAll, signOut],
+    () => ({ status, loadError, userId, profile, avatarUrl, isGuest, refresh, signInAsGuest, save, saveAppLanguage, deleteAll, signOut }),
+    [status, loadError, userId, profile, avatarUrl, isGuest, refresh, signInAsGuest, save, saveAppLanguage, deleteAll, signOut],
   );
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
 }
