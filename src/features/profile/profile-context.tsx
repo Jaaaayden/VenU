@@ -2,9 +2,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
+import { deleteAccount, forgetDeletedAccount } from '@/lib/account';
 import * as auth from '@/lib/auth';
+import { onBeforeSignOut } from '@/lib/before-sign-out';
 import { AVATAR_BUCKET, supabase } from '@/lib/supabase';
 
+import { carryOverDeviceSettings } from './device-settings';
+import { createSettingsSync } from './settings-sync';
 import {
   AVATAR_URL_TTL_S,
   createLocalStore,
@@ -15,8 +19,7 @@ import {
   type PendingUpload,
   type ProfileStore,
 } from './store';
-import type { Profile, ProfileDraft } from './types';
-import { emptyDraft } from './types';
+import { emptyDraft, type Profile, type ProfileDraft, type ProfileSettings } from './types';
 
 const store: ProfileStore = supabase
   ? createSupabaseStore(supabase, AVATAR_BUCKET)
@@ -24,6 +27,23 @@ const store: ProfileStore = supabase
 
 /** Always a local store — used for guest sessions even when Supabase is configured. */
 const localStore: ProfileStore = createLocalStore(AsyncStorage);
+
+/** A guest's id (and local mode's one user's): either way the profile lives on this device. */
+const isGuestId = (userId: string | null) => userId === auth.LOCAL_USER_ID;
+
+/** The store a user's profile lives in: a guest's stays on this device. */
+function storeFor(userId: string | null): ProfileStore {
+  return isGuestId(userId) ? localStore : store;
+}
+
+// Settings saved on their own (one app, one provider, like `store`). The provider plugs in what a
+// landed or refused save does to the screen. A guest's go to the local store, like the rest of it.
+const syncHandlers: { saved(p: Profile): void; rejected(): void } = { saved: () => {}, rejected: () => {} };
+const sync = createSettingsSync({
+  save: (uid, settings) => storeFor(uid).saveSettings(uid, settings),
+  onSaved: p => syncHandlers.saved(p),
+  onRejected: () => syncHandlers.rejected(),
+});
 
 /** `error`: couldn't load (e.g. offline); the saved session is kept and `refresh()` retries. */
 type Status = 'loading' | 'signedOut' | 'ready' | 'error';
@@ -52,8 +72,23 @@ interface ProfileContextValue {
    * they are. Resolves null when another account signed in while it saved (that session wins).
    */
   saveAppLanguage(code: string): Promise<Profile | null>;
-  /** Deletes the profile and photos, then signs out (one step, so no screen sees "signed in, no profile"). */
-  deleteAll(): Promise<void>;
+  /**
+   * Changes settings that save on their own (Free / Busy / Off, notification switches): shows at once,
+   * saves in the background and retries offline (settings-sync.ts), e.g. saveSettings({ availability: 'busy' }).
+   */
+  saveSettings(settings: Partial<ProfileSettings>): void;
+  /**
+   * Re-reads the profile without a loading or error screen, e.g. to see `verified` once LA28 sets it.
+   * Keeps the photo URL when the photo hasn't changed.
+   */
+  recheck(): Promise<void>;
+  /**
+   * Deletes the account: its sign-in, profile and photos (the delete-account Edge Function), then
+   * forgets it on this device (one step, so no screen sees "signed in, no profile"). Resolves
+   * 'account', or 'dataOnly' when the function isn't deployed yet: the profile and photos are gone
+   * but the sign-in remains, and the screen says so.
+   */
+  deleteAll(): Promise<'account' | 'dataOnly'>;
   signOut(): Promise<void>;
 }
 
@@ -63,22 +98,22 @@ interface Session {
   userId: string | null;
   profile: Profile | null;
   avatarUrl: string | null;
+  /** Signed in with "Continue as Guest" (local mode's own sign-in shares the id, so it's asked separately). */
+  guest: boolean;
 }
 
-const SIGNED_OUT: Session = { userId: null, profile: null, avatarUrl: null };
+const SIGNED_OUT: Session = { userId: null, profile: null, avatarUrl: null, guest: false };
 
 /** The one place a stored photo path becomes a displayable URL. */
-function urlFor(p: Profile | null, isGuest = false): Promise<string | null> {
-  if (!p?.avatarPath) return Promise.resolve(null);
-  return (isGuest ? localStore : store).avatarUrl(p.avatarPath);
+function urlFor(p: Profile | null): Promise<string | null> {
+  return p?.avatarPath ? storeFor(p.id).avatarUrl(p.avatarPath) : Promise.resolve(null);
 }
 
 async function loadSession(): Promise<Session> {
   const userId = await auth.currentUserId();
-  const isGuest = userId === auth.LOCAL_USER_ID;
-  const activeStore = isGuest ? localStore : store;
-  const profile = userId ? await activeStore.get(userId) : null;
-  return { userId, profile, avatarUrl: await urlFor(profile, isGuest) };
+  const profile = userId ? await storeFor(userId).get(userId) : null;
+  const guest = isGuestId(userId) && (await auth.isGuestSession());
+  return { userId, profile, avatarUrl: await urlFor(profile), guest };
 }
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
@@ -87,6 +122,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const [userId, setUserId] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [isGuest, setIsGuest] = useState(false);
 
   // Uploads kept after network-failed saves, reused by the next retry (see saveWithAvatar).
   const pendingUploads = useRef<PendingUpload[]>([]);
@@ -97,6 +133,8 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   // Bumped by every load and every sign-out, so a slow load that finishes after something newer
   // happened (a sign-out, a sign-in, another load) is discarded instead of overwriting it.
   const generation = useRef(0);
+  // The photo path on screen, for recheck() to tell whether the URL needs signing again.
+  const avatarPathRef = useRef<string | null>(null);
 
   const setSignedUrl = useCallback((url: string | null) => {
     signedAt.current = url ? Date.now() : 0;
@@ -109,9 +147,13 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       // Kept uploads belong to one account; never carry them into another session.
       if (s.userId !== userIdRef.current) pendingUploads.current = [];
       userIdRef.current = s.userId;
+      // Another account (or signed out) drops unsaved settings; the same account keeps them on top.
+      sync.setUser(s.userId);
+      avatarPathRef.current = s.profile?.avatarPath ?? null;
       setUserId(s.userId);
-      setProfile(s.profile);
+      setProfile(sync.overlay(s.profile));
       setSignedUrl(s.avatarUrl);
+      setIsGuest(s.guest);
       setStatus(s.userId ? 'ready' : 'signedOut');
       setLoadError(null);
     },
@@ -123,6 +165,16 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     applySession(SIGNED_OUT);
   }, [applySession]);
 
+  const saveSettings = useCallback(
+    (settings: Partial<ProfileSettings>) => {
+      const uid = userIdRef.current;
+      if (!uid) return;
+      setProfile(p => (p && p.id === uid ? { ...p, ...settings } : p));
+      sync.change(settings);
+    },
+    [],
+  );
+
   /**
    * Loads the session and applies it, unless something newer happened meanwhile.
    * `quiet` (background reloads: another tab, after a failed delete) keeps the current screen
@@ -133,7 +185,21 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       const mine = ++generation.current;
       try {
         const s = await loadSession();
-        if (mine === generation.current) applySession(s);
+        if (mine === generation.current) {
+          applySession(s);
+          // Settings saved on this device before they moved to the profile come along once
+          // (compared with what's on screen, so an unsaved change here wins).
+          const loaded = sync.overlay(s.profile);
+          if (loaded) {
+            void carryOverDeviceSettings(loaded, {
+              storage: AsyncStorage,
+              save: saveSettings,
+              idle: () => sync.idle(),
+              pending: () => sync.pending(),
+              isCurrent: () => userIdRef.current === loaded.id,
+            });
+          }
+        }
         return s.profile;
       } catch (e) {
         if (!quiet && mine === generation.current) {
@@ -143,10 +209,18 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
         throw e;
       }
     },
-    [applySession],
+    [applySession, saveSettings],
   );
 
   const refresh = useCallback(() => load(false), [load]);
+
+  // A settings save that lands updates only the settings on screen, so it can't undo a profile form
+  // save or photo change made meanwhile. One the server refused: show what's stored.
+  useEffect(() => {
+    syncHandlers.saved = saved =>
+      setProfile(p => (p && p.id === saved.id ? { ...p, availability: saved.availability, notificationPrefs: saved.notificationPrefs } : p));
+    syncHandlers.rejected = () => void load(true).catch(() => {});
+  }, [load]);
 
   // Startup load. A failure (e.g. offline) is 'error', not 'signedOut', so a saved session isn't thrown away.
   useEffect(() => {
@@ -178,7 +252,8 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   // (signing failed, e.g. a blip right after saving), retry soon instead of waiting an hour.
   const avatarPath = profile?.avatarPath ?? null;
   useEffect(() => {
-    if (!supabase || !avatarPath) return;
+    // A guest's photo is stored on this device: its URL never expires.
+    if (!supabase || !avatarPath || isGuestId(userId)) return;
     const refreshAfterMs = (AVATAR_URL_TTL_S - 5 * 60) * 1000;
     // `alive` drops a re-sign that finishes after the photo changed, so it can't overwrite the new URL.
     let alive = true;
@@ -196,17 +271,20 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       retries.forEach(clearTimeout);
       sub.remove();
     };
-  }, [avatarPath, setSignedUrl]);
+  }, [avatarPath, userId, setSignedUrl]);
 
   const save = useCallback(
     async (draft: ProfileDraft, avatar: AvatarChange) => {
       if (!userId) throw new Error('Not signed in');
-      const activeStore = userId === auth.LOCAL_USER_ID ? localStore : store;
-      const saved = await saveWithAvatar(activeStore, userId, draft, avatar, profile, pendingUploads);
+      const saved = await saveWithAvatar(storeFor(userId), userId, draft, avatar, profile, pendingUploads);
+      // Someone else signed in (another tab) while this saved: that session wins; don't show A's
+      // saved profile under B's session.
       if (userIdRef.current !== userId) return saved;
-      generation.current += 1;
-      if (saved.avatarPath !== (profile?.avatarPath ?? null)) setSignedUrl(await urlFor(saved, userId === auth.LOCAL_USER_ID));
-      setProfile(saved);
+      generation.current += 1; // a same-user reload that started before this save mustn't put the old profile back
+      // Same photo: keep the current URL (no extra round trip, no re-download).
+      if (saved.avatarPath !== (profile?.avatarPath ?? null)) setSignedUrl(await urlFor(saved));
+      avatarPathRef.current = saved.avatarPath;
+      setProfile(sync.overlay(saved));
       return saved;
     },
     [userId, profile, setSignedUrl],
@@ -215,28 +293,67 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const saveAppLanguage = useCallback(
     async (code: string) => {
       if (!userId) throw new Error('Not signed in');
-      const activeStore = userId === auth.LOCAL_USER_ID ? localStore : store;
-      const saved = await setAppLanguageIfCurrent(activeStore, userId, code, () => userIdRef.current);
+      const saved = await setAppLanguageIfCurrent(storeFor(userId), userId, code, () => userIdRef.current);
       if (!saved) return null;
       generation.current += 1;
-      setProfile(saved);
+      setProfile(sync.overlay(saved));
       return saved;
     },
     [userId],
   );
 
-  const deleteAll = useCallback(async () => {
-    if (!userId) return;
+  const recheck = useCallback(async () => {
+    const uid = userIdRef.current;
+    if (!uid) return;
+    const mine = generation.current;
+    const fresh = await storeFor(uid).get(uid);
+    // Something newer happened (a load, a save, a sign-out): that wins.
+    if (!fresh || mine !== generation.current || userIdRef.current !== uid) return;
+    if (fresh.avatarPath !== avatarPathRef.current) {
+      const url = await urlFor(fresh);
+      if (mine !== generation.current || userIdRef.current !== uid) return;
+      setSignedUrl(url);
+    }
+    avatarPathRef.current = fresh.avatarPath;
+    // Settings stay as shown: a settings save may have landed while this read was out.
+    setProfile(p => (p && p.id === uid ? { ...fresh, availability: p.availability, notificationPrefs: p.notificationPrefs } : p));
+  }, [setSignedUrl]);
+
+  // An offline settings save tries again on returning to the app, and gets a last go before sign-out
+  // (while the session still allows it; sign-out waits a few seconds at most).
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', state => {
+      if (state === 'active') void sync.retry();
+    });
+    const off = onBeforeSignOut(() => sync.idle());
+    return () => {
+      sub.remove();
+      off();
+    };
+  }, []);
+
+  const deleteAll = useCallback(async (): Promise<'account' | 'dataOnly'> => {
+    if (!userId) return 'account';
+    // Any kept upload is in the folder this sweeps, so it can't be reused afterwards either way.
     pendingUploads.current = [];
-    const activeStore = userId === auth.LOCAL_USER_ID ? localStore : store;
+    let outcome: Awaited<ReturnType<typeof deleteAccount>>;
     try {
-      await activeStore.deleteAll(userId);
+      // A guest has no account on the server: clearing this device's copy is the whole job.
+      outcome = isGuestId(userId) ? 'local' : await deleteAccount();
+      // Not deployed yet (or local mode, or a guest): delete what the app can reach itself.
+      if (outcome !== 'deleted') await storeFor(userId).deleteAll(userId);
     } catch (e) {
+      // Part of it may be gone (e.g. the photo). Show what's actually there now, quietly, so the
+      // Profile screen stays up to report the failure even if this reload fails too.
       await load(true).catch(() => {});
       throw e;
     }
-    await auth.signOut().catch(() => {});
+    // The data is gone; a sign-out hiccup mustn't leave a signed-in user with no profile. A deleted
+    // account's server session went with it, so only this device's copy is dropped.
+    if (outcome === 'deleted') await forgetDeletedAccount();
+    else await auth.signOut().catch(() => {});
     goSignedOut();
+    return outcome === 'notDeployed' ? 'dataOnly' : 'account';
   }, [userId, load, goSignedOut]);
 
   const signOut = useCallback(async () => {
@@ -255,11 +372,9 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     await load(false).catch(() => {});
   }, [load]);
 
-  const isGuest = userId === auth.LOCAL_USER_ID;
-
   const value = useMemo(
-    () => ({ status, loadError, userId, profile, avatarUrl, isGuest, refresh, signInAsGuest, save, saveAppLanguage, deleteAll, signOut }),
-    [status, loadError, userId, profile, avatarUrl, isGuest, refresh, signInAsGuest, save, saveAppLanguage, deleteAll, signOut],
+    () => ({ status, loadError, userId, profile, avatarUrl, isGuest, refresh, signInAsGuest, save, saveAppLanguage, saveSettings, recheck, deleteAll, signOut }),
+    [status, loadError, userId, profile, avatarUrl, isGuest, refresh, signInAsGuest, save, saveAppLanguage, saveSettings, recheck, deleteAll, signOut],
   );
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
 }

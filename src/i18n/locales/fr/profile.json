@@ -1,237 +1,241 @@
-﻿{
-    "tab":  {
-                "title":  "Profil",
-                "visitor":  "Visiteur",
-                "volunteer":  "BÃ©nÃ©vole",
-                "verified":  "âœ“ VÃ©rifiÃ© LA28",
-                "unverified":  "Non vÃ©rifiÃ©",
-                "sharedVisitor":  "Ce que voit votre accompagnant",
-                "sharedVolunteer":  "Ce que voient les visiteurs",
-                "account":  "Compte",
-                "support":  "Assistance",
-                "editProfile":  "Modifier le profil",
-                "notifications":  "Notifications",
-                "privacy":  "ConfidentialitÃ© et donnÃ©es",
-                "help":  "Aide et avis",
-                "terms":  "Conditions d\u0027utilisation",
-                "signOutFailed":  "Impossible de se dÃ©connecter. {{reason}}",
-                "deleteWarning":  "Votre profil et votre photo seront supprimÃ©s dÃ©finitivement. Vous pourrez en crÃ©er un nouveau plus tard.",
-                "deleteFailed":  "Impossible de supprimer toutes vos donnÃ©es. {{reason}}",
-                "deleteData":  "Supprimer mes donnÃ©es",
-                "guest":  "Invité",
-                "guestNote":  "Vous naviguez en tant qu\u0027invité. Vos informations sont stockées uniquement sur cet appareil."
-            },
-    "edit":  {
-                 "title":  "Modifier le profil",
-                 "subtitle":  "Les changements s\u0027appliquent Ã  votre prochaine demande d\u0027aide.",
-                 "submit":  "Enregistrer",
-                 "discardTitle":  "Quitter sans enregistrer ? Vos modifications seront perdues.",
-                 "keepEditing":  "Continuer Ã  modifier",
-                 "discard":  "Annuler les modifications"
-             },
-    "form":  {
-                 "aboutYou":  "Ã€ propos de vous",
-                 "firstName":  "PrÃ©nom",
-                 "firstNamePlaceholderVisitor":  "p. ex. Rosa",
-                 "firstNamePlaceholderVolunteer":  "p. ex. Daniel",
-                 "firstNameHint":  "Seul votre prÃ©nom est visible par les personnes que vous rencontrez.",
-                 "languagesVisitor":  "Langues que vous parlez",
-                 "languagesVolunteer":  "Langues que vous parlez couramment",
-                 "accessNeeds":  "Quelque chose Ã  nous signaler ?",
-                 "accessNeedsLabel":  "Besoins d\u0027accessibilitÃ©",
-                 "otherNeedsPlaceholder":  "p. ex. J\u0027ai un chien d\u0027assistance",
-                 "otherNeedsLabel":  "Autres besoins d\u0027accessibilitÃ©",
-                 "communication":  "Comment prÃ©fÃ©rez-vous communiquer ?",
-                 "communicationHint":  "Votre accompagnant le voit avant de vous rejoindre.",
-                 "communicationLabel":  "Communication",
-                 "helperPref":  "Je prÃ©fÃ¨re Ãªtre aidÃ© par",
-                 "gender":  "Genre",
-                 "age":  "Ã‚ge",
-                 "helperGenderLabel":  "Genre de l\u0027accompagnant",
-                 "helperAgeLabel":  "Ã‚ge de l\u0027accompagnant",
-                 "training":  "Formation",
-                 "trainingHint":  "LA28 les vÃ©rifie lors de votre validation.",
-                 "yourGender":  "Votre genre",
-                 "yourGenderHint":  "UtilisÃ© seulement si un visiteur demande une femme ou un homme. Jamais affichÃ©.",
-                 "yourAge":  "Votre tranche d\u0027Ã¢ge",
-                 "yourAgeHint":  "Uniquement pour la mise en relation, jamais affichÃ©e.",
-                 "privacyAgree":  "J\u0027accepte que VenU utilise mes informations comme dÃ©crit dans la \u003ca\u003epolitique de confidentialitÃ©\u003c/a\u003e.",
-                 "privacyAgreeLabel":  "J\u0027accepte que VenU utilise mes informations comme dÃ©crit dans la politique de confidentialitÃ©",
-                 "fixAbove":  "Certaines rÃ©ponses ci-dessus sont Ã  corriger (en rouge)."
-             },
-    "validate":  {
-                     "firstName":  "Ajoutez votre prÃ©nom.",
-                     "tooLong":  "Utilisez {{max}} caractÃ¨res maximum.",
-                     "noLanguage":  "Ajoutez au moins une langue.",
-                     "mainLanguage":  "Choisissez votre langue principale.",
-                     "otherNote":  "Dites-nous en quelques mots ce dont vous avez besoin.",
-                     "pickOne":  "Choisissez une option (ou Â« Je prÃ©fÃ¨re ne pas rÃ©pondre Â»).",
-                     "privacy":  "Acceptez la politique de confidentialitÃ© pour continuer."
-                 },
-    "options":  {
-                    "accessNeeds":  {
-                                        "wheelchair":  "En fauteuil roulant",
-                                        "hard_of_hearing":  "Malentendant",
-                                        "low_vision":  "Malvoyant",
-                                        "walking_aid":  "Aide Ã  la marche",
-                                        "other":  "Autre"
-                                    },
-                    "communication":  {
-                                          "speaking":  "Ã€ l\u0027oral",
-                                          "text":  "Texte / Ã©crit",
-                                          "sign_language":  "Langue des signes"
-                                      },
-                    "helperGender":  {
-                                         "none":  "Pas de prÃ©fÃ©rence",
-                                         "man":  "Homme",
-                                         "woman":  "Femme"
-                                     },
-                    "helperAge":  {
-                                      "any":  "Tout Ã¢ge",
-                                      "under_40":  "Moins de 40 ans",
-                                      "40_plus":  "40 ans et +"
-                                  },
-                    "training":  {
-                                     "wheelchair":  "FormÃ© au fauteuil roulant",
-                                     "asl":  "ASL",
-                                     "first_aid":  "Premiers secours",
-                                     "sighted_guide":  "Guide pour malvoyants",
-                                     "mental_health":  "Premiers secours en santÃ© mentale"
-                                 },
-                    "gender":  {
-                                   "woman":  "Femme",
-                                   "man":  "Homme",
-                                   "nonbinary":  "Non binaire",
-                                   "prefer_not":  "Je prÃ©fÃ¨re ne pas rÃ©pondre"
-                               },
-                    "ageBand":  {
-                                    "under_40":  "Moins de 40 ans",
-                                    "40_plus":  "40 ans et +",
-                                    "prefer_not":  "Je prÃ©fÃ¨re ne pas rÃ©pondre"
-                                }
-                },
-    "summary":  {
-                    "speaks":  "Parle {{languages}}",
-                    "listSeparator":  ", ",
-                    "otherNeeds":  "Autres besoins (voir la note)",
-                    "prefers":  {
-                                    "speaking":  "PrÃ©fÃ¨re l\u0027oral",
-                                    "text":  "PrÃ©fÃ¨re le texte / l\u0027Ã©crit",
-                                    "sign_language":  "PrÃ©fÃ¨re la langue des signes"
-                                }
-                },
-    "languageNames":  {
-                          "en":  "anglais",
-                          "es":  "espagnol",
-                          "zh":  "chinois",
-                          "ko":  "corÃ©en",
-                          "tl":  "tagalog",
-                          "vi":  "vietnamien",
-                          "hy":  "armÃ©nien",
-                          "fa":  "persan",
-                          "ja":  "japonais",
-                          "ru":  "russe",
-                          "ar":  "arabe",
-                          "fr":  "franÃ§ais",
-                          "pt":  "portugais",
-                          "de":  "allemand",
-                          "it":  "italien",
-                          "hi":  "hindi",
-                          "pa":  "pendjabi",
-                          "th":  "thaÃ¯",
-                          "km":  "khmer",
-                          "he":  "hÃ©breu",
-                          "ase":  "langue des signes amÃ©ricaine"
-                      },
-    "privacy":  {
-                    "title":  "Votre vie privÃ©e",
-                    "summary":  "Nous ne demandons que ce qu\u0027il faut pour trouver la bonne personne pour vous aider, et vous pouvez le modifier ou le supprimer Ã  tout moment.",
-                    "englishNotice":  "Cette politique est affichÃ©e en anglais.",
-                    "version":  "Version {{version}}. Brouillon Ã  relire par l\u0027Ã©quipe.",
-                    "sections":  {
-                                     "collect":  "Ce que nous collectons",
-                                     "why":  "Pourquoi nous le collectons",
-                                     "who":  "Qui le voit",
-                                     "where":  "OÃ¹ c\u0027est stockÃ©",
-                                     "keep":  "Combien de temps nous le gardons",
-                                     "choices":  "Vos choix"
-                                 }
-                },
-    "terms":  {
-                  "title":  "Conditions d\u0027utilisation",
-                  "subtitle":  "La version courte des rÃ¨gles d\u0027utilisation de VenU.",
-                  "englishNotice":  "Ces conditions sont affichÃ©es en anglais.",
-                  "privacyLink":  "L\u0027usage de vos informations est dÃ©crit dans la \u003ca\u003epolitique de confidentialitÃ©\u003c/a\u003e.",
-                  "version":  "Version {{version}}. Brouillon Ã  relire par l\u0027Ã©quipe.",
-                  "sections":  {
-                                   "what":  "Ce qu\u0027est VenU",
-                                   "emergencies":  "Pas pour les urgences",
-                                   "kind":  "Soyez bienveillant et honnÃªte",
-                                   "remove":  "Ce que nous pouvons supprimer",
-                                   "guarantees":  "Aucune garantie"
-                               }
-              },
-    "help":  {
-                 "title":  "Aide et avis",
-                 "subtitle":  "Les rÃ©ponses aux questions frÃ©quentes, et un moyen de nous dire quoi corriger.",
-                 "commonQuestions":  "Questions frÃ©quentes",
-                 "faq":  {
-                             "matching":  {
-                                              "q":  "Comment se fait la mise en relation ?",
-                                              "a":  "Quand vous demandez de l\u0027aide, nous cherchons un bÃ©nÃ©vole prÃ¨s de vous sur le site, qui parle votre langue et a la formation adaptÃ©e Ã  vos besoins, p. ex. un bÃ©nÃ©vole formÃ© au fauteuil roulant qui parle espagnol."
-                                          },
-                             "volunteers":  {
-                                                "q":  "En quoi les bÃ©nÃ©voles peuvent-ils aider ?",
-                                                "a":  "Trouver votre place, une porte, des toilettes ou un ascenseur, vous orienter sur le site et traduire. Ils ne peuvent pas donner de soins mÃ©dicaux."
-                                            },
-                             "emergency":  {
-                                               "q":  "Et en cas d\u0027urgence ?",
-                                               "a":  "Appelez le 911 ou prÃ©venez le membre du personnel le plus proche. Les bÃ©nÃ©voles VenU ne sont pas des secouristes."
-                                           },
-                             "languages":  {
-                                               "q":  "Quelles langues sont proposÃ©es ?",
-                                               "a":  "Vous pouvez choisir parmi 21 langues, dont l\u0027ASL. Ajoutez toutes vos langues dans Modifier le profil pour que nous trouvions plus d\u0027accompagnants."
-                                           },
-                             "privacy":  {
-                                             "q":  "Qui voit mes informations ?",
-                                             "a":  "Seulement la personne qui vous aide, et seulement pendant l\u0027aide : votre prÃ©nom, votre photo, vos langues et les besoins que vous avez choisi de partager. Voir ConfidentialitÃ© et donnÃ©es pour le reste."
-                                         },
-                             "report":  {
-                                            "q":  "Comment signaler un problÃ¨me d\u0027Ã©quipement ?",
-                                            "a":  "Dans l\u0027onglet Site, touchez l\u0027Ã©quipement (p. ex. un ascenseur ou des toilettes), puis Ajouter votre signalement. Tous ceux qui ouvrent cet Ã©quipement le verront."
-                                        }
-                         },
-                 "sendFeedback":  "Envoyer un avis",
-                 "feedbackHint":  "Quelque chose de confus, cassÃ© ou manquant ? Dites-le-nous.",
-                 "thanksTitle":  "Merci !",
-                 "thanksBody":  "Nous lisons chaque message et nous en servons pour amÃ©liorer VenU.",
-                 "sendMore":  "Envoyer un autre avis",
-                 "placeholder":  "p. ex. La carte Ã©tait difficile Ã  lire au soleil",
-                 "feedbackLabel":  "Votre avis",
-                 "send":  "Envoyer l\u0027avis",
-                 "empty":  "Ã‰crivez d\u0027abord quelques mots."
-             },
-    "notifications":  {
-                          "title":  "Notifications",
-                          "subtitle":  "Choisissez ce que VenU vous signale.",
-                          "note":  "Les alertes arriveront une fois les notifications configurÃ©es pour VenU.",
-                          "options":  {
-                                          "volunteer":  {
-                                                            "label":  "Nouvelles du bÃ©nÃ©vole",
-                                                            "hint":  "p. ex. Daniel a acceptÃ© et arrive"
-                                                        },
-                                          "chat":  {
-                                                       "label":  "Messages du chat",
-                                                       "hint":  "Nouveaux messages de votre accompagnant ou du visiteur"
-                                                   },
-                                          "venue":  {
-                                                        "label":  "Alertes du site",
-                                                        "hint":  "p. ex. La porte C du SoFi Stadium est fermÃ©e"
-                                                    },
-                                          "reports":  {
-                                                          "label":  "RÃ©ponses aux signalements",
-                                                          "hint":  "Quand le personnel rÃ©pond Ã  un signalement"
-                                                      }
-                                      }
-                      }
+{
+  "tab": {
+    "title": "Profil",
+    "visitor": "Visiteur",
+    "volunteer": "Bénévole",
+    "verified": "✓ Vérifié LA28",
+    "unverified": "Non vérifié",
+    "sharedVisitor": "Ce que voit votre accompagnant",
+    "sharedVolunteer": "Ce que voient les visiteurs",
+    "account": "Compte",
+    "support": "Assistance",
+    "editProfile": "Modifier le profil",
+    "notifications": "Notifications",
+    "privacy": "Confidentialité et données",
+    "help": "Aide et avis",
+    "terms": "Conditions d'utilisation",
+    "signOutFailed": "Impossible de se déconnecter. {{reason}}",
+    "deleteWarning": "Votre compte, votre profil et votre photo seront supprimés définitivement. Vous ne pourrez plus vous connecter avec ce compte.",
+    "deleteFailed": "Impossible de supprimer toutes vos données. {{reason}}",
+    "deleteData": "Supprimer mes données",
+    "guest": "Invité",
+    "guestNote": "Vous naviguez en tant qu'invité. Vos informations sont stockées uniquement sur cet appareil."
+  },
+  "edit": {
+    "title": "Modifier le profil",
+    "subtitle": "Les changements s'appliquent à votre prochaine demande d'aide.",
+    "subtitleVolunteer": "Les visiteurs verront ces changements la prochaine fois que vous aiderez.",
+    "submit": "Enregistrer",
+    "discardTitle": "Quitter sans enregistrer ? Vos modifications seront perdues.",
+    "keepEditing": "Continuer à modifier",
+    "discard": "Annuler les modifications"
+  },
+  "form": {
+    "aboutYou": "À propos de vous",
+    "firstName": "Prénom",
+    "firstNamePlaceholderVisitor": "p. ex. Rosa",
+    "firstNamePlaceholderVolunteer": "p. ex. Daniel",
+    "firstNameHint": "Seul votre prénom est visible par les personnes que vous rencontrez.",
+    "languagesVisitor": "Langues que vous parlez",
+    "languagesVolunteer": "Langues que vous parlez couramment",
+    "accessNeeds": "Quelque chose à nous signaler ?",
+    "accessNeedsLabel": "Besoins d'accessibilité",
+    "otherNeedsPlaceholder": "p. ex. J'ai un chien d'assistance",
+    "otherNeedsLabel": "Autres besoins d'accessibilité",
+    "communication": "Comment préférez-vous communiquer ?",
+    "communicationHint": "Votre accompagnant le voit avant de vous rejoindre.",
+    "communicationLabel": "Communication",
+    "helperPref": "Je préfère être aidé par",
+    "gender": "Genre",
+    "age": "Âge",
+    "helperGenderLabel": "Genre de l'accompagnant",
+    "helperAgeLabel": "Âge de l'accompagnant",
+    "training": "Formation",
+    "trainingHint": "LA28 les vérifie lors de votre validation.",
+    "yourGender": "Votre genre",
+    "yourGenderHint": "Utilisé seulement si un visiteur demande une femme ou un homme. Jamais affiché.",
+    "yourAge": "Votre tranche d'âge",
+    "yourAgeHint": "Uniquement pour la mise en relation, jamais affichée.",
+    "privacyAgree": "J'accepte que VenU utilise mes informations comme décrit dans la <a>politique de confidentialité</a>.",
+    "privacyAgreeLabel": "J'accepte que VenU utilise mes informations comme décrit dans la politique de confidentialité",
+    "fixAbove": "Certaines réponses ci-dessus sont à corriger (en rouge)."
+  },
+  "validate": {
+    "firstName": "Ajoutez votre prénom.",
+    "tooLong": "Utilisez {{max}} caractères maximum.",
+    "noLanguage": "Ajoutez au moins une langue.",
+    "mainLanguage": "Choisissez votre langue principale.",
+    "otherNote": "Dites-nous en quelques mots ce dont vous avez besoin.",
+    "pickOne": "Choisissez une option (ou « Je préfère ne pas répondre »).",
+    "privacy": "Acceptez la politique de confidentialité pour continuer."
+  },
+  "options": {
+    "accessNeeds": {
+      "wheelchair": "En fauteuil roulant",
+      "hard_of_hearing": "Malentendant",
+      "low_vision": "Malvoyant",
+      "walking_aid": "Aide à la marche",
+      "other": "Autre"
+    },
+    "communication": {
+      "speaking": "À l'oral",
+      "text": "Texte / écrit",
+      "sign_language": "Langue des signes"
+    },
+    "helperGender": {
+      "none": "Pas de préférence",
+      "man": "Homme",
+      "woman": "Femme"
+    },
+    "helperAge": {
+      "any": "Tout âge",
+      "under_40": "Moins de 40 ans",
+      "40_plus": "40 ans et +"
+    },
+    "training": {
+      "wheelchair": "Formé au fauteuil roulant",
+      "asl": "ASL",
+      "first_aid": "Premiers secours",
+      "sighted_guide": "Guide pour malvoyants",
+      "mental_health": "Premiers secours en santé mentale"
+    },
+    "gender": {
+      "woman": "Femme",
+      "man": "Homme",
+      "nonbinary": "Non binaire",
+      "prefer_not": "Je préfère ne pas répondre"
+    },
+    "ageBand": {
+      "under_40": "Moins de 40 ans",
+      "40_plus": "40 ans et +",
+      "prefer_not": "Je préfère ne pas répondre"
+    }
+  },
+  "summary": {
+    "speaks": "Parle {{languages}}",
+    "listSeparator": ", ",
+    "otherNeeds": "Autres besoins (voir la note)",
+    "prefers": {
+      "speaking": "Préfère l'oral",
+      "text": "Préfère le texte / l'écrit",
+      "sign_language": "Préfère la langue des signes"
+    }
+  },
+  "languageNames": {
+    "en": "anglais",
+    "es": "espagnol",
+    "zh": "chinois",
+    "ko": "coréen",
+    "tl": "tagalog",
+    "vi": "vietnamien",
+    "hy": "arménien",
+    "fa": "persan",
+    "ja": "japonais",
+    "ru": "russe",
+    "ar": "arabe",
+    "fr": "français",
+    "pt": "portugais",
+    "de": "allemand",
+    "it": "italien",
+    "hi": "hindi",
+    "pa": "pendjabi",
+    "th": "thaï",
+    "km": "khmer",
+    "he": "hébreu",
+    "ase": "langue des signes américaine"
+  },
+  "privacy": {
+    "title": "Votre vie privée",
+    "summary": "Nous ne demandons que ce qu'il faut pour trouver la bonne personne pour vous aider, et vous pouvez le modifier ou le supprimer à tout moment.",
+    "englishNotice": "Cette politique est affichée en anglais.",
+    "version": "Version {{version}}. Brouillon à relire par l'équipe.",
+    "sections": {
+      "collect": "Ce que nous collectons",
+      "why": "Pourquoi nous le collectons",
+      "who": "Qui le voit",
+      "where": "Où c'est stocké",
+      "keep": "Combien de temps nous le gardons",
+      "choices": "Vos choix"
+    }
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "subtitle": "La version courte des règles d'utilisation de VenU.",
+    "englishNotice": "Ces conditions sont affichées en anglais.",
+    "privacyLink": "L'usage de vos informations est décrit dans la <a>politique de confidentialité</a>.",
+    "version": "Version {{version}}. Brouillon à relire par l'équipe.",
+    "sections": {
+      "what": "Ce qu'est VenU",
+      "emergencies": "Pas pour les urgences",
+      "kind": "Soyez bienveillant et honnête",
+      "remove": "Ce que nous pouvons supprimer",
+      "guarantees": "Aucune garantie"
+    }
+  },
+  "help": {
+    "title": "Aide et avis",
+    "subtitle": "Les réponses aux questions fréquentes, et un moyen de nous dire quoi corriger.",
+    "commonQuestions": "Questions fréquentes",
+    "faq": {
+      "matching": {
+        "q": "Comment se fait la mise en relation ?",
+        "a": "Quand vous demandez de l'aide, nous cherchons un bénévole près de vous sur le site, qui parle votre langue et a la formation adaptée à vos besoins, p. ex. un bénévole formé au fauteuil roulant qui parle espagnol."
+      },
+      "volunteers": {
+        "q": "En quoi les bénévoles peuvent-ils aider ?",
+        "a": "Trouver votre place, une porte, des toilettes ou un ascenseur, vous orienter sur le site et traduire. Ils ne peuvent pas donner de soins médicaux."
+      },
+      "emergency": {
+        "q": "Et en cas d'urgence ?",
+        "a": "Appelez le 911 ou prévenez le membre du personnel le plus proche. Les bénévoles VenU ne sont pas des secouristes."
+      },
+      "languages": {
+        "q": "Quelles langues sont proposées ?",
+        "a": "Vous pouvez choisir parmi 21 langues, dont l'ASL. Ajoutez toutes vos langues dans Modifier le profil pour que nous trouvions plus d'accompagnants."
+      },
+      "privacy": {
+        "q": "Qui voit mes informations ?",
+        "a": "Seulement la personne qui vous aide, et seulement pendant l'aide : votre prénom, votre photo, vos langues et les besoins que vous avez choisi de partager. Voir Confidentialité et données pour le reste."
+      },
+      "report": {
+        "q": "Comment signaler un problème d'équipement ?",
+        "a": "Dans l'onglet Site, touchez l'équipement (p. ex. un ascenseur ou des toilettes), puis Ajouter votre signalement. Tous ceux qui ouvrent cet équipement le verront."
+      }
+    },
+    "sendFeedback": "Envoyer un avis",
+    "feedbackHint": "Quelque chose de confus, cassé ou manquant ? Dites-le-nous.",
+    "thanksTitle": "Merci !",
+    "thanksBody": "Nous lisons chaque message et nous en servons pour améliorer VenU.",
+    "sendMore": "Envoyer un autre avis",
+    "placeholder": "p. ex. La carte était difficile à lire au soleil",
+    "feedbackLabel": "Votre avis",
+    "send": "Envoyer l'avis",
+    "empty": "Écrivez d'abord quelques mots.",
+    "sendFailed": "Impossible d’envoyer votre avis. {{reason}}"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Choisissez ce que VenU vous signale.",
+    "note": "Les alertes arriveront une fois les notifications configurées pour VenU.",
+    "options": {
+      "volunteer": {
+        "label": "Nouvelles du bénévole",
+        "hint": "p. ex. Daniel a accepté et arrive",
+        "labelVolunteer": "Demandes d’aide",
+        "hintVolunteer": "p. ex. Un visiteur près de vous a besoin d’aide"
+      },
+      "chat": {
+        "label": "Messages du chat",
+        "hint": "Nouveaux messages de votre accompagnant ou du visiteur"
+      },
+      "venue": {
+        "label": "Alertes du site",
+        "hint": "p. ex. La porte C du SoFi Stadium est fermée"
+      },
+      "reports": {
+        "label": "Réponses aux signalements",
+        "hint": "Quand le personnel répond à un signalement"
+      }
+    }
+  }
 }
