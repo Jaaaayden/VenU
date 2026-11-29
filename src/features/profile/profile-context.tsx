@@ -16,10 +16,14 @@ import {
     type ProfileStore,
 } from './store';
 import type { Profile, ProfileDraft } from './types';
+import { emptyDraft } from './types';
 
 const store: ProfileStore = supabase
   ? createSupabaseStore(supabase, AVATAR_BUCKET)
   : createLocalStore(AsyncStorage);
+
+/** Always a local store — used for guest sessions even when Supabase is configured. */
+const localStore: ProfileStore = createLocalStore(AsyncStorage);
 
 /** `error`: couldn't load (e.g. offline); the saved session is kept and `refresh()` retries. */
 type Status = 'loading' | 'signedOut' | 'ready' | 'error';
@@ -70,7 +74,9 @@ function urlFor(p: Profile | null): Promise<string | null> {
 
 async function loadSession(): Promise<Session> {
   const userId = await auth.currentUserId();
-  const profile = userId ? await store.get(userId) : null;
+  // Guest profiles are always in AsyncStorage, even when Supabase is configured.
+  const isGuest = userId === auth.LOCAL_USER_ID;
+  const profile = userId ? await (isGuest ? localStore : store).get(userId) : null;
   return { userId, profile, avatarUrl: await urlFor(profile) };
 }
 
@@ -246,13 +252,9 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
    * LOCAL_USER_ID — no Supabase call, no username, no password. Volunteers must use a real account.
    */
   const signInAsGuest = useCallback(async (firstName: string, language: string) => {
-    // Establish the guest session key — no Supabase call.
     await auth.signInAsGuest();
-    // Write a minimal visitor profile to AsyncStorage so the app doesn't redirect to onboarding.
-    const localStore = createLocalStore(AsyncStorage);
     const draft = { ...emptyDraft('visitor', language), firstName: firstName.trim() || 'Guest', appLanguage: language };
     await localStore.save(auth.LOCAL_USER_ID, draft, null);
-    // Load the session into context (currentUserId → LOCAL_USER_ID → store.get → AsyncStorage).
     await load(false).catch(() => {});
   }, [load]);
 

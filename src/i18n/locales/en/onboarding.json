@@ -8,7 +8,8 @@
     "signIn": "Sign In",
     "socialTitle": "OR sign up using",
     "socialSoon": "Google, Apple and Facebook sign-in are coming soon.",
-    "languageTitle": "App language"
+    "languageTitle": "App language",
+    "continueAsGuest": "Continue as Guest"
   },
   "auth": {
     "languagePill": "App language: {{language}}",

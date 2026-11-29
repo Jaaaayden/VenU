@@ -1,83 +1,84 @@
-{
-  "welcome": {
-    "createAccount": "Crear cuenta",
-    "or": "o",
-    "visitor": "Soy visitante",
-    "volunteer": "Soy voluntario",
-    "roleQuestion": "¿Visitante o voluntario?",
-    "signIn": "Iniciar sesión",
-    "socialTitle": "O regístrate con",
-    "socialSoon": "El inicio de sesión con Google, Apple y Facebook llegará pronto.",
-    "languageTitle": "Idioma de la app"
-  },
-  "auth": {
-    "languagePill": "Idioma de la app: {{language}}",
-    "languagePillHint": "Abre la lista de idiomas",
-    "signUpWith": "Regístrate con {{provider}}",
-    "devMode": "Modo de desarrollo: no hay claves de Supabase, así que se omite el inicio de sesión y los datos se quedan en este dispositivo.",
-    "name": "Nombre",
-    "namePlaceholder": "Escribe tu nombre",
-    "email": "Correo electrónico",
-    "emailPlaceholder": "Escribe tu correo",
-    "username": "Nombre de usuario",
-    "usernamePlaceholder": "Escribe tu nombre de usuario",
-    "usernameHint": "De 3 a 20 letras, números, _ o .",
-    "password": "Contraseña",
-    "passwordPlaceholder": "Escribe tu contraseña"
-  },
-  "signIn": {
-    "title": "Iniciar sesión",
-    "identifierPlaceholder": "Escribe tu usuario o correo",
-    "noAccount": "¿No tienes cuenta?",
-    "signUp": "Regístrate",
-    "forgot": "¿Olvidaste tu contraseña?",
-    "forgotSoon": "Restablecer la contraseña llegará pronto.",
-    "confirmNotice": "Revisa tu correo para confirmar tu cuenta y luego inicia sesión.",
-    "submit": "Iniciar sesión"
-  },
-  "signUp": {
-    "title": "Crear cuenta",
-    "haveAccount": "¿Ya tienes cuenta?",
-    "signIn": "Inicia sesión",
-    "agree": "Acepto los <a>Términos y condiciones</a>",
-    "agreeLabel": "Acepto los Términos y condiciones",
-    "submit": "Crear cuenta"
-  },
-  "validate": {
-    "email": "Escribe un correo válido.",
-    "identifier": "Escribe tu nombre de usuario o correo.",
-    "usernameLength": "Usa de {{min}} a {{max}} caracteres en tu nombre de usuario.",
-    "usernameChars": "Usa solo letras, números, _ y . en tu nombre de usuario.",
-    "passwordLength": "Usa al menos {{min}} caracteres en tu contraseña.",
-    "password": "Escribe tu contraseña.",
-    "terms": "Acepta los Términos y condiciones para continuar."
-  },
-  "gate": {
-    "offlineTitle": "No se puede conectar con VenU",
-    "errorTitle": "No se pudo cargar tu perfil",
-    "offlineBody": "Revisa tu conexión e inténtalo de nuevo. Tu sesión sigue abierta."
-  },
-  "role": {
-    "title": "¿Cómo usarás VenU?",
-    "subtitle": "Así podemos hacerte las preguntas adecuadas.",
-    "visitorTitle": "Soy visitante",
-    "visitorBody": "Recibe ayuda en la sede en tu idioma.",
-    "volunteerTitle": "Soy voluntario de LA28",
-    "volunteerBody": "Ayuda a visitantes cerca de ti. Aparecerás como no verificado hasta que LA28 te confirme."
-  },
-  "steps": {
-    "languagesTitle": "Elige tus idiomas",
-    "languagesSubtitle": "Para ayudarte a comunicarte con los voluntarios.",
-    "languagesSubtitleVolunteer": "Para ayudarte a comunicarte con los visitantes.",
-    "preferencesTitle": "Preferencias de voluntario",
-    "preferencesSubtitle": "Así encontramos a la persona adecuada para ayudarte. Puedes cambiarlo cuando quieras en tus ajustes.",
-    "photoTitle": "Elige una foto de perfil",
-    "photoSubtitle": "Así los voluntarios te encuentran más fácilmente. Puedes cambiarla cuando quieras en tu perfil.",
-    "photoSubtitleVolunteer": "Así los visitantes te reconocen. Puedes cambiarla cuando quieras en tu perfil.",
-    "finish": "Terminar"
-  },
-  "setup": {
-    "volunteerTitle": "Tu perfil de voluntario",
-    "volunteerSubtitle": "Así te enviamos a los visitantes a los que mejor puedes ayudar."
-  }
+﻿{
+    "welcome":  {
+                    "createAccount":  "Crear cuenta",
+                    "or":  "o",
+                    "visitor":  "Soy visitante",
+                    "volunteer":  "Soy voluntario",
+                    "roleQuestion":  "Â¿Visitante o voluntario?",
+                    "signIn":  "Iniciar sesiÃ³n",
+                    "socialTitle":  "O regÃ­strate con",
+                    "socialSoon":  "El inicio de sesiÃ³n con Google, Apple y Facebook llegarÃ¡ pronto.",
+                    "languageTitle":  "Idioma de la app",
+                    "continueAsGuest":  "Continuar como invitado"
+                },
+    "auth":  {
+                 "languagePill":  "Idioma de la app: {{language}}",
+                 "languagePillHint":  "Abre la lista de idiomas",
+                 "signUpWith":  "RegÃ­strate con {{provider}}",
+                 "devMode":  "Modo de desarrollo: no hay claves de Supabase, asÃ­ que se omite el inicio de sesiÃ³n y los datos se quedan en este dispositivo.",
+                 "name":  "Nombre",
+                 "namePlaceholder":  "Escribe tu nombre",
+                 "email":  "Correo electrÃ³nico",
+                 "emailPlaceholder":  "Escribe tu correo",
+                 "username":  "Nombre de usuario",
+                 "usernamePlaceholder":  "Escribe tu nombre de usuario",
+                 "usernameHint":  "De 3 a 20 letras, nÃºmeros, _ o .",
+                 "password":  "ContraseÃ±a",
+                 "passwordPlaceholder":  "Escribe tu contraseÃ±a"
+             },
+    "signIn":  {
+                   "title":  "Iniciar sesiÃ³n",
+                   "identifierPlaceholder":  "Escribe tu usuario o correo",
+                   "noAccount":  "Â¿No tienes cuenta?",
+                   "signUp":  "RegÃ­strate",
+                   "forgot":  "Â¿Olvidaste tu contraseÃ±a?",
+                   "forgotSoon":  "Restablecer la contraseÃ±a llegarÃ¡ pronto.",
+                   "confirmNotice":  "Revisa tu correo para confirmar tu cuenta y luego inicia sesiÃ³n.",
+                   "submit":  "Iniciar sesiÃ³n"
+               },
+    "signUp":  {
+                   "title":  "Crear cuenta",
+                   "haveAccount":  "Â¿Ya tienes cuenta?",
+                   "signIn":  "Inicia sesiÃ³n",
+                   "agree":  "Acepto los \u003ca\u003eTÃ©rminos y condiciones\u003c/a\u003e",
+                   "agreeLabel":  "Acepto los TÃ©rminos y condiciones",
+                   "submit":  "Crear cuenta"
+               },
+    "validate":  {
+                     "email":  "Escribe un correo vÃ¡lido.",
+                     "identifier":  "Escribe tu nombre de usuario o correo.",
+                     "usernameLength":  "Usa de {{min}} a {{max}} caracteres en tu nombre de usuario.",
+                     "usernameChars":  "Usa solo letras, nÃºmeros, _ y . en tu nombre de usuario.",
+                     "passwordLength":  "Usa al menos {{min}} caracteres en tu contraseÃ±a.",
+                     "password":  "Escribe tu contraseÃ±a.",
+                     "terms":  "Acepta los TÃ©rminos y condiciones para continuar."
+                 },
+    "gate":  {
+                 "offlineTitle":  "No se puede conectar con VenU",
+                 "errorTitle":  "No se pudo cargar tu perfil",
+                 "offlineBody":  "Revisa tu conexiÃ³n e intÃ©ntalo de nuevo. Tu sesiÃ³n sigue abierta."
+             },
+    "role":  {
+                 "title":  "Â¿CÃ³mo usarÃ¡s VenU?",
+                 "subtitle":  "AsÃ­ podemos hacerte las preguntas adecuadas.",
+                 "visitorTitle":  "Soy visitante",
+                 "visitorBody":  "Recibe ayuda en la sede en tu idioma.",
+                 "volunteerTitle":  "Soy voluntario de LA28",
+                 "volunteerBody":  "Ayuda a visitantes cerca de ti. AparecerÃ¡s como no verificado hasta que LA28 te confirme."
+             },
+    "steps":  {
+                  "languagesTitle":  "Elige tus idiomas",
+                  "languagesSubtitle":  "Para ayudarte a comunicarte con los voluntarios.",
+                  "languagesSubtitleVolunteer":  "Para ayudarte a comunicarte con los visitantes.",
+                  "preferencesTitle":  "Preferencias de voluntario",
+                  "preferencesSubtitle":  "AsÃ­ encontramos a la persona adecuada para ayudarte. Puedes cambiarlo cuando quieras en tus ajustes.",
+                  "photoTitle":  "Elige una foto de perfil",
+                  "photoSubtitle":  "AsÃ­ los voluntarios te encuentran mÃ¡s fÃ¡cilmente. Puedes cambiarla cuando quieras en tu perfil.",
+                  "photoSubtitleVolunteer":  "AsÃ­ los visitantes te reconocen. Puedes cambiarla cuando quieras en tu perfil.",
+                  "finish":  "Terminar"
+              },
+    "setup":  {
+                  "volunteerTitle":  "Tu perfil de voluntario",
+                  "volunteerSubtitle":  "AsÃ­ te enviamos a los visitantes a los que mejor puedes ayudar."
+              }
 }
