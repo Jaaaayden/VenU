@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import i18n from '@/i18n';
 
 import { createMockBackend, mockVolunteerFor, type VolunteerBackend } from '../backend';
+import { createDemoBackend } from '../demo-backend';
 import { createRequestStore, INITIAL_STATE, parseSaved, reduce, SEARCH_TIMEOUT_MS, type KeyValueStorage, type NewRequest } from '../request-store';
 import type { HelpRequest, Match, MeetPoint, RequestState } from '../types';
 import { formatClock, formatDayTime, formatDistance, needsSeparator } from '../format';
@@ -80,6 +81,39 @@ describe('volunteer request store', () => {
     await advance(TIMING.search);
     await done;
     expect(store.getState().match?.volunteer.languages).toContain('ko');
+  });
+
+  it('puts a guest demo request note and photo into the local chat when matched', async () => {
+    const candidate = {
+      id: 'demo-volunteer-1',
+      name: 'Demo Helper 001',
+      firstName: 'Demo Helper 001',
+      possessive: 'their' as const,
+      languages: ['en'],
+      rating: null,
+      tags: [],
+      distanceMeters: 120,
+      trainings: [],
+    };
+    const backend = createDemoBackend(createMockBackend(TIMING), { delayMs: () => 5_000, random: () => 0 });
+    const store = createRequestStore(backend);
+    store.setUser('local-guest');
+    const done = store.sendRequest({
+      ...rosaNeedsHelp,
+      note: 'I am by the north entrance',
+      photoUri: 'file:///north-entrance.jpg',
+      demoCandidates: [candidate],
+    });
+
+    await advance(5_000);
+    await done;
+
+    expect(store.getState().messages).toHaveLength(1);
+    expect(store.getState().messages[0]).toMatchObject({
+      from: 'me',
+      text: 'I am by the north entrance',
+      imageUri: 'file:///north-entrance.jpg',
+    });
   });
 
   it('adds my message, then a mock reply', async () => {
