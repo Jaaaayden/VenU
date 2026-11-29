@@ -20,7 +20,9 @@
   "skills": {
     "wheelchair": "Formation fauteuil roulant",
     "first_aid": "Premiers secours",
-    "asl": "ASL"
+    "asl": "ASL",
+    "sighted_guide": "Accompagnement de personnes malvoyantes",
+    "mental_health": "Soutien en santé mentale"
   },
   "form": {
     "title": "Trouver un bénévole",
@@ -37,6 +39,17 @@
     "photoOff": "L’accès aux photos est désactivé. Activez-le dans Réglages.",
     "pickOne": "Choisissez au moins un type d’aide.",
     "send": "Envoyer la demande"
+  },
+  "selection": {
+    "title": "Choisir des bénévoles",
+    "subtitle": "Choisissez jusqu’à 3 bénévoles à contacter.",
+    "selectedCount": "{{count}} sur 3 sélectionnés",
+    "requestSentTo": "Demande envoyée à :",
+    "noNearbyTitle": "Aucun bénévole correspondant à proximité",
+    "noNearbyBody": "Aucun bénévole correspondant n’a été trouvé à moins de 5 miles. En cas d’urgence, appelez le 911.",
+    "locationPermission": "Autorisez l’accès à votre position dans le navigateur, puis réessayez.",
+    "locationUnavailable": "Votre position est indisponible. Vérifiez les réglages du navigateur et réessayez.",
+    "locationTimeout": "Impossible d’obtenir votre position à temps. Réessayez."
   },
   "where": {
     "title": "Où êtes-vous ?",

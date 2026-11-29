@@ -20,7 +20,9 @@
   "skills": {
     "wheelchair": "Được đào tạo về xe lăn",
     "first_aid": "Sơ cứu",
-    "asl": "ASL"
+    "asl": "ASL",
+    "sighted_guide": "Hướng dẫn người khiếm thị",
+    "mental_health": "Hỗ trợ sức khỏe tâm thần"
   },
   "form": {
     "title": "Tìm tình nguyện viên",
@@ -37,6 +39,17 @@
     "photoOff": "Quyền truy cập ảnh đang tắt. Hãy bật trong Cài đặt.",
     "pickOne": "Hãy chọn ít nhất một việc bạn cần giúp.",
     "send": "Gửi yêu cầu"
+  },
+  "selection": {
+    "title": "Chọn tình nguyện viên",
+    "subtitle": "Chọn tối đa 3 tình nguyện viên để liên hệ.",
+    "selectedCount": "Đã chọn {{count}}/3",
+    "requestSentTo": "Đã gửi yêu cầu cho:",
+    "noNearbyTitle": "Không có tình nguyện viên phù hợp ở gần",
+    "noNearbyBody": "Không tìm thấy tình nguyện viên phù hợp trong phạm vi 5 dặm. Nếu là trường hợp khẩn cấp, hãy gọi 911.",
+    "locationPermission": "Hãy cho phép trình duyệt truy cập vị trí rồi thử lại.",
+    "locationUnavailable": "Không có vị trí của bạn. Hãy kiểm tra cài đặt trình duyệt rồi thử lại.",
+    "locationTimeout": "Không thể lấy vị trí kịp thời. Hãy thử lại."
   },
   "where": {
     "title": "Bạn đang ở đâu?",

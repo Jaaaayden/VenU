@@ -20,7 +20,9 @@
   "skills": {
     "wheelchair": "Formación en silla de ruedas",
     "first_aid": "Primeros auxilios",
-    "asl": "ASL"
+    "asl": "ASL",
+    "sighted_guide": "Guía para personas con discapacidad visual",
+    "mental_health": "Apoyo de salud mental"
   },
   "form": {
     "title": "Busca un voluntario",
@@ -37,6 +39,17 @@
     "photoOff": "El acceso a fotos está desactivado. Actívalo en Ajustes.",
     "pickOne": "Elige al menos una cosa con la que necesites ayuda.",
     "send": "Enviar solicitud"
+  },
+  "selection": {
+    "title": "Elige voluntarios",
+    "subtitle": "Elige hasta 3 voluntarios para contactar.",
+    "selectedCount": "{{count}} de 3 seleccionados",
+    "requestSentTo": "Solicitud enviada a:",
+    "noNearbyTitle": "No hay voluntarios compatibles cerca",
+    "noNearbyBody": "No encontramos voluntarios compatibles a menos de 5 millas. Si es una emergencia, llama al 911.",
+    "locationPermission": "Permite el acceso a tu ubicación en el navegador e inténtalo de nuevo.",
+    "locationUnavailable": "No pudimos obtener tu ubicación. Revisa los ajustes del navegador e inténtalo de nuevo.",
+    "locationTimeout": "No pudimos obtener tu ubicación a tiempo. Inténtalo de nuevo."
   },
   "where": {
     "title": "¿Dónde estás?",

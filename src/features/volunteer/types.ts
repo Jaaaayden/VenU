@@ -26,12 +26,14 @@ export interface HelpRequest {
   language: string;
   location: MeetPoint;
   createdAt: number;
+  /** The up-to-three volunteers selected for a local guest demo request. */
+  demoCandidates?: DemoVolunteerCandidate[];
 }
 
 export type TagTone = 'success' | 'warning';
 
 /** Trainings shown as green tags; the label comes from volunteer `skills.<code>`. */
-export type SkillCode = 'wheelchair' | 'first_aid' | 'asl';
+export type SkillCode = 'wheelchair' | 'first_aid' | 'asl' | 'sighted_guide' | 'mental_health';
 
 export interface Volunteer {
   id: string;
@@ -47,6 +49,12 @@ export interface Volunteer {
   tags: { label: string; tone: TagTone; skill?: SkillCode }[];
 }
 
+/** A volunteer returned by the guest demo's nearby search. */
+export interface DemoVolunteerCandidate extends Volunteer {
+  distanceMeters: number;
+  trainings: SkillCode[];
+}
+
 /** What the backend returns once someone accepts the request. */
 export interface Match {
   volunteer: Volunteer;
@@ -55,6 +63,8 @@ export interface Match {
   /** Estimates for "2 min until arrival" and "180 ft away"; null when the service doesn't know (live matching). */
   etaMinutes: number | null;
   distanceFeet: number | null;
+  /** True when a guest demo match was simulated locally. */
+  demo?: boolean;
 }
 
 export interface ChatMessage {
@@ -62,6 +72,8 @@ export interface ChatMessage {
   /** 'them': the other person in the chat (the volunteer for a visitor, the visitor for a volunteer). */
   from: 'me' | 'them';
   text: string;
+  /** Local image attached to the guest's initial demo message. */
+  imageUri?: string;
   sentAt: number;
   /** Language the sender wrote in, when known (e.g. 'en'). Lets the reader skip translating their own language. */
   lang?: string;

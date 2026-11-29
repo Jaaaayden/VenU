@@ -20,7 +20,9 @@
   "skills": {
     "wheelchair": "Sanay sa wheelchair",
     "first_aid": "Pangunang lunas",
-    "asl": "ASL"
+    "asl": "ASL",
+    "sighted_guide": "Gabay para sa may kapansanan sa paningin",
+    "mental_health": "Suporta sa kalusugan ng isip"
   },
   "form": {
     "title": "Maghanap ng Volunteer",
@@ -37,6 +39,17 @@
     "photoOff": "Naka-off ang access sa larawan. I-on ito sa Settings.",
     "pickOne": "Pumili ng kahit isang bagay na kailangan mo ng tulong.",
     "send": "Ipadala ang Request"
+  },
+  "selection": {
+    "title": "Pumili ng mga volunteer",
+    "subtitle": "Pumili ng hanggang 3 volunteer na kokontakin.",
+    "selectedCount": "{{count}} sa 3 ang napili",
+    "requestSentTo": "Ipinadala ang request kina:",
+    "noNearbyTitle": "Walang angkop na volunteer sa malapit",
+    "noNearbyBody": "Walang nahanap na angkop na volunteer sa loob ng 5 milya. Kung emergency ito, tumawag sa 911.",
+    "locationPermission": "Payagan ang browser na gamitin ang lokasyon mo, saka subukan ulit.",
+    "locationUnavailable": "Hindi makita ang lokasyon mo. Tingnan ang settings ng browser at subukan ulit.",
+    "locationTimeout": "Hindi nakuha ang lokasyon mo sa tamang oras. Subukan ulit."
   },
   "where": {
     "title": "Nasaan ka?",

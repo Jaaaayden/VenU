@@ -171,7 +171,11 @@ export function parseSaved(raw: string | null, userId: string): RequestState | n
     // Saved before Match had `language`: work it out the same way the matcher does.
     match: s.match ? { ...s.match, language: s.match.language ?? chatLanguage(s.match.volunteer?.languages ?? []) } : null,
     // Saved before ChatMessage.from said 'them' for the other person.
-    messages: s.messages.map(m => ((m.from as string) === 'volunteer' ? { ...m, from: 'them' } : m)),
+    messages: s.messages.map(m => {
+      const normalized = (m.from as string) === 'volunteer' ? { ...m, from: 'them' as const } : m;
+      const imageUri = livePhoto(normalized.imageUri);
+      return { ...normalized, ...(imageUri ? { imageUri } : {}) };
+    }),
     unread: typeof s.unread === 'number' ? s.unread : 0,
     draft: s.draft ? { ...EMPTY_DRAFT, ...s.draft, photoUri: livePhoto(s.draft.photoUri) } : null,
   };
@@ -289,6 +293,19 @@ export function createRequestStore(backend: VolunteerBackend, persist?: Persiste
       if (search !== ctl) return;
       search = null;
       dispatch({ type: 'matched', requestId: request.id, match });
+      if (request.demoCandidates && (request.note.trim() || request.photoUri)) {
+        dispatch({
+          type: 'send',
+          message: {
+            id: newId('msg'),
+            from: 'me',
+            text: request.note.trim(),
+            sentAt: request.createdAt,
+            lang: request.language,
+            ...(request.photoUri ? { imageUri: request.photoUri } : {}),
+          },
+        });
+      }
       listen(request.id); // after "matched", so the typing state it reports right away applies
     } catch {
       if (search !== ctl) return; // cancelled or timed out: the state already moved on

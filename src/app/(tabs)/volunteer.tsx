@@ -1,3 +1,5 @@
+import { router } from 'expo-router';
+import { useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -20,9 +22,23 @@ import { useVolunteerRequest, useVolunteerRestored } from '@/features/volunteer/
  * with, nearby requests).
  */
 export default function VolunteerScreen() {
-  const { profile } = useProfile();
+  const { profile, isGuest } = useProfile();
   const state = useVolunteerRequest();
   const restored = useVolunteerRestored();
+  const openedDemoChat = useRef<string | null>(null);
+
+  useEffect(() => {
+    const request = state.request;
+    if (isGuest && state.status === 'matched' && request && state.match?.demo) {
+      if (openedDemoChat.current !== request.id) {
+        openedDemoChat.current = request.id;
+        router.push({ pathname: '/chat/[id]', params: { id: request.id } });
+      }
+    } else if (state.status !== 'matched') {
+      openedDemoChat.current = null;
+    }
+  }, [isGuest, state.match, state.request, state.status]);
+
   // The tabs layout only renders tabs for a signed-in user with a profile. Until a saved request
   // has been read back (a moment after start), show nothing rather than flash the empty form.
   if (!profile || !restored) return null;
@@ -38,7 +54,17 @@ export default function VolunteerScreen() {
   else if (status === 'matched' && request && match) body = <MatchView request={request} match={match} unread={state.unread} />;
   else if (status === 'done' && match) body = <FeedbackView match={match} />;
   else {
-    body = <RequestForm visitorName={profile.firstName} defaultLanguage={profile.mainLanguage || 'en'} notice={state.notice} draft={state.draft} />;
+    body = (
+      <RequestForm
+        visitorName={profile.firstName}
+        defaultLanguage={profile.mainLanguage || 'en'}
+        isGuest={isGuest}
+        helperGenderPref={profile.helperGenderPref}
+        helperAgePref={profile.helperAgePref}
+        notice={state.notice}
+        draft={state.draft}
+      />
+    );
     onForm = true;
   }
   const bleed = !isVolunteer && status === 'matched'; // the map runs edge to edge

@@ -20,7 +20,9 @@
   "skills": {
     "wheelchair": "車いす介助の研修済み",
     "first_aid": "応急手当",
-    "asl": "ASL"
+    "asl": "ASL",
+    "sighted_guide": "視覚障害者の誘導",
+    "mental_health": "メンタルヘルス支援"
   },
   "form": {
     "title": "ボランティアを探す",
@@ -37,6 +39,17 @@
     "photoOff": "写真へのアクセスがオフです。設定でオンにしてください。",
     "pickOne": "必要なサポートを1つ以上選んでください。",
     "send": "リクエストを送信"
+  },
+  "selection": {
+    "title": "ボランティアを選ぶ",
+    "subtitle": "連絡するボランティアを最大3人選んでください。",
+    "selectedCount": "{{count}} / 3 人を選択中",
+    "requestSentTo": "リクエストを送信しました：",
+    "noNearbyTitle": "近くに条件に合うボランティアがいません",
+    "noNearbyBody": "5マイル以内に条件に合うボランティアが見つかりませんでした。緊急の場合は911に電話してください。",
+    "locationPermission": "ブラウザーで位置情報へのアクセスを許可して、もう一度お試しください。",
+    "locationUnavailable": "位置情報を取得できません。ブラウザーの設定を確認して、もう一度お試しください。",
+    "locationTimeout": "時間内に位置情報を取得できませんでした。もう一度お試しください。"
   },
   "where": {
     "title": "今どこにいますか？",

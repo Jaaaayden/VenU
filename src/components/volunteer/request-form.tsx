@@ -13,20 +13,25 @@ import { AppLanguagePill } from '@/components/volunteer/app-language-pill';
 import { useWidestWord } from '@/components/widest-word';
 import { Colors, Fonts, Radius, Spacing, Type } from '@/constants/theme';
 import { isolatedLanguageName, languageName } from '@/features/profile/options';
+import type { HelperAgePref, HelperGenderPref } from '@/features/profile/types';
+import { findDemoVolunteers, getBrowserLocation, BrowserLocationError } from '@/features/volunteer/demo-location';
+import type { DemoVolunteerCandidate, HelpTypeId, RequestDraft, RequestState } from '@/features/volunteer/types';
 import { useWhereAmI } from '@/features/venue/current';
 import { meetPointFrom, meetSpotLabel, meetVenueName } from '@/features/volunteer/meet-point';
 import { HELP_TYPES } from '@/features/volunteer/mock';
 import { EMPTY_DRAFT, volunteerRequests } from '@/features/volunteer/request-store';
-import type { HelpTypeId, RequestDraft, RequestState } from '@/features/volunteer/types';
+import { supabase } from '@/lib/supabase';
 import { useDictation } from '@/features/voice/use-dictation';
 import { useLayoutRtl, useT } from '@/i18n';
 
+import { DemoVolunteerSelection } from './demo-volunteer-selection';
 import { EmergencyCard } from './emergency-card';
 import { HELP_LABEL, HelpCard, helpGridColumns } from './help-card';
 import { Hint, useHint } from './hint';
 import { LocationPicker } from './location-picker';
 import { NoteBanner } from './note-banner';
 import { NoteBox } from './note-box';
+import { NoNearbyVolunteers } from './no-nearby-volunteers';
 
 /** NoteBox's maxLength; dictation can run past it, so it's cut here too. */
 const NOTE_MAX = 500;
@@ -34,12 +39,15 @@ const NOTE_MAX = 500;
 interface RequestFormProps {
   visitorName: string;
   defaultLanguage: string;
+  isGuest: boolean;
+  helperGenderPref: HelperGenderPref;
+  helperAgePref: HelperAgePref;
   notice: RequestState['notice'];
   /** The fields as last filled in (kept in the store, so a failed search or a cancel keeps them). */
   draft: RequestDraft | null;
 }
 
-export function RequestForm({ visitorName, defaultLanguage, notice, draft }: RequestFormProps) {
+export function RequestForm({ visitorName, defaultLanguage, isGuest, helperGenderPref, helperAgePref, notice, draft }: RequestFormProps) {
   const { helpTypes, note, photoUri } = draft ?? EMPTY_DRAFT;
   const language = draft?.language ?? defaultLanguage;
   const edit = volunteerRequests.editDraft;
@@ -58,6 +66,9 @@ export function RequestForm({ visitorName, defaultLanguage, notice, draft }: Req
   // from liveText; the saved draft only changes when they settle.
   const dictation = useDictation({ onCommit: text => edit({ note: text.slice(0, NOTE_MAX) }), onNote: show });
   const [finishing, setFinishing] = useState(false);
+  const [searchingNearby, setSearchingNearby] = useState(false);
+  const [candidates, setCandidates] = useState<DemoVolunteerCandidate[] | null>(null);
+  const [noNearby, setNoNearby] = useState(false);
   // Two cards a row when a label's longest word wouldn't fit a third of the row (320pt phones, Armenian, Japanese).
   const [gridWidth, setGridWidth] = useState(0);
   const helpLabels = useWidestWord(HELP_TYPES.map(id => t(`helpTypes.${id}`)), HELP_LABEL);
@@ -78,7 +89,7 @@ export function RequestForm({ visitorName, defaultLanguage, notice, draft }: Req
 
   async function send() {
     if (!helpTypes.length) return setError(t('form.pickOne'));
-    if (finishing) return;
+    if (finishing || searchingNearby) return;
     let text = note;
     if (dictation.listening) {
       // Let the recogniser finish the last words (a few seconds at most) so they're sent too.
@@ -89,7 +100,64 @@ export function RequestForm({ visitorName, defaultLanguage, notice, draft }: Req
     volunteerRequests.dismissNotice();
     // Ordered as on screen, so the volunteer sees the same list.
     const ordered = HELP_TYPES.filter(id => helpTypes.includes(id));
-    void volunteerRequests.sendRequest({ visitorName, helpTypes: ordered, note: text.trim(), photoUri, language, location });
+    const request = { visitorName, helpTypes: ordered, note: text.trim(), photoUri, language, location };
+
+    if (isGuest) {
+      setSearchingNearby(true);
+      setError(null);
+      try {
+        if (!supabase) throw new Error('Supabase is not configured');
+        const coordinates = await getBrowserLocation();
+        const found = await findDemoVolunteers(supabase, {
+          coordinates,
+          helpTypes: ordered,
+          language,
+          genderPreference: helperGenderPref,
+          agePreference: helperAgePref,
+        });
+        if (found.length === 0) setNoNearby(true);
+        else setCandidates(found);
+      } catch (e) {
+        if (e instanceof BrowserLocationError) {
+          const key = e.code === 'permissionDenied' ? 'selection.locationPermission'
+            : e.code === 'timeout' ? 'selection.locationTimeout'
+              : 'selection.locationUnavailable';
+          setError(t(key));
+        } else {
+          setError(t('notice.searchFailed'));
+        }
+      } finally {
+        setSearchingNearby(false);
+      }
+      return;
+    }
+
+    void volunteerRequests.sendRequest(request);
+  }
+
+  if (candidates) {
+    return (
+      <DemoVolunteerSelection
+        candidates={candidates}
+        onBack={() => setCandidates(null)}
+        onSubmit={selected => {
+          setCandidates(null);
+          void volunteerRequests.sendRequest({
+            visitorName,
+            helpTypes: HELP_TYPES.filter(id => helpTypes.includes(id)),
+            note: note.trim(),
+            photoUri,
+            language,
+            location,
+            demoCandidates: selected,
+          });
+        }}
+      />
+    );
+  }
+
+  if (noNearby) {
+    return <NoNearbyVolunteers onBack={() => setNoNearby(false)} />;
   }
 
   return (
@@ -166,7 +234,13 @@ export function RequestForm({ visitorName, defaultLanguage, notice, draft }: Req
 
       <View style={styles.actions}>
         {error ? <Text style={styles.error} accessibilityLiveRegion="polite">{error}</Text> : null}
-        <Button label={t('form.send')} size="lg" onPress={() => void send()} loading={finishing} style={styles.send} />
+        <Button
+          label={t('form.send')}
+          size="lg"
+          onPress={() => void send()}
+          loading={finishing || searchingNearby}
+          style={styles.send}
+        />
         <EmergencyCard />
       </View>
 
