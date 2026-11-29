@@ -8,6 +8,7 @@
     "signIn": "登录",
     "socialTitle": "或使用以下方式注册",
     "languageTitle": "应用语言",
+    "continueAsGuest": "以访客身份继续",
     "accountDeleted": "你的账户已删除。你可以随时重新创建。",
     "signInKept": "你的资料和照片已删除。你的登录信息（电子邮件）暂时仍然存在，请联系 VenU 团队删除。"
   },

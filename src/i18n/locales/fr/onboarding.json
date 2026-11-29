@@ -8,6 +8,7 @@
     "signIn": "Se connecter",
     "socialTitle": "OU s'inscrire avec",
     "languageTitle": "Langue de l'app",
+    "continueAsGuest": "Continuer en tant qu'invité",
     "accountDeleted": "Votre compte a été supprimé. Vous pouvez en créer un nouveau à tout moment.",
     "signInKept": "Votre profil et votre photo ont été supprimés. Votre identifiant de connexion (e-mail) existe encore pour l’instant ; demandez à l’équipe VenU de le supprimer."
   },

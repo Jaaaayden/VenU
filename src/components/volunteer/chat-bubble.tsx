@@ -12,6 +12,7 @@
  * service refused says "Not sent · Tap to retry" under it instead, and tapping sends it again.
  */
 import { useState } from 'react';
+import { Image } from 'expo-image';
 import { Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
@@ -90,6 +91,7 @@ export function ChatBubble({ message, recipient, senderName, onListen, onRetry }
     : source
       ? t('bubble.fromTranslated', { name: senderName, time, text, language: source })
       : t('bubble.from', { name: senderName, time, text });
+  const accessibleLabel = message.imageUri ? `${label}. ${t('note.attached')}` : label;
 
   return (
     <View style={[styles.row, mine ? styles.rowMine : styles.rowTheirs]}>
@@ -97,7 +99,7 @@ export function ChatBubble({ message, recipient, senderName, onListen, onRetry }
         onLayout={onLayout}
         style={[styles.bubble, mine ? styles.bubbleMine : styles.bubbleTheirs]}
         accessible
-        accessibilityLabel={label}>
+        accessibilityLabel={accessibleLabel}>
         {size.w > 0 && (
           <Svg width={size.w} height={size.h} style={StyleSheet.absoluteFill} aria-hidden>
             <Path
@@ -109,7 +111,8 @@ export function ChatBubble({ message, recipient, senderName, onListen, onRetry }
           </Svg>
         )}
         <View style={styles.content}>
-          <Text style={[styles.text, mine && styles.textMine]}>{text}</Text>
+          {message.imageUri ? <Image source={{ uri: message.imageUri }} style={styles.photo} contentFit="cover" /> : null}
+          {text ? <Text style={[styles.text, mine && styles.textMine]}>{text}</Text> : null}
           <View style={styles.meta}>
             <Text style={[styles.time, mine && styles.timeMine]}>{time}</Text>
             {mine && !failed ? <FigmaIcon name="read" size={16} color={Colors.onPrimary} /> : null}
@@ -166,6 +169,7 @@ const styles = StyleSheet.create({
   // A link or a long unbroken word wraps inside the bubble instead of running off it. Native
   // breaks long words on its own; browsers need word-break.
   text: { fontFamily: Fonts.display, fontSize: 15, lineHeight: 20, color: Colors.text, flexShrink: 1, ...Platform.select({ web: { wordBreak: 'break-word' } as object }) },
+  photo: { width: 220, height: 150, borderRadius: 10, backgroundColor: Colors.surfaceAlt },
   textMine: { color: Colors.onPrimary },
   meta: { marginStart: 'auto', flexDirection: 'row', alignItems: 'center', gap: 4 },
   time: { fontFamily: Fonts.text, fontSize: 13, lineHeight: 16, color: MUTED_TIME },

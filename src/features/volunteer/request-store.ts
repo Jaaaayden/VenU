@@ -175,7 +175,11 @@ export function parseSaved(raw: string | null, userId: string): RequestState | n
     // Saved before Match had `language`: work it out the same way the matcher does.
     match: s.match ? { ...s.match, language: s.match.language ?? chatLanguage(s.match.volunteer?.languages ?? []) } : null,
     // Saved before ChatMessage.from said 'them' for the other person.
-    messages: s.messages.map(m => ((m.from as string) === 'volunteer' ? { ...m, from: 'them' } : m)),
+    messages: s.messages.map(m => {
+      const normalized = (m.from as string) === 'volunteer' ? { ...m, from: 'them' as const } : m;
+      const imageUri = livePhoto(normalized.imageUri);
+      return { ...normalized, ...(imageUri ? { imageUri } : {}) };
+    }),
     unread: typeof s.unread === 'number' ? s.unread : 0,
     draft: s.draft ? { ...EMPTY_DRAFT, ...s.draft, photoUri: livePhoto(s.draft.photoUri) } : null,
   };
@@ -292,10 +296,24 @@ export function createRequestStore(backend: VolunteerBackend, persist?: Persiste
     return null;
   }
 
-  /** Shows the match and follows its chat. */
-  function matched(requestId: string, match: Match) {
+  /** Shows the match and follows its chat. `opening`: a first message to show in it (a guest demo's note). */
+  function matched(requestId: string, match: Match, opening?: ChatMessage | null) {
     dispatch({ type: 'matched', requestId, match });
+    if (opening) dispatch({ type: 'send', message: opening });
     listen(requestId); // after "matched", so the typing state it reports right away applies
+  }
+
+  /** A guest demo request's note and picture, shown as the visitor's first chat message. */
+  function demoOpening(request: HelpRequest): ChatMessage | null {
+    if (!request.demoCandidates || !(request.note.trim() || request.photoUri)) return null;
+    return {
+      id: newId('msg'),
+      from: 'me',
+      text: request.note.trim(),
+      sentAt: request.createdAt,
+      lang: request.language,
+      ...(request.photoUri ? { imageUri: request.photoUri } : {}),
+    };
   }
 
   /**
@@ -324,7 +342,7 @@ export function createRequestStore(backend: VolunteerBackend, persist?: Persiste
       const match = await backend.findVolunteer(request, ctl.signal);
       if (search !== ctl) return;
       search = null;
-      matched(request.id, match);
+      matched(request.id, match, demoOpening(request));
     } catch {
       // Timing out: the withdraw decides (findVolunteer may see the row it cancels first).
       if (givingUp) return await givingUp;

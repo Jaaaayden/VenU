@@ -4,6 +4,9 @@
 import { supabase } from '@/lib/supabase';
 
 import { createMockBackend, type VolunteerBackend } from './backend';
+import { createDemoBackend } from './demo-backend';
 import { createSupabaseBackend } from './supabase-backend';
 
-export const appBackend: VolunteerBackend = supabase ? createSupabaseBackend(supabase) : createMockBackend();
+const configuredBackend: VolunteerBackend = supabase ? createSupabaseBackend(supabase) : createMockBackend();
+
+export const appBackend: VolunteerBackend = createDemoBackend(configuredBackend);

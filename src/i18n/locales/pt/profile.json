@@ -17,7 +17,9 @@
     "signOutFailed": "Não foi possível sair. {{reason}}",
     "deleteWarning": "Isso apaga sua conta, seu perfil e sua foto para sempre. Você não poderá mais entrar com ela.",
     "deleteFailed": "Não foi possível apagar todos os seus dados. {{reason}}",
-    "deleteData": "Apagar meus dados"
+    "deleteData": "Apagar meus dados",
+    "guest": "Convidado",
+    "guestNote": "Você está navegando como convidado. Suas informações são armazenadas apenas neste dispositivo."
   },
   "edit": {
     "title": "Editar perfil",

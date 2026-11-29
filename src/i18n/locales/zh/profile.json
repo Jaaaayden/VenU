@@ -17,7 +17,9 @@
     "signOutFailed": "无法退出登录。{{reason}}",
     "deleteWarning": "这将永久删除你的账户、资料和照片。之后将无法再用它登录。",
     "deleteFailed": "未能删除你的全部数据。{{reason}}",
-    "deleteData": "删除我的数据"
+    "deleteData": "删除我的数据",
+    "guest": "访客",
+    "guestNote": "您正以访客身份浏览。您的信息仅存储在本设备上，不会被共享。"
   },
   "edit": {
     "title": "编辑资料",

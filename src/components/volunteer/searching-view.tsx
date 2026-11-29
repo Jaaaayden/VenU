@@ -57,6 +57,15 @@ export function SearchingView({ request, notice }: { request: HelpRequest; notic
 
       <RequestSummary request={request} />
 
+      {request.demoCandidates?.length ? (
+        <View style={styles.requested}>
+          <Text style={styles.requestedLabel}>{t('selection.requestSentTo')}</Text>
+          {request.demoCandidates.map(volunteer => (
+            <Text key={volunteer.id} style={styles.requestedName}>{volunteer.name}</Text>
+          ))}
+        </View>
+      ) : null}
+
       <Button label={t('cancelRequest')} variant="link" onPress={volunteerRequests.cancel} style={styles.cancel} />
     </View>
   );
@@ -100,4 +109,7 @@ const styles = StyleSheet.create({
   meta: { ...Type.caption, marginTop: Spacing.xs },
   note: { ...Type.caption, color: Colors.text },
   cancel: { alignSelf: 'center' },
+  requested: { gap: Spacing.xs, padding: Spacing.md, borderRadius: Radius.md, backgroundColor: Colors.surface },
+  requestedLabel: { ...Type.label },
+  requestedName: { ...Type.body },
 });
