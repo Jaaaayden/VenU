@@ -5,15 +5,15 @@ import { formatDate } from '@/i18n/format';
 
 import { facilitiesFor, matchesCategory, searchFacilities, searchVenues } from '../mock';
 import {
-  createMemoryReportStore,
-  createPersistentReportStore,
-  reportAt,
-  reportAuthor,
-  REPORTS_STORAGE_KEY,
-  ReportValidationError,
-  SEED_REPORTS,
-  validateReport,
-  type ReportDraft,
+    createMemoryReportStore,
+    createPersistentReportStore,
+    reportAt,
+    reportAuthor,
+    REPORTS_STORAGE_KEY,
+    ReportValidationError,
+    SEED_REPORTS,
+    validateReport,
+    type ReportDraft,
 } from '../reports';
 
 // reports.ts builds the app's store on AsyncStorage, which has no native module under jest.
@@ -135,7 +135,7 @@ describe('venue search', () => {
   it('matches every word against name and address', () => {
     expect(searchVenues('inglewood').map(v => v.id)).toEqual(['sofi', 'intuit-dome']);
     expect(searchVenues('figueroa angeles').map(v => v.id)).toEqual(['crypto-arena']);
-    expect(searchVenues('  ')).toHaveLength(3);
+    expect(searchVenues('  ')).toHaveLength(4);
   });
 
   it('filters facilities by category and words', () => {

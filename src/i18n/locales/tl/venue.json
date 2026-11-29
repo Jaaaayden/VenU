@@ -1,4 +1,4 @@
-{
+﻿{
   "search": {
     "placeholder": "Maghanap",
     "clear": "I-clear ang paghahanap"
@@ -340,6 +340,91 @@
       "name": "Kanlurang Garahe",
       "description": "VIP na paradahan sa tapat ng Prairie Ave.; bumili ng pass nang maaga.",
       "location": "Pasukan sa Prairie Ave."
+    },
+    "village-north-entrance": {
+      "name": "Village North Entrance",
+      "description": "Main pedestrian entrance into the Village from Sunset Blvd. and Parking Structure RC.",
+      "location": "De Neve Dr. at Sunset Blvd."
+    },
+    "village-south-entrance": {
+      "name": "Village South Entrance",
+      "description": "South pedestrian entrance from Gayley Ave. and Westwood.",
+      "location": "De Neve Dr. at Gayley Ave."
+    },
+    "first-aid-village": {
+      "name": "First Aid",
+      "description": "On-site first aid station serving the Village during the Games.",
+      "location": "Near Spieker Aquatics Center / Parking Structure RC"
+    },
+    "hedrick-summit": {
+      "name": "Hedrick Summit",
+      "description": "Residential tower with a 24-hour info desk in the lobby. Restrooms available to residents and staff.",
+      "location": "Upper Village, north of Hedrick Hall"
+    },
+    "rieber-hall": {
+      "name": "Rieber Court / Rieber Hall",
+      "description": "Residential complex with a lobby info desk, dining hall, and restrooms.",
+      "location": "Central Village, east of De Neve Dr."
+    },
+    "sunset-village": {
+      "name": "Sunset Village",
+      "description": "Residential neighbourhood with dining options in the Hitch Commons area.",
+      "location": "West Village, off De Neve Dr."
+    },
+    "de-neve-plaza": {
+      "name": "De Neve Plaza",
+      "description": "Residential plaza with a dining hall and food venues. All-gender restrooms in every building.",
+      "location": "South Village, off De Neve Dr."
+    },
+    "gayley-heights": {
+      "name": "Gayley Heights / Landfair Vista",
+      "description": "Graduate and family apartment complexes just south of the main village, off Gayley Ave.",
+      "location": "Gayley Ave. near Westwood Palm Apartments"
+    },
+    "carnesale-commons": {
+      "name": "Carnesale Commons (Bruin Plate)",
+      "description": "All-you-care-to-eat dining hall (Bruin Plate) with water fountains and accessible restrooms.",
+      "location": "East Village, near Sproul Hall"
+    },
+    "covel-commons-dining": {
+      "name": "Covel Commons Dining",
+      "description": "Home to Cafe 1919, Rendezvous, and The Drey. Restrooms on every floor.",
+      "location": "East Village, Covel Commons"
+    },
+    "study-at-hedrick": {
+      "name": "The Study at Hedrick",
+      "description": "Coffee shop and study space in Hedrick Hall.",
+      "location": "Hedrick Hall, ground floor"
+    },
+    "bruin-cafe": {
+      "name": "Bruin Cafe",
+      "description": "Cafe serving coffee, snacks and grab-and-go items.",
+      "location": "Near Sproul Hall"
+    },
+    "bruin-store": {
+      "name": "Bruin Store",
+      "description": "Campus store selling UCLA merchandise, sundries, and snacks.",
+      "location": "Hill Top Shop, near Sproul Hall"
+    },
+    "reslife-office": {
+      "name": "Residential Life Office",
+      "description": "Resident services and info desk. Handles housing questions, accessibility requests and lost items.",
+      "location": "205 Bradley Hall (near Hedrick Hall)"
+    },
+    "dorm-lobbies": {
+      "name": "Dorm Building Lobbies",
+      "description": "Each residential building has a staffed front desk, restrooms, and water fountains accessible from the lobby.",
+      "location": "All Village residential buildings"
+    },
+    "parking-structure-rc": {
+      "name": "Village Parking & Drop-off",
+      "description": "Main parking structure for the Village. Drop-off zone on De Neve Dr. at the north entrance.",
+      "location": "Parking Structure RC, near Sunset Blvd."
+    },
+    "parking-lot-11": {
+      "name": "Parking Lot 11",
+      "description": "Surface lot on the west side of the Village. Pay by permit or daily pass.",
+      "location": "West Village, near Sunset Amphitheater"
     }
   },
   "facility": {

@@ -17,6 +17,7 @@ export const VENUES: Venue[] = [
   { id: 'sofi', name: 'SoFi Stadium', address: '1001 Stadium Dr, Inglewood, CA 90301', events: ['opening_ceremony', 'swimming'], shape: 'bowl' },
   { id: 'crypto-arena', name: 'Crypto.com Arena', address: '1111 S Figueroa St, Los Angeles, CA 90015', events: ['gymnastics'], shape: 'arena' },
   { id: 'intuit-dome', name: 'Intuit Dome', address: '3930 W Century Blvd, Inglewood, CA 90303', events: ['basketball'], shape: 'arena' },
+  { id: 'ucla-village', name: 'UCLA Village', address: 'De Neve Dr, Los Angeles, CA 90095', events: ['swimming'], shape: 'arena' },
 ];
 
 type Template = Omit<Facility, 'venueId'>;
@@ -335,10 +336,144 @@ export function getVenue(id: string | undefined): Venue | undefined {
   return VENUES.find(v => v.id === id);
 }
 
+// UCLA Village (Olympic Village). Sources (read 2026-11-29):
+//   https://housing.ucla.edu/maps
+//   https://dining.ucla.edu/dining-locations/
+//   https://transportation.ucla.edu/campus-parking/visitor-park
+// The venue map is a UCLA campus map (assets/images/UCLA_Village.png, 969×1069).
+// North is up. De Neve Dr. runs north–south through the centre. Sunset Blvd. is at the
+// top-right. Veteran Ave. is the western edge; Gayley Ave. runs along the south.
+// Pins are placed on the named buildings visible in the map image.
+const UCLA_VILLAGE: Template[] = [
+  {
+    // De Neve Dr. north entrance — the natural arrival point from Sunset Blvd. and Parking RC.
+    id: 'village-north-entrance', name: 'Village North Entrance', category: 'gate', x: 0.52, y: 0.05,
+    description: 'Main pedestrian entrance into the Village from Sunset Blvd. and Parking Structure RC.',
+    location: 'De Neve Dr. at Sunset Blvd.', walkMinutes: 2, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // Gayley Ave. south entrance — for visitors arriving from Westwood and south parking.
+    id: 'village-south-entrance', name: 'Village South Entrance', category: 'gate', x: 0.52, y: 0.97,
+    description: 'South pedestrian entrance from Gayley Ave. and Westwood.',
+    location: 'De Neve Dr. at Gayley Ave.', walkMinutes: 3, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // UCLA First Aid — Spieker Aquatics Center is the Olympic swimming venue; first aid is
+    // placed at the Spieker / Parking Structure RC area, top-right of the map.
+    id: 'first-aid-village', name: 'First Aid', category: 'first_aid', x: 0.73, y: 0.14,
+    description: 'On-site first aid station serving the Village during the Games.',
+    location: 'Near Spieker Aquatics Center / Parking Structure RC', walkMinutes: 5, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // Hedrick Summit — prominent labelled building in the upper-centre of the map.
+    id: 'hedrick-summit', name: 'Hedrick Summit', category: 'info', x: 0.47, y: 0.30,
+    description: 'Residential tower with a 24-hour info desk in the lobby. Restrooms available to residents and staff.',
+    location: 'Upper Village, north of Hedrick Hall', walkMinutes: 5, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // Rieber Hall — labelled building in the centre-east of the map.
+    id: 'rieber-hall', name: 'Rieber Court / Rieber Hall', category: 'restroom', x: 0.52, y: 0.67,
+    description: 'Residential complex with a lobby info desk, dining hall, and restrooms.',
+    location: 'Central Village, east of De Neve Dr.', walkMinutes: 4, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // Hitch / Sunset cluster — Hitch A–D and Hitch Commons visible in the west-centre.
+    id: 'sunset-village', name: 'Sunset Village', category: 'food', x: 0.26, y: 0.40,
+    description: 'Residential neighbourhood with dining options in the Hitch Commons area.',
+    location: 'West Village, off De Neve Dr.', walkMinutes: 6, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // De Neve Commons / De Neve cluster — south-east quadrant of the map.
+    id: 'de-neve-plaza', name: 'De Neve Plaza', category: 'food', x: 0.75, y: 0.89,
+    description: 'Residential plaza with a dining hall and food venues. All-gender restrooms in every building.',
+    location: 'South Village, off De Neve Dr.', walkMinutes: 7, wait: 'short', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // Westwood Palm Apartments — labelled in the bottom-centre; closest on-map pin for
+    // off-campus Gayley Heights and Landfair Vista apartment complexes.
+    id: 'gayley-heights', name: 'Gayley Heights / Landfair Vista', category: 'parking', x: 0.55, y: 0.93,
+    description: 'Graduate and family apartment complexes just south of the main village, off Gayley Ave.',
+    location: 'Gayley Ave. near Westwood Palm Apartments', walkMinutes: 10, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // Carnesale Commons — large building at the east edge of the map, labelled "CARNESALE COMMONS".
+    id: 'carnesale-commons', name: 'Carnesale Commons (Bruin Plate)', category: 'food', x: 0.86, y: 0.59,
+    description: 'All-you-care-to-eat dining hall (Bruin Plate) with water fountains and accessible restrooms.',
+    location: 'East Village, near Sproul Hall', walkMinutes: 8, wait: 'short', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }, { id: 'busy_before_events', tone: 'note' }],
+  },
+  {
+    // Covel Commons — labelled building east of Hedrick Summit; home to Café 1919, Rendezvous, and The Drey.
+    id: 'covel-commons-dining', name: 'Covel Commons Dining', category: 'food', x: 0.80, y: 0.47,
+    description: 'Home to Café 1919, Rendezvous, and The Drey. Restrooms on every floor.',
+    location: 'East Village, Covel Commons', walkMinutes: 6, wait: 'short', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // The Study at Hedrick — coffee shop inside Hedrick Hall, centre of map.
+    id: 'study-at-hedrick', name: 'The Study at Hedrick', category: 'food', x: 0.49, y: 0.47,
+    description: 'Coffee shop and study space in Hedrick Hall.',
+    location: 'Hedrick Hall, ground floor', walkMinutes: 4, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // Bruin Café — small café in the Sproul area, centre-east.
+    id: 'bruin-cafe', name: 'Bruin Café', category: 'food', x: 0.71, y: 0.60,
+    description: 'Café serving coffee, snacks and grab-and-go items.',
+    location: 'Near Sproul Hall', walkMinutes: 7, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // Bruin Store — labelled "HILL TOP SHOP" on the map, near Sproul Hall / Rieber area.
+    id: 'bruin-store', name: 'Bruin Store', category: 'gate', x: 0.71, y: 0.55,
+    description: 'Campus store selling UCLA merchandise, sundries, and snacks.',
+    location: 'Hill Top Shop, near Sproul Hall', walkMinutes: 7, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // Residential Life Office — 205 Bradley Hall. Bradley is not separately labelled; closest
+    // labelled building is Hedrick Hall in the centre. Pin placed there.
+    id: 'reslife-office', name: 'Residential Life Office', category: 'info', x: 0.51, y: 0.50,
+    description: 'Resident services and info desk. Handles housing questions, accessibility requests and lost items.',
+    location: '205 Bradley Hall (near Hedrick Hall)', walkMinutes: 5, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }, { id: 'lost_items', tone: 'note' }],
+  },
+  {
+    // Building lobbies — representative pin at Hedrick Hall, the most central dorm.
+    id: 'dorm-lobbies', name: 'Dorm Building Lobbies', category: 'restroom', x: 0.45, y: 0.45,
+    description: 'Each residential building has a staffed front desk, restrooms, and water fountains accessible from the lobby.',
+    location: 'All Village residential buildings', walkMinutes: 3, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }],
+  },
+  {
+    // Parking Structure RC — labelled top-right of the map, near Sunset Blvd.
+    id: 'parking-structure-rc', name: 'Village Parking & Drop-off', category: 'parking', x: 0.70, y: 0.09,
+    description: 'Main parking structure for the Village. Drop-off zone on De Neve Dr. at the north entrance.',
+    location: 'Parking Structure RC, near Sunset Blvd.', walkMinutes: 9, wait: 'short', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }, { id: 'rideshare', tone: 'note' }],
+  },
+  {
+    // Parking Lot 11 — labelled west side of the map, near Sunset Amphitheater.
+    id: 'parking-lot-11', name: 'Parking Lot 11', category: 'parking', x: 0.26, y: 0.14,
+    description: 'Surface lot on the west side of the Village. Pay by permit or daily pass.',
+    location: 'West Village, near Sunset Amphitheater', walkMinutes: 8, wait: 'none', accessible: true,
+    tags: [{ id: 'accessible', tone: 'good' }, { id: 'permit_needed', tone: 'note' }],
+  },
+];
+
 const VENUE_FACILITIES: Readonly<Record<string, Template[]>> = {
   sofi: SOFI,
   'crypto-arena': CRYPTO_ARENA,
   'intuit-dome': INTUIT_DOME,
+  'ucla-village': UCLA_VILLAGE,
 };
 
 const built = new Map<string, Facility[]>();

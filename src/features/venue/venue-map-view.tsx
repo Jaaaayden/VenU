@@ -46,6 +46,7 @@ const NATIVE_LTR = Platform.OS === 'web' ? null : ({ direction: 'ltr' } as const
 /** Bundled local map images keyed by the 'local:…' sentinel used in venue-maps.ts. */
 const LOCAL_IMAGES: Record<string, number> = {
   'local:crypto-arena-map': require('../../../assets/images/Crypto.com Arena Seating Blueprint.png'),
+  'local:ucla-village-map': require('../../../assets/images/UCLA_Village.png'),
 };
 
 /** Resolves a VenueMapImage to an expo-image source: a require() number for locals, a URI object for remotes. */

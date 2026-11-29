@@ -63,6 +63,19 @@ const MAPS: Readonly<Record<string, VenueMap>> = {
     widthMeters: 900,
     arrival: 'main-entrance',
   },
+  // UCLA campus map (969×1069) bundled as a local asset. North is up. De Neve Dr. runs
+  // north–south through the centre; Sunset Blvd. is at the top-right; Veteran Ave. is the
+  // west edge; Gayley Ave. is at the south. Building names are labelled on the image.
+  // widthMeters: Veteran Ave. to De Neve Dr. is roughly 500 m across the left half of the image.
+  'ucla-village': {
+    source: 'UCLA Housing',
+    pageUrl: 'https://housing.ucla.edu/maps',
+    image: { url: 'local:ucla-village-map', width: 969, height: 1069 },
+    shape: 'arena',
+    focus: [0.1, 0.05, 0.95, 0.98],
+    widthMeters: 1000,
+    arrival: 'village-north-entrance',
+  },
   // Seating blueprint (1425×1104) bundled as a local asset — use the special "local:" prefix so
   // venue-map-view.tsx can resolve it via require() without polluting this plain TS module with
   // a React Native require() call that breaks Jest. North is up (compass shown top-left).

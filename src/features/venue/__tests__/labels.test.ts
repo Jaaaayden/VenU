@@ -78,8 +78,8 @@ describe('venue labels', () => {
 describe('search in the app language', () => {
   it('finds venues and facilities by translated words, and still by English', async () => {
     await i18n.changeLanguage('es');
-    expect(searchVenues('natación').map(v => v.id)).toEqual(['sofi']);
-    expect(searchVenues('swimming').map(v => v.id)).toEqual(['sofi']);
+    expect(searchVenues('natación').map(v => v.id)).toEqual(['sofi', 'ucla-village']);
+    expect(searchVenues('swimming').map(v => v.id)).toEqual(['sofi', 'ucla-village']);
     expect(searchFacilities(sofiFacilities, 'rampa', null).map(f => f.id)).toEqual(['pedestrian-ramp']);
     expect(searchFacilities(sofiFacilities, 'ramp', 'accessible').map(f => f.id)).toEqual(['pedestrian-ramp']);
   });
@@ -87,7 +87,7 @@ describe('search in the app language', () => {
   it('ignores accents, digit scripts, Arabic vs Persian letters and curly apostrophes', () => {
     const ids = (q: string, lang: string) => searchFacilities(sofiFacilities, q, null, i18n.getFixedT(lang, 'venue')).map(f => f.id);
     expect(ids('entree 4', 'fr')).toEqual(['entry-4']);
-    expect(searchVenues('natacion', undefined, i18n.getFixedT('es', 'venue')).map(v => v.id)).toEqual(['sofi']);
+    expect(searchVenues('natacion', undefined, i18n.getFixedT('es', 'venue')).map(v => v.id)).toEqual(['sofi', 'ucla-village']);
     expect(ids('ورودی 4', 'fa')).toEqual(['entry-4']); // shown as ورودی ۴
     expect(ids('المدخل ٤', 'ar')).toEqual(['entry-4']); // shown as المدخل 4
     expect(ids('ورودي ۴', 'fa')).toEqual(['entry-4']); // typed with the Arabic ي
