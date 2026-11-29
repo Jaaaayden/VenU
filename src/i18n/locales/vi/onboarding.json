@@ -1,84 +1,121 @@
-﻿{
-    "welcome":  {
-                    "createAccount":  "Táº¡o tÃ i khoáº£n",
-                    "or":  "hoáº·c",
-                    "visitor":  "TÃ´i lÃ  khÃ¡ch tham quan",
-                    "volunteer":  "TÃ´i lÃ  tÃ¬nh nguyá»‡n viÃªn",
-                    "roleQuestion":  "KhÃ¡ch tham quan hay tÃ¬nh nguyá»‡n viÃªn?",
-                    "signIn":  "ÄÄƒng nháº­p",
-                    "socialTitle":  "HOáº¶C Ä‘Äƒng kÃ½ báº±ng",
-                    "socialSoon":  "ÄÄƒng nháº­p báº±ng Google, Apple vÃ  Facebook sáº½ sá»›m ra máº¯t.",
-                    "languageTitle":  "NgÃ´n ngá»¯ á»©ng dá»¥ng",
-                    "continueAsGuest":  "Tiếp tục với tư cách khách"
-                },
-    "auth":  {
-                 "languagePill":  "NgÃ´n ngá»¯ á»©ng dá»¥ng: {{language}}",
-                 "languagePillHint":  "Má»Ÿ danh sÃ¡ch ngÃ´n ngá»¯",
-                 "signUpWith":  "ÄÄƒng kÃ½ báº±ng {{provider}}",
-                 "devMode":  "Cháº¿ Ä‘á»™ phÃ¡t triá»ƒn: chÆ°a cÃ³ khÃ³a Supabase nÃªn bá» qua Ä‘Äƒng nháº­p vÃ  dá»¯ liá»‡u chá»‰ lÆ°u trÃªn thiáº¿t bá»‹ nÃ y.",
-                 "name":  "TÃªn",
-                 "namePlaceholder":  "Nháº­p tÃªn",
-                 "email":  "ThÆ° Ä‘iá»‡n tá»­",
-                 "emailPlaceholder":  "Nháº­p email",
-                 "username":  "TÃªn ngÆ°á»i dÃ¹ng",
-                 "usernamePlaceholder":  "Nháº­p tÃªn ngÆ°á»i dÃ¹ng",
-                 "usernameHint":  "3â€“20 chá»¯ cÃ¡i, sá»‘, _ hoáº·c .",
-                 "password":  "Máº­t kháº©u",
-                 "passwordPlaceholder":  "Nháº­p máº­t kháº©u"
-             },
-    "signIn":  {
-                   "title":  "ÄÄƒng nháº­p",
-                   "identifierPlaceholder":  "Nháº­p tÃªn ngÆ°á»i dÃ¹ng hoáº·c email",
-                   "noAccount":  "ChÆ°a cÃ³ tÃ i khoáº£n?",
-                   "signUp":  "ÄÄƒng kÃ½",
-                   "forgot":  "QuÃªn máº­t kháº©u?",
-                   "forgotSoon":  "TÃ­nh nÄƒng Ä‘áº·t láº¡i máº­t kháº©u sáº½ sá»›m ra máº¯t.",
-                   "confirmNotice":  "Kiá»ƒm tra email Ä‘á»ƒ xÃ¡c nháº­n tÃ i khoáº£n, rá»“i Ä‘Äƒng nháº­p.",
-                   "submit":  "ÄÄƒng nháº­p"
-               },
-    "signUp":  {
-                   "title":  "Táº¡o tÃ i khoáº£n",
-                   "haveAccount":  "ÄÃ£ cÃ³ tÃ i khoáº£n?",
-                   "signIn":  "ÄÄƒng nháº­p",
-                   "agree":  "Äá»“ng Ã½ vá»›i \u003ca\u003eÄiá»u khoáº£n \u0026 Äiá»u kiá»‡n\u003c/a\u003e",
-                   "agreeLabel":  "Äá»“ng Ã½ vá»›i Äiá»u khoáº£n \u0026 Äiá»u kiá»‡n",
-                   "submit":  "Táº¡o tÃ i khoáº£n"
-               },
-    "validate":  {
-                     "email":  "Nháº­p email há»£p lá»‡.",
-                     "identifier":  "Nháº­p tÃªn ngÆ°á»i dÃ¹ng hoáº·c email.",
-                     "usernameLength":  "TÃªn ngÆ°á»i dÃ¹ng cáº§n {{min}}â€“{{max}} kÃ½ tá»±.",
-                     "usernameChars":  "TÃªn ngÆ°á»i dÃ¹ng chá»‰ gá»“m chá»¯ cÃ¡i khÃ´ng dáº¥u, sá»‘, _ vÃ  .",
-                     "passwordLength":  "Máº­t kháº©u cáº§n Ã­t nháº¥t {{min}} kÃ½ tá»±.",
-                     "password":  "Nháº­p máº­t kháº©u cá»§a báº¡n.",
-                     "terms":  "Äá»“ng Ã½ vá»›i Äiá»u khoáº£n \u0026 Äiá»u kiá»‡n Ä‘á»ƒ tiáº¿p tá»¥c."
-                 },
-    "gate":  {
-                 "offlineTitle":  "KhÃ´ng thá»ƒ káº¿t ná»‘i VenU",
-                 "errorTitle":  "KhÃ´ng táº£i Ä‘Æ°á»£c há»“ sÆ¡ cá»§a báº¡n",
-                 "offlineBody":  "Kiá»ƒm tra káº¿t ná»‘i vÃ  thá»­ láº¡i. Báº¡n váº«n Ä‘ang Ä‘Äƒng nháº­p."
-             },
-    "role":  {
-                 "title":  "Báº¡n sáº½ dÃ¹ng VenU tháº¿ nÃ o?",
-                 "subtitle":  "Äá»ƒ chÃºng tÃ´i há»i Ä‘Ãºng cÃ¢u há»i.",
-                 "visitorTitle":  "TÃ´i lÃ  khÃ¡ch tham quan",
-                 "visitorBody":  "Nháº­n trá»£ giÃºp táº¡i Ä‘á»‹a Ä‘iá»ƒm báº±ng ngÃ´n ngá»¯ cá»§a báº¡n.",
-                 "volunteerTitle":  "TÃ´i lÃ  tÃ¬nh nguyá»‡n viÃªn LA28",
-                 "volunteerBody":  "GiÃºp khÃ¡ch tham quan gáº§n báº¡n. Báº¡n sáº½ hiá»‡n lÃ  chÆ°a xÃ¡c minh cho Ä‘áº¿n khi LA28 xÃ¡c nháº­n."
-             },
-    "steps":  {
-                  "languagesTitle":  "Chá»n ngÃ´n ngá»¯ cá»§a báº¡n",
-                  "languagesSubtitle":  "Äá»ƒ báº¡n dá»… trÃ² chuyá»‡n vá»›i tÃ¬nh nguyá»‡n viÃªn.",
-                  "languagesSubtitleVolunteer":  "Äá»ƒ báº¡n dá»… trÃ² chuyá»‡n vá»›i khÃ¡ch tham quan.",
-                  "preferencesTitle":  "NgÆ°á»i báº¡n muá»‘n Ä‘Æ°á»£c giÃºp",
-                  "preferencesSubtitle":  "Äá»ƒ chÃºng tÃ´i tÃ¬m Ä‘Ãºng ngÆ°á»i giÃºp báº¡n. Báº¡n cÃ³ thá»ƒ thay Ä‘á»•i báº¥t cá»© lÃºc nÃ o trong cÃ i Ä‘áº·t.",
-                  "photoTitle":  "Chá»n áº£nh Ä‘áº¡i diá»‡n",
-                  "photoSubtitle":  "Äá»ƒ tÃ¬nh nguyá»‡n viÃªn dá»… tÃ¬m tháº¥y báº¡n hÆ¡n. Báº¡n cÃ³ thá»ƒ thay Ä‘á»•i báº¥t cá»© lÃºc nÃ o trong há»“ sÆ¡ cá»§a báº¡n.",
-                  "photoSubtitleVolunteer":  "Äá»ƒ khÃ¡ch tham quan nháº­n ra báº¡n. Báº¡n cÃ³ thá»ƒ thay Ä‘á»•i báº¥t cá»© lÃºc nÃ o trong há»“ sÆ¡ cá»§a báº¡n.",
-                  "finish":  "HoÃ n táº¥t"
-              },
-    "setup":  {
-                  "volunteerTitle":  "Há»“ sÆ¡ tÃ¬nh nguyá»‡n viÃªn",
-                  "volunteerSubtitle":  "Äá»ƒ chÃºng tÃ´i gá»­i Ä‘áº¿n báº¡n nhá»¯ng khÃ¡ch tham quan báº¡n giÃºp Ä‘Æ°á»£c nhiá»u nháº¥t."
-              }
+{
+  "welcome": {
+    "createAccount": "Tạo tài khoản",
+    "or": "hoặc",
+    "visitor": "Tôi là khách tham quan",
+    "volunteer": "Tôi là tình nguyện viên",
+    "roleQuestion": "Khách tham quan hay tình nguyện viên?",
+    "signIn": "Đăng nhập",
+    "socialTitle": "HOẶC đăng ký bằng",
+    "languageTitle": "Ngôn ngữ ứng dụng",
+    "continueAsGuest": "Tiếp tục với tư cách khách",
+    "accountDeleted": "Tài khoản của bạn đã bị xóa. Bạn có thể tạo tài khoản mới bất cứ lúc nào.",
+    "signInKept": "Hồ sơ và ảnh của bạn đã bị xóa. Thông tin đăng nhập (email) vẫn còn; hãy nhờ nhóm VenU xóa giúp."
+  },
+  "auth": {
+    "languagePill": "Ngôn ngữ ứng dụng: {{language}}",
+    "languagePillHint": "Mở danh sách ngôn ngữ",
+    "signUpWith": "Đăng ký bằng {{provider}}",
+    "devMode": "Chế độ phát triển: chưa có khóa Supabase nên bỏ qua đăng nhập và dữ liệu chỉ lưu trên thiết bị này.",
+    "name": "Tên",
+    "namePlaceholder": "Nhập tên",
+    "email": "Thư điện tử",
+    "emailPlaceholder": "Nhập email",
+    "username": "Tên người dùng",
+    "usernamePlaceholder": "Nhập tên người dùng",
+    "usernameHint": "3–20 chữ cái, số, _ hoặc .",
+    "password": "Mật khẩu",
+    "passwordPlaceholder": "Nhập mật khẩu"
+  },
+  "signIn": {
+    "title": "Đăng nhập",
+    "identifierPlaceholder": "Nhập tên người dùng hoặc email",
+    "noAccount": "Chưa có tài khoản?",
+    "signUp": "Đăng ký",
+    "forgot": "Quên mật khẩu?",
+    "confirmNotice": "Kiểm tra email để xác nhận tài khoản, rồi đăng nhập.",
+    "confirmBlocked": "Bạn cần xác minh email trước khi đăng nhập.",
+    "resend": "Gửi lại email xác nhận",
+    "resendSent": "Đã gửi email — hãy kiểm tra hộp thư đến.",
+    "resendError": "Không gửi lại được. Hãy thử lại.",
+    "resetNotice": "Đã đổi mật khẩu. Hãy đăng nhập bằng mật khẩu mới.",
+    "submit": "Đăng nhập"
+  },
+  "signUp": {
+    "title": "Tạo tài khoản",
+    "haveAccount": "Đã có tài khoản?",
+    "signIn": "Đăng nhập",
+    "agree": "Đồng ý với <a>Điều khoản & Điều kiện</a>",
+    "agreeLabel": "Đồng ý với Điều khoản & Điều kiện",
+    "submit": "Tạo tài khoản"
+  },
+  "forgot": {
+    "title": "Quên mật khẩu",
+    "intro": "Nhập tên người dùng hoặc email. Chúng tôi sẽ gửi email kèm liên kết để bạn chọn mật khẩu mới.",
+    "identifier": "Tên người dùng hoặc email",
+    "submit": "Gửi liên kết",
+    "resend": "Gửi lại",
+    "sent": "Nếu có tài khoản với tên người dùng hoặc email đó, chúng tôi đã gửi liên kết. Hãy kiểm tra hộp thư.",
+    "useEmail": "Chưa thể đặt lại bằng tên người dùng. Hãy nhập email.",
+    "remembered": "Đã nhớ ra?"
+  },
+  "reset": {
+    "title": "Mật khẩu mới",
+    "intro": "Chọn mật khẩu mới cho tài khoản của bạn.",
+    "password": "Mật khẩu mới",
+    "passwordPlaceholder": "Nhập mật khẩu mới",
+    "confirm": "Xác nhận mật khẩu",
+    "confirmPlaceholder": "Nhập lại lần nữa",
+    "submit": "Lưu mật khẩu",
+    "checking": "Đang kiểm tra liên kết…",
+    "badLink": "Liên kết này không dùng được. Hãy yêu cầu liên kết mới.",
+    "noLink": "Hãy mở trang này từ liên kết trong email đặt lại mật khẩu.",
+    "newLink": "Gửi liên kết mới"
+  },
+  "social": {
+    "notEnabled": "Đăng nhập bằng {{provider}} chưa được thiết lập. Hãy tạo tài khoản bằng email.",
+    "notEnabledAny": "Cách đăng nhập này chưa được thiết lập. Hãy tạo tài khoản bằng email.",
+    "cancelled": "Đã hủy đăng nhập. Hãy thử lại hoặc dùng email.",
+    "failed": "Không đăng nhập được bằng tài khoản đó. Hãy thử lại hoặc dùng email.",
+    "failedTitle": "Không đăng nhập được",
+    "signingIn": "Đang đăng nhập…"
+  },
+  "validate": {
+    "email": "Nhập email hợp lệ.",
+    "identifier": "Nhập tên người dùng hoặc email.",
+    "usernameLength": "Tên người dùng cần {{min}}–{{max}} ký tự.",
+    "usernameChars": "Tên người dùng chỉ gồm chữ cái không dấu, số, _ và .",
+    "passwordLength": "Mật khẩu cần ít nhất {{min}} ký tự.",
+    "passwordMatch": "Mật khẩu không khớp.",
+    "password": "Nhập mật khẩu của bạn.",
+    "terms": "Đồng ý với Điều khoản & Điều kiện để tiếp tục."
+  },
+  "gate": {
+    "offlineTitle": "Không thể kết nối VenU",
+    "errorTitle": "Không tải được hồ sơ của bạn",
+    "offlineBody": "Kiểm tra kết nối và thử lại. Bạn vẫn đang đăng nhập."
+  },
+  "role": {
+    "title": "Bạn sẽ dùng VenU thế nào?",
+    "subtitle": "Để chúng tôi hỏi đúng câu hỏi.",
+    "visitorTitle": "Tôi là khách tham quan",
+    "visitorBody": "Nhận trợ giúp tại địa điểm bằng ngôn ngữ của bạn.",
+    "volunteerTitle": "Tôi là tình nguyện viên LA28",
+    "volunteerBody": "Giúp khách tham quan gần bạn. Bạn sẽ hiện là chưa xác minh cho đến khi LA28 xác nhận."
+  },
+  "steps": {
+    "languagesTitle": "Chọn ngôn ngữ của bạn",
+    "languagesSubtitle": "Để bạn dễ trò chuyện với tình nguyện viên.",
+    "languagesSubtitleVolunteer": "Để bạn dễ trò chuyện với khách tham quan.",
+    "preferencesTitle": "Người bạn muốn được giúp",
+    "preferencesSubtitle": "Để chúng tôi tìm đúng người giúp bạn. Bạn có thể thay đổi bất cứ lúc nào trong cài đặt.",
+    "photoTitle": "Chọn ảnh đại diện",
+    "photoSubtitle": "Để tình nguyện viên dễ tìm thấy bạn hơn. Bạn có thể thay đổi bất cứ lúc nào trong hồ sơ của bạn.",
+    "photoSubtitleVolunteer": "Để khách tham quan nhận ra bạn. Bạn có thể thay đổi bất cứ lúc nào trong hồ sơ của bạn.",
+    "finish": "Hoàn tất"
+  },
+  "setup": {
+    "volunteerTitle": "Hồ sơ tình nguyện viên",
+    "volunteerSubtitle": "Để chúng tôi gửi đến bạn những khách tham quan bạn giúp được nhiều nhất."
+  }
 }

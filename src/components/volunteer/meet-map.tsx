@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors, Face, Fonts } from '@/constants/theme';
 import { useT } from '@/i18n';
 
 const H = 200;
@@ -31,8 +31,10 @@ function fitLabel(label: string, max: number): string {
 /**
  * `place`: where you wait, in the language on screen ("Entry 4", or the venue with no spot).
  * `distanceLabel`: "180 ft", or null when the service doesn't know (live matching).
+ * `nearYou`: a guest demo, matched by the phone's location: the pill says "Near you" and the
+ * screen-reader label leaves the place out ("walking to you", not "walking to you at Near you").
  */
-export function MeetMap({ volunteerName, distanceLabel, place }: { volunteerName: string; distanceLabel: string | null; place: string }) {
+export function MeetMap({ volunteerName, distanceLabel, place, nearYou = false }: { volunteerName: string; distanceLabel: string | null; place: string; nearYou?: boolean }) {
   const [w, setW] = useState(0);
   const t = useT('volunteer');
   const gate = fitLabel(place, Math.max(64, w * 0.84));
@@ -44,6 +46,9 @@ export function MeetMap({ volunteerName, distanceLabel, place }: { volunteerName
   // You stand at the ramp near the left; the volunteer walks in along the concourse from the right.
   const you = { x: w * 0.26, y: H * 0.64 };
   const vol = { x: w * 0.8, y: H * 0.36 };
+  // The volunteer's name as given ("Sam", or a demo's "Demo Helper 005"), fitted between the pin and the right edge.
+  const volLabel = fitLabel(volunteerName, Math.max(68, Math.min(140, (w - vol.x) * 2 - 12)));
+  const volW = pillWidth(volLabel, 68);
   const route = `M${vol.x} ${vol.y} C${w * 0.62} ${H * 0.3} ${w * 0.5} ${H * 0.72} ${you.x + 14} ${you.y}`;
 
   return (
@@ -51,7 +56,11 @@ export function MeetMap({ volunteerName, distanceLabel, place }: { volunteerName
       style={styles.wrap}
       onLayout={onLayout}
       role="img"
-      aria-label={distanceLabel ? t('map.label', { name: volunteerName, distance: distanceLabel, place }) : t('map.labelNoDistance', { name: volunteerName, place })}>
+      aria-label={
+        nearYou
+          ? distanceLabel ? t('map.labelNear', { name: volunteerName, distance: distanceLabel }) : t('map.labelNearNoDistance', { name: volunteerName })
+          : distanceLabel ? t('map.label', { name: volunteerName, distance: distanceLabel, place }) : t('map.labelNoDistance', { name: volunteerName, place })
+      }>
       {w > 0 && (
         <Svg width={w} height={H}>
           <Rect x={0} y={0} width={w} height={H} fill={Colors.surfaceAlt} />
@@ -69,7 +78,7 @@ export function MeetMap({ volunteerName, distanceLabel, place }: { volunteerName
           {/* The meeting spot */}
           <G>
             <Rect x={w * 0.1} y={H * 0.78} width={gateW} height={24} rx={6} fill={Colors.ink} />
-            <SvgText x={w * 0.1 + gateW / 2} y={H * 0.78 + 16} fontSize={12} fontFamily={Fonts.textBold} fill={Colors.onPrimary} textAnchor="middle">
+            <SvgText x={w * 0.1 + gateW / 2} y={H * 0.78 + 16} fontSize={12} fontFamily={Fonts.textBold} fontWeight={Face.textBold.fontWeight} fill={Colors.onPrimary} textAnchor="middle">
               {gate}
             </SvgText>
           </G>
@@ -77,18 +86,18 @@ export function MeetMap({ volunteerName, distanceLabel, place }: { volunteerName
           <Path d={route} stroke={Colors.primary} strokeWidth={3} strokeDasharray="2 7" strokeLinecap="round" fill="none" />
           {/* Volunteer */}
           <Circle cx={vol.x} cy={vol.y} r={17} fill={Colors.success} stroke={Colors.surface} strokeWidth={3} />
-          <SvgText x={vol.x} y={vol.y + 5} fontSize={14} fontFamily={Fonts.textBold} fill={Colors.onPrimary} textAnchor="middle">
+          <SvgText x={vol.x} y={vol.y + 5} fontSize={14} fontFamily={Fonts.textBold} fontWeight={Face.textBold.fontWeight} fill={Colors.onPrimary} textAnchor="middle">
             {volunteerName.charAt(0)}
           </SvgText>
-          <Rect x={vol.x - 34} y={vol.y + 22} width={68} height={20} rx={10} fill={Colors.surface} />
-          <SvgText x={vol.x} y={vol.y + 36} fontSize={12} fontFamily={Fonts.textSemiBold} fill={Colors.text} textAnchor="middle">
-            {volunteerName.split(' ')[0]}
+          <Rect x={vol.x - volW / 2} y={vol.y + 22} width={volW} height={20} rx={10} fill={Colors.surface} />
+          <SvgText x={vol.x} y={vol.y + 36} fontSize={12} fontFamily={Fonts.textSemiBold} fontWeight={Face.textSemiBold.fontWeight} fill={Colors.text} textAnchor="middle">
+            {volLabel}
           </SvgText>
           {/* You */}
           <Circle cx={you.x} cy={you.y} r={22} fill={Colors.primary} opacity={0.18} />
           <Circle cx={you.x} cy={you.y} r={10} fill={Colors.primary} stroke={Colors.surface} strokeWidth={3} />
           <Rect x={you.x - youW / 2} y={you.y - 44} width={youW} height={20} rx={10} fill={Colors.surface} />
-          <SvgText x={you.x} y={you.y - 30} fontSize={12} fontFamily={Fonts.textSemiBold} fill={Colors.primary} textAnchor="middle">
+          <SvgText x={you.x} y={you.y - 30} fontSize={12} fontFamily={Fonts.textSemiBold} fontWeight={Face.textSemiBold.fontWeight} fill={Colors.primary} textAnchor="middle">
             {youLabel}
           </SvgText>
         </Svg>

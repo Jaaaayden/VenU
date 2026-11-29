@@ -75,6 +75,17 @@ export function createDemoBackend(base: VolunteerBackend, options: DemoBackendOp
       demoRequests.delete(requestId);
       return chat.cancelRequest(requestId);
     },
+    // A demo search that runs out of time: nobody else can have taken it, so it's always withdrawn.
+    async withdrawRequest(requestId) {
+      if (!isDemoRequest(requestId)) {
+        if (base.withdrawRequest) return base.withdrawRequest(requestId);
+        await base.cancelRequest(requestId);
+        return null;
+      }
+      demoRequests.delete(requestId);
+      await chat.cancelRequest(requestId);
+      return null;
+    },
     sendMessage(requestId, text, lang) {
       return isDemoRequest(requestId)
         ? chat.sendMessage(requestId, text, lang)

@@ -5,7 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { FigmaIcon, type FigmaIconName } from '@/components/icons/figma-icon';
-import { Colors, Fonts, Radius, Spacing, Type } from '@/constants/theme';
+import { Colors, Face, Fonts, Radius, Spacing, Type } from '@/constants/theme';
 import { formatDistance } from '@/features/volunteer/format';
 import { meetSpotName, meetVenueName } from '@/features/volunteer/meet-point';
 import { volunteerRequests } from '@/features/volunteer/request-store';
@@ -51,7 +51,13 @@ export function MatchView({ request, match, unread }: { request: HelpRequest; ma
         </View>
       </View>
 
-      <MeetMap volunteerName={v.name} distanceLabel={distance} place={meetSpotName(request.location, tv) ?? meetVenueName(request.location)} />
+      <MeetMap
+        volunteerName={v.name}
+        distanceLabel={distance}
+        // A guest demo is matched by the phone's location (src/features/volunteer/demo-location.ts), not the venue.
+        place={match.demo ? t('map.nearYou') : meetSpotName(request.location, tv) ?? meetVenueName(request.location)}
+        nearYou={!!match.demo}
+      />
 
       <View style={[styles.gutter, styles.card]}>
         <View style={styles.who}>
@@ -149,7 +155,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.success,
   },
   statusText: { flex: 1, gap: 4 },
-  statusTitle: { fontFamily: Fonts.displayMedium, fontSize: 16, lineHeight: 20, color: Colors.onPrimary },
+  statusTitle: { ...Face.displayMedium, fontSize: 16, lineHeight: 20, color: Colors.onPrimary },
   statusSub: { fontFamily: Fonts.text, fontSize: 14, lineHeight: 18, color: Colors.onPrimary },
   card: { gap: Spacing.lg, paddingTop: Spacing.sm },
   who: { flexDirection: 'row', alignItems: 'center', gap: 15, paddingHorizontal: Spacing.sm },

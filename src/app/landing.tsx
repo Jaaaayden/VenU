@@ -3,21 +3,25 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { LogoMark } from '@/components/wordmark';
-import { Colors, Fonts, Spacing, Type } from '@/constants/theme';
+import { LogoReveal } from '@/components/logo-reveal';
+import { Colors, Face, Spacing, Type } from '@/constants/theme';
+import type { OAuthProvider } from '@/features/auth/auth-redirect';
 import { SocialButtons, WelcomeLanguagePill } from '@/features/auth/auth-ui';
 import { OnboardingScreen } from '@/features/auth/onboarding-screen';
 import { readPendingSetup } from '@/features/auth/pending-setup';
 import { useSignedInHref } from '@/features/auth/use-auth-form';
 import { useProfile } from '@/features/profile/profile-context';
-import { useT } from '@/i18n';
+import i18n, { useT } from '@/i18n';
+import { signInWithProvider } from '@/lib/account';
+import { friendlyError } from '@/lib/errors';
 
 /** After the visitor/volunteer choice (Figma Onboarding 2.0, 482:31962): Create Account, Sign In, or (visitors only) Continue as Guest. */
 export default function LandingScreen() {
   const signedInHref = useSignedInHref();
-  const { signInAsGuest } = useProfile();
+  const { refresh, signInAsGuest } = useProfile();
   const t = useT('onboarding');
-  const [socialNote, setSocialNote] = useState(false);
+  const [socialError, setSocialError] = useState<string | null>(null);
+  const [busy, setBusy] = useState<OAuthProvider | null>(null);
   const [isVisitor, setIsVisitor] = useState(false);
   const [guestBusy, setGuestBusy] = useState(false);
 
@@ -27,11 +31,33 @@ export default function LandingScreen() {
 
   if (signedInHref) return <Redirect href={signedInHref} />;
 
+  // Web leaves for the provider (and /auth-callback finishes); a phone finishes here, and the
+  // redirect above moves on once the profile has loaded.
+  async function social(provider: OAuthProvider) {
+    if (busy) return;
+    setBusy(provider);
+    setSocialError(null);
+    try {
+      const result = await signInWithProvider(provider);
+      if (!result.ok) {
+        if ('error' in result) setSocialError(result.error);
+      } else if (!result.leaving) {
+        await refresh();
+      }
+    } catch (e) {
+      setSocialError(friendlyError(e));
+    } finally {
+      // Also when leaving: coming Back from the provider can restore this page as it was.
+      setBusy(null);
+    }
+  }
+
   async function handleGuestSignIn() {
-    if (guestBusy) return;
+    if (guestBusy || busy) return;
     setGuestBusy(true);
     try {
-      await signInAsGuest('', 'en');
+      // In the language on screen, so a guest doesn't flip to English.
+      await signInAsGuest('', i18n.language);
       // signedInHref will update and redirect automatically once profile is loaded.
     } catch {
       setGuestBusy(false);
@@ -41,7 +67,7 @@ export default function LandingScreen() {
   return (
     <OnboardingScreen pill={<WelcomeLanguagePill />}>
       <View style={styles.hero}>
-        <LogoMark size={100} />
+        <LogoReveal size={100} />
         <Text style={styles.name} accessibilityRole="header">VenU</Text>
       </View>
 
@@ -65,10 +91,10 @@ export default function LandingScreen() {
 
       <View style={styles.social}>
         <Text style={styles.socialTitle}>{t('welcome.socialTitle')}</Text>
-        <SocialButtons onPress={() => setSocialNote(true)} />
-        {socialNote && (
-          <Text style={styles.note} accessibilityLiveRegion="polite">
-            {t('welcome.socialSoon')}
+        <SocialButtons onPress={p => void social(p)} busy={busy} />
+        {socialError && (
+          <Text style={styles.error} accessibilityLiveRegion="polite">
+            {socialError}
           </Text>
         )}
       </View>
@@ -78,11 +104,11 @@ export default function LandingScreen() {
 
 const styles = StyleSheet.create({
   hero: { alignItems: 'center', marginTop: 72, gap: Spacing.lg },
-  name: { fontFamily: Fonts.displaySemiBold, fontSize: 25, lineHeight: 30, color: Colors.text },
+  name: { ...Face.displaySemiBold, fontSize: 25, lineHeight: 30, color: Colors.text },
   actions: { alignItems: 'center', marginTop: 72, gap: Spacing.lg },
   action: { width: 260, maxWidth: '100%', minHeight: 72 },
   or: { ...Type.body },
   social: { alignItems: 'center', marginTop: 48, gap: Spacing.lg },
   socialTitle: { ...Type.body, color: Colors.textFaint },
-  note: { ...Type.caption, textAlign: 'center' },
+  error: { ...Type.caption, color: Colors.danger, textAlign: 'center' },
 });

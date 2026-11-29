@@ -1,237 +1,240 @@
-﻿{
-    "tab":  {
-                "title":  "Há»“ sÆ¡",
-                "visitor":  "KhÃ¡ch tham quan",
-                "volunteer":  "TÃ¬nh nguyá»‡n viÃªn",
-                "verified":  "âœ“ ÄÃ£ xÃ¡c minh LA28",
-                "unverified":  "ChÆ°a xÃ¡c minh",
-                "sharedVisitor":  "Chia sáº» vá»›i ngÆ°á»i há»— trá»£",
-                "sharedVolunteer":  "Hiá»ƒn thá»‹ cho khÃ¡ch tham quan",
-                "account":  "TÃ i khoáº£n",
-                "support":  "Há»— trá»£",
-                "editProfile":  "Sá»­a há»“ sÆ¡",
-                "notifications":  "ThÃ´ng bÃ¡o",
-                "privacy":  "Quyá»n riÃªng tÆ° \u0026 dá»¯ liá»‡u",
-                "help":  "Trá»£ giÃºp \u0026 gÃ³p Ã½",
-                "terms":  "Äiá»u khoáº£n sá»­ dá»¥ng",
-                "signOutFailed":  "KhÃ´ng thá»ƒ Ä‘Äƒng xuáº¥t. {{reason}}",
-                "deleteWarning":  "Thao tÃ¡c nÃ y xÃ³a vÄ©nh viá»…n há»“ sÆ¡ vÃ  áº£nh cá»§a báº¡n. Báº¡n cÃ³ thá»ƒ táº¡o há»“ sÆ¡ má»›i sau.",
-                "deleteFailed":  "KhÃ´ng xÃ³a háº¿t Ä‘Æ°á»£c dá»¯ liá»‡u cá»§a báº¡n. {{reason}}",
-                "deleteData":  "XÃ³a dá»¯ liá»‡u cá»§a tÃ´i",
-                "guest":  "Khách",
-                "guestNote":  "Bạn đang duyệt với tư cách khách. Thông tin của bạn chỉ được lưu trên thiết bị này."
-            },
-    "edit":  {
-                 "title":  "Sá»­a há»“ sÆ¡",
-                 "subtitle":  "Thay Ä‘á»•i sáº½ Ã¡p dá»¥ng cho láº§n nhá» trá»£ giÃºp tiáº¿p theo.",
-                 "submit":  "LÆ°u thay Ä‘á»•i",
-                 "discardTitle":  "ThoÃ¡t mÃ  khÃ´ng lÆ°u? CÃ¡c thay Ä‘á»•i sáº½ bá»‹ máº¥t.",
-                 "keepEditing":  "Tiáº¿p tá»¥c chá»‰nh sá»­a",
-                 "discard":  "Bá» thay Ä‘á»•i"
-             },
-    "form":  {
-                 "aboutYou":  "Vá» báº¡n",
-                 "firstName":  "TÃªn",
-                 "firstNamePlaceholderVisitor":  "vd. Rosa",
-                 "firstNamePlaceholderVolunteer":  "vd. Daniel",
-                 "firstNameHint":  "NgÆ°á»i báº¡n gáº·p chá»‰ tháº¥y tÃªn cá»§a báº¡n.",
-                 "languagesVisitor":  "NgÃ´n ngá»¯ báº¡n nÃ³i",
-                 "languagesVolunteer":  "NgÃ´n ngá»¯ báº¡n thÃ´ng tháº¡o",
-                 "accessNeeds":  "Báº¡n cÃ³ Ä‘iá»u gÃ¬ muá»‘n cho chÃºng tÃ´i biáº¿t?",
-                 "accessNeedsLabel":  "Nhu cáº§u há»— trá»£ tiáº¿p cáº­n",
-                 "otherNeedsPlaceholder":  "vd. TÃ´i Ä‘i cÃ¹ng chÃ³ há»— trá»£",
-                 "otherNeedsLabel":  "Nhu cáº§u há»— trá»£ tiáº¿p cáº­n khÃ¡c",
-                 "communication":  "Báº¡n muá»‘n giao tiáº¿p tháº¿ nÃ o?",
-                 "communicationHint":  "NgÆ°á»i há»— trá»£ sáº½ tháº¥y Ä‘iá»u nÃ y trÆ°á»›c khi Ä‘áº¿n gáº·p báº¡n.",
-                 "communicationLabel":  "Giao tiáº¿p",
-                 "helperPref":  "TÃ´i muá»‘n Ä‘Æ°á»£c giÃºp bá»Ÿi",
-                 "gender":  "Giá»›i tÃ­nh",
-                 "age":  "Tuá»•i",
-                 "helperGenderLabel":  "Giá»›i tÃ­nh ngÆ°á»i há»— trá»£",
-                 "helperAgeLabel":  "Tuá»•i ngÆ°á»i há»— trá»£",
-                 "training":  "ÄÃ o táº¡o",
-                 "trainingHint":  "LA28 kiá»ƒm tra nhá»¯ng má»¥c nÃ y khi xÃ¡c minh báº¡n.",
-                 "yourGender":  "Giá»›i tÃ­nh cá»§a báº¡n",
-                 "yourGenderHint":  "Chá»‰ dÃ¹ng khi khÃ¡ch tham quan yÃªu cáº§u ngÆ°á»i há»— trá»£ ná»¯ hoáº·c nam. KhÃ´ng bao giá» hiá»ƒn thá»‹.",
-                 "yourAge":  "Äá»™ tuá»•i cá»§a báº¡n",
-                 "yourAgeHint":  "Chá»‰ Ä‘á»ƒ ghÃ©p Ä‘Ã´i, khÃ´ng bao giá» hiá»ƒn thá»‹.",
-                 "privacyAgree":  "TÃ´i Ä‘á»“ng Ã½ vá»›i cÃ¡ch VenU dÃ¹ng thÃ´ng tin cá»§a tÃ´i, theo \u003ca\u003echÃ­nh sÃ¡ch quyá»n riÃªng tÆ°\u003c/a\u003e.",
-                 "privacyAgreeLabel":  "TÃ´i Ä‘á»“ng Ã½ vá»›i cÃ¡ch VenU dÃ¹ng thÃ´ng tin cá»§a tÃ´i, theo chÃ­nh sÃ¡ch quyá»n riÃªng tÆ°",
-                 "fixAbove":  "Má»™t sá»‘ cÃ¢u tráº£ lá»i á»Ÿ trÃªn cáº§n sá»­a (Ä‘Ã¡nh dáº¥u mÃ u Ä‘á»)."
-             },
-    "validate":  {
-                     "firstName":  "ThÃªm tÃªn cá»§a báº¡n.",
-                     "tooLong":  "DÃ¹ng tá»‘i Ä‘a {{max}} kÃ½ tá»±.",
-                     "noLanguage":  "ThÃªm Ã­t nháº¥t má»™t ngÃ´n ngá»¯.",
-                     "mainLanguage":  "Chá»n ngÃ´n ngá»¯ chÃ­nh cá»§a báº¡n.",
-                     "otherNote":  "Cho chÃºng tÃ´i biáº¿t Ä‘Ã´i chÃºt báº¡n cáº§n gÃ¬.",
-                     "pickOne":  "Chá»n má»™t má»¥c (hoáº·c \"KhÃ´ng muá»‘n nÃ³i\").",
-                     "privacy":  "Vui lÃ²ng Ä‘á»“ng Ã½ vá»›i chÃ­nh sÃ¡ch quyá»n riÃªng tÆ° Ä‘á»ƒ tiáº¿p tá»¥c."
-                 },
-    "options":  {
-                    "accessNeeds":  {
-                                        "wheelchair":  "DÃ¹ng xe lÄƒn",
-                                        "hard_of_hearing":  "Khiáº¿m thÃ­nh nháº¹",
-                                        "low_vision":  "Thá»‹ lá»±c kÃ©m",
-                                        "walking_aid":  "Dá»¥ng cá»¥ há»— trá»£ Ä‘i láº¡i",
-                                        "other":  "KhÃ¡c"
-                                    },
-                    "communication":  {
-                                          "speaking":  "NÃ³i",
-                                          "text":  "Nháº¯n tin / viáº¿t",
-                                          "sign_language":  "NgÃ´n ngá»¯ kÃ½ hiá»‡u"
-                                      },
-                    "helperGender":  {
-                                         "none":  "KhÃ´ng quan trá»ng",
-                                         "man":  "Nam",
-                                         "woman":  "Ná»¯"
-                                     },
-                    "helperAge":  {
-                                      "any":  "Má»i Ä‘á»™ tuá»•i",
-                                      "under_40":  "DÆ°á»›i 40",
-                                      "40_plus":  "40+"
-                                  },
-                    "training":  {
-                                     "wheelchair":  "ÄÆ°á»£c Ä‘Ã o táº¡o há»— trá»£ xe lÄƒn",
-                                     "asl":  "ASL",
-                                     "first_aid":  "SÆ¡ cá»©u",
-                                     "sighted_guide":  "Dáº«n Ä‘Æ°á»ng cho ngÆ°á»i khiáº¿m thá»‹",
-                                     "mental_health":  "SÆ¡ cá»©u sá»©c khá»e tÃ¢m tháº§n"
-                                 },
-                    "gender":  {
-                                   "woman":  "Ná»¯",
-                                   "man":  "Nam",
-                                   "nonbinary":  "Phi nhá»‹ nguyÃªn",
-                                   "prefer_not":  "KhÃ´ng muá»‘n nÃ³i"
-                               },
-                    "ageBand":  {
-                                    "under_40":  "DÆ°á»›i 40",
-                                    "40_plus":  "40+",
-                                    "prefer_not":  "KhÃ´ng muá»‘n nÃ³i"
-                                }
-                },
-    "summary":  {
-                    "speaks":  "NÃ³i {{languages}}",
-                    "listSeparator":  ", ",
-                    "otherNeeds":  "Nhu cáº§u khÃ¡c (xem ghi chÃº)",
-                    "prefers":  {
-                                    "speaking":  "ThÃ­ch nÃ³i chuyá»‡n",
-                                    "text":  "ThÃ­ch nháº¯n tin / viáº¿t",
-                                    "sign_language":  "ThÃ­ch ngÃ´n ngá»¯ kÃ½ hiá»‡u"
-                                }
-                },
-    "languageNames":  {
-                          "en":  "tiáº¿ng Anh",
-                          "es":  "tiáº¿ng TÃ¢y Ban Nha",
-                          "zh":  "tiáº¿ng Trung",
-                          "ko":  "tiáº¿ng HÃ n",
-                          "tl":  "tiáº¿ng Tagalog",
-                          "vi":  "tiáº¿ng Viá»‡t",
-                          "hy":  "tiáº¿ng Armenia",
-                          "fa":  "tiáº¿ng Ba TÆ°",
-                          "ja":  "tiáº¿ng Nháº­t",
-                          "ru":  "tiáº¿ng Nga",
-                          "ar":  "tiáº¿ng áº¢ Ráº­p",
-                          "fr":  "tiáº¿ng PhÃ¡p",
-                          "pt":  "tiáº¿ng Bá»“ ÄÃ o Nha",
-                          "de":  "tiáº¿ng Äá»©c",
-                          "it":  "tiáº¿ng Ã",
-                          "hi":  "tiáº¿ng Hindi",
-                          "pa":  "tiáº¿ng Punjab",
-                          "th":  "tiáº¿ng ThÃ¡i",
-                          "km":  "tiáº¿ng Khmer",
-                          "he":  "tiáº¿ng Do ThÃ¡i",
-                          "ase":  "ngÃ´n ngá»¯ kÃ½ hiá»‡u Má»¹"
-                      },
-    "privacy":  {
-                    "title":  "Quyá»n riÃªng tÆ° cá»§a báº¡n",
-                    "summary":  "ChÃºng tÃ´i chá»‰ há»i nhá»¯ng gÃ¬ cáº§n Ä‘á»ƒ ghÃ©p báº¡n vá»›i Ä‘Ãºng ngÆ°á»i há»— trá»£, vÃ  báº¡n cÃ³ thá»ƒ sá»­a hoáº·c xÃ³a báº¥t cá»© lÃºc nÃ o.",
-                    "englishNotice":  "ChÃ­nh sÃ¡ch nÃ y hiá»ƒn thá»‹ báº±ng tiáº¿ng Anh.",
-                    "version":  "PhiÃªn báº£n {{version}}. Báº£n nhÃ¡p Ä‘á»ƒ nhÃ³m duyá»‡t.",
-                    "sections":  {
-                                     "collect":  "ChÃºng tÃ´i thu tháº­p gÃ¬",
-                                     "why":  "Táº¡i sao chÃºng tÃ´i thu tháº­p",
-                                     "who":  "Ai Ä‘Æ°á»£c xem",
-                                     "where":  "LÆ°u á»Ÿ Ä‘Ã¢u",
-                                     "keep":  "LÆ°u trong bao lÃ¢u",
-                                     "choices":  "Lá»±a chá»n cá»§a báº¡n"
-                                 }
-                },
-    "terms":  {
-                  "title":  "Äiá»u khoáº£n sá»­ dá»¥ng",
-                  "subtitle":  "Báº£n tÃ³m táº¯t cÃ¡c quy táº¯c khi dÃ¹ng VenU.",
-                  "englishNotice":  "CÃ¡c Ä‘iá»u khoáº£n nÃ y hiá»ƒn thá»‹ báº±ng tiáº¿ng Anh.",
-                  "privacyLink":  "CÃ¡ch chÃºng tÃ´i dÃ¹ng thÃ´ng tin cá»§a báº¡n cÃ³ trong \u003ca\u003echÃ­nh sÃ¡ch quyá»n riÃªng tÆ°\u003c/a\u003e.",
-                  "version":  "PhiÃªn báº£n {{version}}. Báº£n nhÃ¡p Ä‘á»ƒ nhÃ³m duyá»‡t.",
-                  "sections":  {
-                                   "what":  "VenU lÃ  gÃ¬",
-                                   "emergencies":  "KhÃ´ng dÃ¹ng cho trÆ°á»ng há»£p kháº©n cáº¥p",
-                                   "kind":  "Tá»­ táº¿ vÃ  trung thá»±c",
-                                   "remove":  "Nhá»¯ng gÃ¬ chÃºng tÃ´i cÃ³ thá»ƒ gá»¡ bá»",
-                                   "guarantees":  "KhÃ´ng báº£o Ä‘áº£m"
-                               }
-              },
-    "help":  {
-                 "title":  "Trá»£ giÃºp \u0026 gÃ³p Ã½",
-                 "subtitle":  "Giáº£i Ä‘Ã¡p cÃ¢u há»i thÆ°á»ng gáº·p, vÃ  nÆ¡i Ä‘á»ƒ cho chÃºng tÃ´i biáº¿t cáº§n sá»­a gÃ¬.",
-                 "commonQuestions":  "CÃ¢u há»i thÆ°á»ng gáº·p",
-                 "faq":  {
-                             "matching":  {
-                                              "q":  "Viá»‡c ghÃ©p Ä‘Ã´i diá»…n ra tháº¿ nÃ o?",
-                                              "a":  "Khi báº¡n nhá» trá»£ giÃºp, chÃºng tÃ´i tÃ¬m má»™t tÃ¬nh nguyá»‡n viÃªn gáº§n báº¡n táº¡i Ä‘á»‹a Ä‘iá»ƒm, nÃ³i ngÃ´n ngá»¯ cá»§a báº¡n vÃ  Ä‘Æ°á»£c Ä‘Ã o táº¡o Ä‘Ãºng nhu cáº§u, vd. má»™t tÃ¬nh nguyá»‡n viÃªn biáº¿t há»— trá»£ xe lÄƒn vÃ  nÃ³i tiáº¿ng TÃ¢y Ban Nha."
-                                          },
-                             "volunteers":  {
-                                                "q":  "TÃ¬nh nguyá»‡n viÃªn giÃºp Ä‘Æ°á»£c gÃ¬?",
-                                                "a":  "TÃ¬m chá»— ngá»“i, cá»•ng, nhÃ  vá»‡ sinh hoáº·c thang mÃ¡y, Ä‘i láº¡i trong Ä‘á»‹a Ä‘iá»ƒm, vÃ  phiÃªn dá»‹ch. Há» khÃ´ng thá»ƒ chÄƒm sÃ³c y táº¿."
-                                            },
-                             "emergency":  {
-                                               "q":  "Náº¿u lÃ  trÆ°á»ng há»£p kháº©n cáº¥p thÃ¬ sao?",
-                                               "a":  "Gá»i 911, hoáº·c bÃ¡o nhÃ¢n viÃªn Ä‘á»‹a Ä‘iá»ƒm gáº§n nháº¥t. TÃ¬nh nguyá»‡n viÃªn VenU khÃ´ng pháº£i lá»±c lÆ°á»£ng cáº¥p cá»©u."
-                                           },
-                             "languages":  {
-                                               "q":  "Há»— trá»£ nhá»¯ng ngÃ´n ngá»¯ nÃ o?",
-                                               "a":  "Báº¡n cÃ³ thá»ƒ chá»n trong 21 ngÃ´n ngá»¯, gá»“m cáº£ ASL. HÃ£y thÃªm má»i ngÃ´n ngá»¯ báº¡n nÃ³i trong Sá»­a há»“ sÆ¡ Ä‘á»ƒ chÃºng tÃ´i tÃ¬m Ä‘Æ°á»£c nhiá»u ngÆ°á»i há»— trá»£ hÆ¡n."
-                                           },
-                             "privacy":  {
-                                             "q":  "Ai xem Ä‘Æ°á»£c thÃ´ng tin cá»§a tÃ´i?",
-                                             "a":  "Chá»‰ ngÆ°á»i Ä‘ang giÃºp báº¡n, vÃ  chá»‰ trong lÃºc giÃºp: tÃªn, áº£nh, ngÃ´n ngá»¯ vÃ  cÃ¡c nhu cáº§u báº¡n chá»n chia sáº». Xem Quyá»n riÃªng tÆ° \u0026 dá»¯ liá»‡u Ä‘á»ƒ biáº¿t thÃªm."
-                                         },
-                             "report":  {
-                                            "q":  "LÃ m sao bÃ¡o sá»± cá»‘ cÆ¡ sá»Ÿ váº­t cháº¥t?",
-                                            "a":  "á»ž tháº» Äá»‹a Ä‘iá»ƒm, cháº¡m vÃ o cÆ¡ sá»Ÿ (vd. thang mÃ¡y hoáº·c nhÃ  vá»‡ sinh), rá»“i chá»n ThÃªm bÃ¡o cÃ¡o cá»§a báº¡n. Ai má»Ÿ cÆ¡ sá»Ÿ Ä‘Ã³ cÅ©ng sáº½ tháº¥y."
-                                        }
-                         },
-                 "sendFeedback":  "Gá»­i gÃ³p Ã½",
-                 "feedbackHint":  "CÃ³ gÃ¬ khÃ³ hiá»ƒu, bá»‹ lá»—i hay cÃ²n thiáº¿u? HÃ£y cho chÃºng tÃ´i biáº¿t.",
-                 "thanksTitle":  "Cáº£m Æ¡n báº¡n!",
-                 "thanksBody":  "ChÃºng tÃ´i Ä‘á»c má»i gÃ³p Ã½ vÃ  dÃ¹ng chÃºng Ä‘á»ƒ cáº£i thiá»‡n VenU.",
-                 "sendMore":  "Gá»­i thÃªm gÃ³p Ã½",
-                 "placeholder":  "vd. Báº£n Ä‘á»“ khÃ³ Ä‘á»c dÆ°á»›i náº¯ng",
-                 "feedbackLabel":  "GÃ³p Ã½ cá»§a báº¡n",
-                 "send":  "Gá»­i gÃ³p Ã½",
-                 "empty":  "HÃ£y viáº¿t vÃ i chá»¯ trÆ°á»›c."
-             },
-    "notifications":  {
-                          "title":  "ThÃ´ng bÃ¡o",
-                          "subtitle":  "Chá»n nhá»¯ng gÃ¬ VenU sáº½ bÃ¡o cho báº¡n.",
-                          "note":  "Báº¡n sáº½ báº¯t Ä‘áº§u nháº­n cáº£nh bÃ¡o khi thÃ´ng bÃ¡o cá»§a VenU Ä‘Æ°á»£c thiáº¿t láº­p.",
-                          "options":  {
-                                          "volunteer":  {
-                                                            "label":  "Cáº­p nháº­t tá»« tÃ¬nh nguyá»‡n viÃªn",
-                                                            "hint":  "vd. Daniel Ä‘Ã£ nháº­n vÃ  Ä‘ang Ä‘áº¿n"
-                                                        },
-                                          "chat":  {
-                                                       "label":  "Tin nháº¯n trÃ² chuyá»‡n",
-                                                       "hint":  "Tin nháº¯n má»›i tá»« ngÆ°á»i há»— trá»£ hoáº·c khÃ¡ch tham quan"
-                                                   },
-                                          "venue":  {
-                                                        "label":  "Cáº£nh bÃ¡o Ä‘á»‹a Ä‘iá»ƒm",
-                                                        "hint":  "vd. Cá»•ng C á»Ÿ SoFi Stadium Ä‘Ã£ Ä‘Ã³ng"
-                                                    },
-                                          "reports":  {
-                                                          "label":  "Pháº£n há»“i bÃ¡o cÃ¡o",
-                                                          "hint":  "Khi nhÃ¢n viÃªn tráº£ lá»i bÃ¡o cÃ¡o cÆ¡ sá»Ÿ váº­t cháº¥t"
-                                                      }
-                                      }
-                      }
+{
+  "tab": {
+    "title": "Hồ sơ",
+    "visitor": "Khách tham quan",
+    "volunteer": "Tình nguyện viên",
+    "verified": "✓ Đã xác minh LA28",
+    "unverified": "Chưa xác minh",
+    "sharedVisitor": "Chia sẻ với người hỗ trợ",
+    "account": "Tài khoản",
+    "support": "Hỗ trợ",
+    "editProfile": "Sửa hồ sơ",
+    "notifications": "Thông báo",
+    "privacy": "Quyền riêng tư & dữ liệu",
+    "help": "Trợ giúp & góp ý",
+    "terms": "Điều khoản sử dụng",
+    "signOutFailed": "Không thể đăng xuất. {{reason}}",
+    "deleteWarning": "Thao tác này xóa vĩnh viễn tài khoản, hồ sơ và ảnh của bạn. Bạn sẽ không thể đăng nhập bằng tài khoản này nữa.",
+    "deleteFailed": "Không xóa hết được dữ liệu của bạn. {{reason}}",
+    "deleteData": "Xóa dữ liệu của tôi",
+    "guest": "Khách",
+    "guestNote": "Bạn đang duyệt với tư cách khách. Thông tin của bạn chỉ được lưu trên thiết bị này."
+  },
+  "edit": {
+    "title": "Sửa hồ sơ",
+    "subtitle": "Thay đổi sẽ áp dụng cho lần nhờ trợ giúp tiếp theo.",
+    "subtitleVolunteer": "Khách tham quan sẽ thấy các thay đổi này vào lần tới bạn giúp đỡ.",
+    "submit": "Lưu thay đổi",
+    "discardTitle": "Thoát mà không lưu? Các thay đổi sẽ bị mất.",
+    "keepEditing": "Tiếp tục chỉnh sửa",
+    "discard": "Bỏ thay đổi"
+  },
+  "form": {
+    "aboutYou": "Về bạn",
+    "firstName": "Tên",
+    "firstNamePlaceholderVisitor": "vd. Rosa",
+    "firstNamePlaceholderVolunteer": "vd. Daniel",
+    "firstNameHint": "Người bạn gặp chỉ thấy tên của bạn.",
+    "languagesVisitor": "Ngôn ngữ bạn nói",
+    "languagesVolunteer": "Ngôn ngữ bạn thông thạo",
+    "accessNeeds": "Bạn có điều gì muốn cho chúng tôi biết?",
+    "accessNeedsLabel": "Nhu cầu hỗ trợ tiếp cận",
+    "otherNeedsPlaceholder": "vd. Tôi đi cùng chó hỗ trợ",
+    "otherNeedsLabel": "Nhu cầu hỗ trợ tiếp cận khác",
+    "communication": "Bạn muốn giao tiếp thế nào?",
+    "communicationHint": "Người hỗ trợ sẽ thấy điều này trước khi đến gặp bạn.",
+    "communicationLabel": "Giao tiếp",
+    "helperPref": "Tôi muốn được giúp bởi",
+    "gender": "Giới tính",
+    "age": "Tuổi",
+    "helperGenderLabel": "Giới tính người hỗ trợ",
+    "helperAgeLabel": "Tuổi người hỗ trợ",
+    "training": "Đào tạo",
+    "trainingHint": "LA28 kiểm tra những mục này khi xác minh bạn.",
+    "yourGender": "Giới tính của bạn",
+    "yourGenderHint": "Chỉ dùng khi khách tham quan yêu cầu người hỗ trợ nữ hoặc nam. Không bao giờ hiển thị.",
+    "yourAge": "Độ tuổi của bạn",
+    "yourAgeHint": "Chỉ để ghép đôi, không bao giờ hiển thị.",
+    "privacyAgree": "Tôi đồng ý với cách VenU dùng thông tin của tôi, theo <a>chính sách quyền riêng tư</a>.",
+    "privacyAgreeLabel": "Tôi đồng ý với cách VenU dùng thông tin của tôi, theo chính sách quyền riêng tư",
+    "fixAbove": "Một số câu trả lời ở trên cần sửa (đánh dấu màu đỏ)."
+  },
+  "validate": {
+    "firstName": "Thêm tên của bạn.",
+    "tooLong": "Dùng tối đa {{max}} ký tự.",
+    "noLanguage": "Thêm ít nhất một ngôn ngữ.",
+    "mainLanguage": "Chọn ngôn ngữ chính của bạn.",
+    "otherNote": "Cho chúng tôi biết đôi chút bạn cần gì.",
+    "pickOne": "Chọn một mục (hoặc \"Không muốn nói\").",
+    "privacy": "Vui lòng đồng ý với chính sách quyền riêng tư để tiếp tục."
+  },
+  "options": {
+    "accessNeeds": {
+      "wheelchair": "Dùng xe lăn",
+      "hard_of_hearing": "Khiếm thính nhẹ",
+      "low_vision": "Thị lực kém",
+      "walking_aid": "Dụng cụ hỗ trợ đi lại",
+      "other": "Khác"
+    },
+    "communication": {
+      "speaking": "Nói",
+      "text": "Nhắn tin / viết",
+      "sign_language": "Ngôn ngữ ký hiệu"
+    },
+    "helperGender": {
+      "none": "Không quan trọng",
+      "man": "Nam",
+      "woman": "Nữ"
+    },
+    "helperAge": {
+      "any": "Mọi độ tuổi",
+      "under_40": "Dưới 40",
+      "40_plus": "40+"
+    },
+    "training": {
+      "wheelchair": "Được đào tạo hỗ trợ xe lăn",
+      "asl": "ASL",
+      "first_aid": "Sơ cứu",
+      "sighted_guide": "Dẫn đường cho người khiếm thị",
+      "mental_health": "Sơ cứu sức khỏe tâm thần"
+    },
+    "gender": {
+      "woman": "Nữ",
+      "man": "Nam",
+      "nonbinary": "Phi nhị nguyên",
+      "prefer_not": "Không muốn nói"
+    },
+    "ageBand": {
+      "under_40": "Dưới 40",
+      "40_plus": "40+",
+      "prefer_not": "Không muốn nói"
+    }
+  },
+  "summary": {
+    "speaks": "Nói {{languages}}",
+    "listSeparator": ", ",
+    "otherNeeds": "Nhu cầu khác (xem ghi chú)",
+    "prefers": {
+      "speaking": "Thích nói chuyện",
+      "text": "Thích nhắn tin / viết",
+      "sign_language": "Thích ngôn ngữ ký hiệu"
+    }
+  },
+  "languageNames": {
+    "en": "tiếng Anh",
+    "es": "tiếng Tây Ban Nha",
+    "zh": "tiếng Trung",
+    "ko": "tiếng Hàn",
+    "tl": "tiếng Tagalog",
+    "vi": "tiếng Việt",
+    "hy": "tiếng Armenia",
+    "fa": "tiếng Ba Tư",
+    "ja": "tiếng Nhật",
+    "ru": "tiếng Nga",
+    "ar": "tiếng Ả Rập",
+    "fr": "tiếng Pháp",
+    "pt": "tiếng Bồ Đào Nha",
+    "de": "tiếng Đức",
+    "it": "tiếng Ý",
+    "hi": "tiếng Hindi",
+    "pa": "tiếng Punjab",
+    "th": "tiếng Thái",
+    "km": "tiếng Khmer",
+    "he": "tiếng Do Thái",
+    "ase": "ngôn ngữ ký hiệu Mỹ"
+  },
+  "privacy": {
+    "title": "Quyền riêng tư của bạn",
+    "summary": "Chúng tôi chỉ hỏi những gì cần để ghép bạn với đúng người hỗ trợ, và bạn có thể sửa hoặc xóa bất cứ lúc nào.",
+    "englishNotice": "Chính sách này hiển thị bằng tiếng Anh.",
+    "version": "Phiên bản {{version}}. Bản nháp để nhóm duyệt.",
+    "sections": {
+      "collect": "Chúng tôi thu thập gì",
+      "why": "Tại sao chúng tôi thu thập",
+      "who": "Ai được xem",
+      "where": "Lưu ở đâu",
+      "keep": "Lưu trong bao lâu",
+      "choices": "Lựa chọn của bạn"
+    }
+  },
+  "terms": {
+    "title": "Điều khoản sử dụng",
+    "subtitle": "Bản tóm tắt các quy tắc khi dùng VenU.",
+    "englishNotice": "Các điều khoản này hiển thị bằng tiếng Anh.",
+    "privacyLink": "Cách chúng tôi dùng thông tin của bạn có trong <a>chính sách quyền riêng tư</a>.",
+    "version": "Phiên bản {{version}}. Bản nháp để nhóm duyệt.",
+    "sections": {
+      "what": "VenU là gì",
+      "emergencies": "Không dùng cho trường hợp khẩn cấp",
+      "kind": "Tử tế và trung thực",
+      "remove": "Những gì chúng tôi có thể gỡ bỏ",
+      "guarantees": "Không bảo đảm"
+    }
+  },
+  "help": {
+    "title": "Trợ giúp & góp ý",
+    "subtitle": "Giải đáp câu hỏi thường gặp, và nơi để cho chúng tôi biết cần sửa gì.",
+    "commonQuestions": "Câu hỏi thường gặp",
+    "faq": {
+      "matching": {
+        "q": "Việc ghép đôi diễn ra thế nào?",
+        "a": "Khi bạn nhờ trợ giúp, chúng tôi tìm một tình nguyện viên gần bạn tại địa điểm, nói ngôn ngữ của bạn và được đào tạo đúng nhu cầu, vd. một tình nguyện viên biết hỗ trợ xe lăn và nói tiếng Tây Ban Nha."
+      },
+      "volunteers": {
+        "q": "Tình nguyện viên giúp được gì?",
+        "a": "Tìm chỗ ngồi, cổng, nhà vệ sinh hoặc thang máy, đi lại trong địa điểm, và phiên dịch. Họ không thể chăm sóc y tế."
+      },
+      "emergency": {
+        "q": "Nếu là trường hợp khẩn cấp thì sao?",
+        "a": "Gọi 911, hoặc báo nhân viên địa điểm gần nhất. Tình nguyện viên VenU không phải lực lượng cấp cứu."
+      },
+      "languages": {
+        "q": "Hỗ trợ những ngôn ngữ nào?",
+        "a": "Bạn có thể chọn trong 21 ngôn ngữ, gồm cả ASL. Hãy thêm mọi ngôn ngữ bạn nói trong Sửa hồ sơ để chúng tôi tìm được nhiều người hỗ trợ hơn."
+      },
+      "privacy": {
+        "q": "Ai xem được thông tin của tôi?",
+        "a": "Chỉ người đang giúp bạn, và chỉ trong lúc giúp: tên, ảnh, ngôn ngữ và các nhu cầu bạn chọn chia sẻ. Xem Quyền riêng tư & dữ liệu để biết thêm."
+      },
+      "report": {
+        "q": "Làm sao báo sự cố cơ sở vật chất?",
+        "a": "Ở thẻ Địa điểm, chạm vào cơ sở (vd. thang máy hoặc nhà vệ sinh), rồi chọn Thêm báo cáo của bạn. Ai mở cơ sở đó cũng sẽ thấy."
+      }
+    },
+    "sendFeedback": "Gửi góp ý",
+    "feedbackHint": "Có gì khó hiểu, bị lỗi hay còn thiếu? Hãy cho chúng tôi biết.",
+    "thanksTitle": "Cảm ơn bạn!",
+    "thanksBody": "Chúng tôi đọc mọi góp ý và dùng chúng để cải thiện VenU.",
+    "sendMore": "Gửi thêm góp ý",
+    "placeholder": "vd. Bản đồ khó đọc dưới nắng",
+    "feedbackLabel": "Góp ý của bạn",
+    "send": "Gửi góp ý",
+    "empty": "Hãy viết vài chữ trước.",
+    "sendFailed": "Không gửi được góp ý. {{reason}}"
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "subtitle": "Chọn những gì VenU sẽ báo cho bạn.",
+    "note": "Bạn sẽ bắt đầu nhận cảnh báo khi thông báo của VenU được thiết lập.",
+    "options": {
+      "volunteer": {
+        "label": "Cập nhật từ tình nguyện viên",
+        "hint": "vd. Daniel đã nhận và đang đến",
+        "labelVolunteer": "Yêu cầu trợ giúp",
+        "hintVolunteer": "vd. Một khách tham quan gần bạn cần giúp đỡ"
+      },
+      "chat": {
+        "label": "Tin nhắn trò chuyện",
+        "hint": "Tin nhắn mới từ người hỗ trợ hoặc khách tham quan"
+      },
+      "venue": {
+        "label": "Cảnh báo địa điểm",
+        "hint": "vd. Cổng C ở SoFi Stadium đã đóng"
+      },
+      "reports": {
+        "label": "Phản hồi báo cáo",
+        "hint": "Khi nhân viên trả lời báo cáo cơ sở vật chất"
+      }
+    }
+  }
 }

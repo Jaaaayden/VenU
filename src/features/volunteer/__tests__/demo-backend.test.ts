@@ -62,4 +62,20 @@ describe('guest demo matching backend', () => {
     await expect(pending).resolves.toMatchObject({ name: 'AbortError' });
     expect(jest.getTimerCount()).toBe(0);
   });
+
+  it('withdraws a timed-out demo search locally, and passes any other request to the real service', async () => {
+    const base = createMockBackend();
+    const baseWithdraw = jest.spyOn(base, 'withdrawRequest');
+    const backend = createDemoBackend(base, { delayMs: () => 15_000 });
+    const controller = new AbortController();
+    const pending = backend.findVolunteer(request, controller.signal).catch(error => error);
+
+    await expect(backend.withdrawRequest!(request.id)).resolves.toBeNull();
+    expect(baseWithdraw).not.toHaveBeenCalled();
+    controller.abort();
+    await expect(pending).resolves.toMatchObject({ name: 'AbortError' });
+
+    await expect(backend.withdrawRequest!('live-request')).resolves.toBeNull();
+    expect(baseWithdraw).toHaveBeenCalledWith('live-request');
+  });
 });
