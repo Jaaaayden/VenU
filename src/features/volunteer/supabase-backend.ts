@@ -12,7 +12,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { chatLanguage } from '@/features/translate/languages';
 import { languageName } from '@/features/profile/options';
 
-import { abortError, AlreadyHelpingError, AlreadyTakenError, NotVerifiedError, RequestClosedError, type VolunteerBackend } from './backend';
+import { abortError, AlreadyHelpingError, AlreadyTakenError, NotAvailableError, NotVerifiedError, RequestClosedError, type VolunteerBackend } from './backend';
 import { HELP_TYPES } from './mock';
 import type {
   Assignment, ChatMessage, ClosedStatus, Feedback, HelpRequest, HelpTypeId, IncomingRequest, Match, ProblemReport, SkillCode, Volunteer,
@@ -529,6 +529,7 @@ export function supabaseHelpDb(client: SupabaseClient): HelpDb {
       const { data, error } = await client.rpc('accept_help_request', { p_request_id: id });
       if (error) {
         if (/not_verified/.test(error.message)) throw new NotVerifiedError();
+        if (/not_available/.test(error.message)) throw new NotAvailableError();
         if (/already_helping/.test(error.message)) throw new AlreadyHelpingError();
         if (/request_closed/.test(error.message)) throw new RequestClosedError();
         if (/already_taken/.test(error.message)) throw new AlreadyTakenError();

@@ -124,6 +124,7 @@
   "map": {
     "label": "지도: {{name}} 님이 {{distance}} 거리에 있으며 {{place}}(으)로 오고 있어요.",
     "you": "나",
+    "nearYou": "내 근처",
     "labelNoDistance": "지도: {{name}} 님이 {{place}}(으)로 오고 있어요."
   },
   "messages": {
@@ -258,6 +259,7 @@
     "taken": "다른 자원봉사자가 이미 이 요청을 수락했어요.",
     "acceptFailed": "요청을 수락하지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
     "notVerified": "LA28 인증이 끝나면 요청을 수락할 수 있어요.",
+    "notAvailable": "요청을 수락하려면 ‘가능’으로 바꾸세요.",
     "cancelled": "{{name}} 님이 요청을 취소했어요.",
     "closed": "{{name}} 님의 요청이 종료되었어요.",
     "done": "{{name}} 님이 도움을 완료로 표시했어요. 감사합니다!",

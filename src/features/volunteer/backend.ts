@@ -60,7 +60,8 @@ export interface VolunteerBackend {
   /**
    * Takes an open request. Rejects with AlreadyTakenError when another volunteer got it first,
    * RequestClosedError when the visitor withdrew it, AlreadyHelpingError when this volunteer
-   * already has one, NotVerifiedError when LA28 hasn't verified this volunteer yet.
+   * already has one, NotVerifiedError when LA28 hasn't verified this volunteer yet, NotAvailableError
+   * when the volunteer is on Busy or Off.
    */
   acceptRequest?(requestId: string): Promise<Assignment>;
   /** The volunteer leaves without finishing ("Can't make it", or signing out): the request opens again for someone else. */
@@ -92,6 +93,14 @@ export class NotVerifiedError extends Error {
   constructor() {
     super('Waiting for verification');
     this.name = 'NotVerifiedError';
+  }
+}
+
+/** Accept refused: the volunteer is on Busy or Off (profiles.availability isn't 'free'). */
+export class NotAvailableError extends Error {
+  constructor() {
+    super('Switch to Free to accept');
+    this.name = 'NotAvailableError';
   }
 }
 

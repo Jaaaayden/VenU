@@ -111,6 +111,30 @@ describe('mock verified volunteers and settings', () => {
     expect(state.body.profiles.find((p: { id: string }) => p.id === kim.id).verified).toBe(false);
   });
 
+  it('lists nothing to a volunteer on Busy or Off and refuses their Accept, until they switch to Free', async () => {
+    const base = await startMock();
+    const kim = await account(base, 'kim@example.com', 'kim_v', 'volunteer');
+    await call(base, 'POST', '/__control', { verify: 'kim_v' });
+    const rosa = await account(base, 'rosa@example.com', 'rosa_m', 'visitor');
+    const req = await call(base, 'POST', '/rest/v1/help_requests', { visitor_name: 'Rosa', venue_id: 'sofi', help_types: ['directions'], language: 'es' }, rosa.token, ONE);
+    const id = req.body.id;
+    const profile = `/rest/v1/profiles?id=eq.${kim.id}&select=*`;
+
+    for (const availability of ['busy', 'off']) {
+      await call(base, 'PATCH', profile, { availability }, kim.token, ONE);
+      const open = await call(base, 'POST', '/rest/v1/rpc/open_help_requests', {}, kim.token);
+      expect(open).toMatchObject({ status: 200, body: [] });
+      const refused = await call(base, 'POST', '/rest/v1/rpc/accept_help_request', { p_request_id: id }, kim.token);
+      expect(refused).toMatchObject({ status: 403, body: { code: '42501', message: 'not_available' } });
+    }
+
+    await call(base, 'PATCH', profile, { availability: 'free' }, kim.token, ONE);
+    const open = await call(base, 'POST', '/rest/v1/rpc/open_help_requests', {}, kim.token);
+    expect(open.body.map((r: { id: string }) => r.id)).toEqual([id]);
+    const accepted = await call(base, 'POST', '/rest/v1/rpc/accept_help_request', { p_request_id: id }, kim.token);
+    expect(accepted).toMatchObject({ status: 200, body: { status: 'matched', volunteer_id: kim.id } });
+  });
+
   it('lets the owner change availability and notification prefs, only to valid values', async () => {
     const base = await startMock();
     const kim = await account(base, 'kim@example.com', 'kim_v', 'volunteer');

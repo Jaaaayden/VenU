@@ -689,6 +689,8 @@ function helpRoute({ req, res, p, url, body, uid, profiles, send, pgErr }, store
   }
 
   if (p === '/rest/v1/rpc/open_help_requests' && (req.method === 'GET' || req.method === 'POST')) {
+    // Busy or Off: nothing listed (20261129000000_volunteer_availability.sql).
+    if (profiles.get(uid)?.availability !== 'free') return send(res, 200, []);
     const nowMs = Date.now();
     const rows = [...store.requests.values()]
       .filter(r => r.status === 'open' && canSee(r))
@@ -703,6 +705,7 @@ function helpRoute({ req, res, p, url, body, uid, profiles, send, pgErr }, store
     const me = profiles.get(uid);
     if (me?.role !== 'volunteer') return pgErr(res, 403, '42501', 'not_a_volunteer');
     if (me.verified !== true) return pgErr(res, 403, '42501', 'not_verified');
+    if (me.availability !== 'free') return pgErr(res, 403, '42501', 'not_available');
     if ([...store.requests.values()].some(x => x.volunteer_id === uid && x.status === 'matched')) return pgErr(res, 400, 'P0001', 'already_helping');
     const r = store.requests.get(input?.p_request_id);
     // Node runs one request at a time, so check-and-set here is as atomic as the SQL update.

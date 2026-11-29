@@ -124,6 +124,7 @@
   "map": {
     "label": "Bản đồ: {{name}} cách bạn {{distance}}, đang đến chỗ bạn ở {{place}}.",
     "you": "Bạn",
+    "nearYou": "Gần bạn",
     "labelNoDistance": "Bản đồ: {{name}} đang đến chỗ bạn ở {{place}}."
   },
   "messages": {
@@ -258,6 +259,7 @@
     "taken": "Người khác đã nhận yêu cầu này.",
     "acceptFailed": "Không thể nhận yêu cầu. Hãy kiểm tra kết nối và thử lại.",
     "notVerified": "Bạn có thể nhận yêu cầu sau khi LA28 xác minh bạn.",
+    "notAvailable": "Chuyển sang Rảnh để nhận yêu cầu.",
     "cancelled": "{{name}} đã hủy yêu cầu.",
     "closed": "Yêu cầu của {{name}} đã được đóng.",
     "done": "{{name}} đã đánh dấu là đã được giúp xong. Cảm ơn bạn!",

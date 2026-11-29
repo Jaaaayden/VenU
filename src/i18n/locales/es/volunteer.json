@@ -124,6 +124,7 @@
   "map": {
     "label": "Mapa: {{name}} está a {{distance}} y va hacia ti en {{place}}.",
     "you": "Tú",
+    "nearYou": "Cerca de ti",
     "labelNoDistance": "Mapa: {{name}} va hacia ti en {{place}}."
   },
   "messages": {
@@ -262,6 +263,7 @@
     "taken": "Otra persona ya aceptó esta solicitud.",
     "acceptFailed": "No se pudo aceptar la solicitud. Revisa tu conexión e inténtalo de nuevo.",
     "notVerified": "Podrás aceptar solicitudes cuando LA28 te verifique.",
+    "notAvailable": "Cambia a Libre para aceptar solicitudes.",
     "cancelled": "{{name}} canceló la solicitud.",
     "closed": "La solicitud de {{name}} se cerró.",
     "done": "{{name}} marcó la ayuda como terminada. ¡Gracias!",
