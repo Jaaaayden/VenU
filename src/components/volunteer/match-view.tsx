@@ -51,7 +51,12 @@ export function MatchView({ request, match, unread }: { request: HelpRequest; ma
         </View>
       </View>
 
-      <MeetMap volunteerName={v.name} distanceLabel={distance} place={meetSpotName(request.location, tv) ?? meetVenueName(request.location)} />
+      <MeetMap
+        volunteerName={v.name}
+        distanceLabel={distance}
+        // A guest demo is matched by the phone's location (src/features/volunteer/demo-location.ts), not the venue.
+        place={match.demo ? t('map.nearYou') : meetSpotName(request.location, tv) ?? meetVenueName(request.location)}
+      />
 
       <View style={[styles.gutter, styles.card]}>
         <View style={styles.who}>

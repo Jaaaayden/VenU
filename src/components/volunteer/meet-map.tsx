@@ -44,6 +44,9 @@ export function MeetMap({ volunteerName, distanceLabel, place }: { volunteerName
   // You stand at the ramp near the left; the volunteer walks in along the concourse from the right.
   const you = { x: w * 0.26, y: H * 0.64 };
   const vol = { x: w * 0.8, y: H * 0.36 };
+  // The volunteer's name as given ("Sam", or a demo's "Demo Helper 005"), fitted between the pin and the right edge.
+  const volLabel = fitLabel(volunteerName, Math.max(68, Math.min(140, (w - vol.x) * 2 - 12)));
+  const volW = pillWidth(volLabel, 68);
   const route = `M${vol.x} ${vol.y} C${w * 0.62} ${H * 0.3} ${w * 0.5} ${H * 0.72} ${you.x + 14} ${you.y}`;
 
   return (
@@ -80,9 +83,9 @@ export function MeetMap({ volunteerName, distanceLabel, place }: { volunteerName
           <SvgText x={vol.x} y={vol.y + 5} fontSize={14} fontFamily={Fonts.textBold} fontWeight={Face.textBold.fontWeight} fill={Colors.onPrimary} textAnchor="middle">
             {volunteerName.charAt(0)}
           </SvgText>
-          <Rect x={vol.x - 34} y={vol.y + 22} width={68} height={20} rx={10} fill={Colors.surface} />
+          <Rect x={vol.x - volW / 2} y={vol.y + 22} width={volW} height={20} rx={10} fill={Colors.surface} />
           <SvgText x={vol.x} y={vol.y + 36} fontSize={12} fontFamily={Fonts.textSemiBold} fontWeight={Face.textSemiBold.fontWeight} fill={Colors.text} textAnchor="middle">
-            {volunteerName.split(' ')[0]}
+            {volLabel}
           </SvgText>
           {/* You */}
           <Circle cx={you.x} cy={you.y} r={22} fill={Colors.primary} opacity={0.18} />

@@ -4,7 +4,7 @@
  * Where you are = the current venue and spot (features/venue/current); tap it to pick the spot.
  */
 import * as ImagePicker from 'expo-image-picker';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -44,9 +44,11 @@ interface RequestFormProps {
   notice: RequestState['notice'];
   /** The fields as last filled in (kept in the store, so a failed search or a cancel keeps them). */
   draft: RequestDraft | null;
+  /** The form swapped what it shows (the guest's volunteer picker, "no nearby", back to the form): scroll to the top. */
+  onStepChange?: () => void;
 }
 
-export function RequestForm({ visitorName, defaultLanguage, isGuest, helperGenderPref, helperAgePref, notice, draft }: RequestFormProps) {
+export function RequestForm({ visitorName, defaultLanguage, isGuest, helperGenderPref, helperAgePref, notice, draft, onStepChange }: RequestFormProps) {
   const { helpTypes, note, photoUri } = draft ?? EMPTY_DRAFT;
   const language = draft?.language ?? defaultLanguage;
   const edit = volunteerRequests.editDraft;
@@ -75,6 +77,13 @@ export function RequestForm({ visitorName, defaultLanguage, isGuest, helperGende
   const [searchingNearby, setSearchingNearby] = useState(false);
   const [demoPick, setDemoPick] = useState<{ request: NewRequest; candidates: DemoVolunteerCandidate[] } | null>(null);
   const [noNearby, setNoNearby] = useState(false);
+  const step = demoPick ? 'pick' : noNearby ? 'noNearby' : 'form';
+  const shownStep = useRef(step);
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    onStepChange?.();
+  }, [step, onStepChange]);
 
   function choose(id: HelpTypeId) {
     setError(null);

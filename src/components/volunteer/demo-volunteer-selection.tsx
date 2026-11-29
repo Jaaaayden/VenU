@@ -52,6 +52,7 @@ export function DemoVolunteerSelection({ candidates, onBack, onSubmit }: Props) 
               onPress={() => toggle(candidate.id)}
               accessibilityRole="checkbox"
               accessibilityState={{ checked: selected }}
+              aria-checked={selected}
               style={({ pressed }) => [styles.card, selected && styles.cardSelected, pressed && styles.pressed]}>
               <View style={[styles.check, selected && styles.checkSelected]}>
                 {selected ? <FigmaIcon name="check-circle" size={16} color={Colors.onPrimary} /> : null}
