@@ -6,14 +6,14 @@ import * as auth from '@/lib/auth';
 import { AVATAR_BUCKET, supabase } from '@/lib/supabase';
 
 import {
-    AVATAR_URL_TTL_S,
-    createLocalStore,
-    createSupabaseStore,
-    saveWithAvatar,
-    setAppLanguageIfCurrent,
-    type AvatarChange,
-    type PendingUpload,
-    type ProfileStore,
+  AVATAR_URL_TTL_S,
+  createLocalStore,
+  createSupabaseStore,
+  saveWithAvatar,
+  setAppLanguageIfCurrent,
+  type AvatarChange,
+  type PendingUpload,
+  type ProfileStore,
 } from './store';
 import type { Profile, ProfileDraft } from './types';
 import { emptyDraft } from './types';
@@ -68,16 +68,17 @@ interface Session {
 const SIGNED_OUT: Session = { userId: null, profile: null, avatarUrl: null };
 
 /** The one place a stored photo path becomes a displayable URL. */
-function urlFor(p: Profile | null): Promise<string | null> {
-  return p?.avatarPath ? store.avatarUrl(p.avatarPath) : Promise.resolve(null);
+function urlFor(p: Profile | null, isGuest = false): Promise<string | null> {
+  if (!p?.avatarPath) return Promise.resolve(null);
+  return (isGuest ? localStore : store).avatarUrl(p.avatarPath);
 }
 
 async function loadSession(): Promise<Session> {
   const userId = await auth.currentUserId();
-  // Guest profiles are always in AsyncStorage, even when Supabase is configured.
   const isGuest = userId === auth.LOCAL_USER_ID;
-  const profile = userId ? await (isGuest ? localStore : store).get(userId) : null;
-  return { userId, profile, avatarUrl: await urlFor(profile) };
+  const activeStore = isGuest ? localStore : store;
+  const profile = userId ? await activeStore.get(userId) : null;
+  return { userId, profile, avatarUrl: await urlFor(profile, isGuest) };
 }
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
@@ -200,13 +201,11 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const save = useCallback(
     async (draft: ProfileDraft, avatar: AvatarChange) => {
       if (!userId) throw new Error('Not signed in');
-      const saved = await saveWithAvatar(store, userId, draft, avatar, profile, pendingUploads);
-      // Someone else signed in (another tab) while this saved: that session wins; don't show A's
-      // saved profile under B's session.
+      const activeStore = userId === auth.LOCAL_USER_ID ? localStore : store;
+      const saved = await saveWithAvatar(activeStore, userId, draft, avatar, profile, pendingUploads);
       if (userIdRef.current !== userId) return saved;
-      generation.current += 1; // a same-user reload that started before this save mustn't put the old profile back
-      // Same photo: keep the current URL (no extra round trip, no re-download).
-      if (saved.avatarPath !== (profile?.avatarPath ?? null)) setSignedUrl(await urlFor(saved));
+      generation.current += 1;
+      if (saved.avatarPath !== (profile?.avatarPath ?? null)) setSignedUrl(await urlFor(saved, userId === auth.LOCAL_USER_ID));
       setProfile(saved);
       return saved;
     },
@@ -216,7 +215,8 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const saveAppLanguage = useCallback(
     async (code: string) => {
       if (!userId) throw new Error('Not signed in');
-      const saved = await setAppLanguageIfCurrent(store, userId, code, () => userIdRef.current);
+      const activeStore = userId === auth.LOCAL_USER_ID ? localStore : store;
+      const saved = await setAppLanguageIfCurrent(activeStore, userId, code, () => userIdRef.current);
       if (!saved) return null;
       generation.current += 1;
       setProfile(saved);
@@ -227,17 +227,14 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
 
   const deleteAll = useCallback(async () => {
     if (!userId) return;
-    // Any kept upload is in the folder this sweeps, so it can't be reused afterwards either way.
     pendingUploads.current = [];
+    const activeStore = userId === auth.LOCAL_USER_ID ? localStore : store;
     try {
-      await store.deleteAll(userId);
+      await activeStore.deleteAll(userId);
     } catch (e) {
-      // Part of it may be gone (e.g. the photo). Show what's actually there now, quietly, so the
-      // Profile screen stays up to report the failure even if this reload fails too.
       await load(true).catch(() => {});
       throw e;
     }
-    // The data is gone; a sign-out hiccup mustn't leave a signed-in user with no profile.
     await auth.signOut().catch(() => {});
     goSignedOut();
   }, [userId, load, goSignedOut]);

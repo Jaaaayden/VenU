@@ -85,7 +85,7 @@ export default function ProfileScreen() {
   // The tabs layout only renders tabs for a signed-in user with a profile.
   if (!profile) return null;
 
-  // Guests get a simplified profile tab — no account management, no data stored on server.
+  // Guests get the same profile view but with a "Guest" badge and no account management (no delete).
   if (isGuest) {
     return (
       <SafeAreaView style={styles.safe} edges={['top']}>
@@ -93,22 +93,25 @@ export default function ProfileScreen() {
           <Text style={styles.pageTitle} accessibilityRole="header">{t('tab.title')}</Text>
           <View style={styles.card}>
             <View style={styles.profileRow}>
-              <Avatar name={profile.firstName} uri={null} size={64} />
+              <Avatar name={profile.firstName} uri={avatarUrl} size={64} />
               <View style={styles.profileInfo}>
-                <Text style={styles.name}>{profile.firstName}</Text>
+                <View style={styles.nameRow}>
+                  <Text style={[styles.name, styles.nameFill]}>{profile.firstName}</Text>
+                  <Button label={tc('actions.edit')} variant="secondary" onPress={() => router.push('/edit-profile')} style={styles.editBtn} />
+                </View>
                 <View style={styles.badges}>
                   <Text style={[styles.badge, styles.badgeRole]}>{t('tab.visitor')}</Text>
                   <Text style={[styles.badge, styles.badgeGuest]}>{t('tab.guest')}</Text>
                 </View>
               </View>
             </View>
+            <Text style={styles.shareTitle}>{t('tab.sharedVisitor')}</Text>
+            <SummaryTags draft={profile} />
             <Text style={[Type.caption, styles.guestNote]}>{t('tab.guestNote')}</Text>
           </View>
           <Button label={tc('actions.signOut')} variant="secondary" onPress={handleSignOut} />
           {signOutError && (
-            <Text style={[Type.caption, styles.errorText, styles.gapSm]} accessibilityLiveRegion="polite">
-              {signOutError}
-            </Text>
+            <Text style={[Type.caption, styles.errorText, styles.gapSm]} accessibilityLiveRegion="polite">{signOutError}</Text>
           )}
           <View style={{ height: NAV_BAR_CLEARANCE }} />
         </ScrollView>
