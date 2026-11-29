@@ -21,7 +21,7 @@ import { friendlyError } from '@/lib/errors';
 // Section and row labels: profile:tab.<key>.
 interface MenuItem {
   icon: FigmaIconName;
-  key: 'editProfile' | 'notifications' | 'privacy' | 'help' | 'terms';
+  key: 'editProfile' | 'notifications' | 'accessibility' | 'privacy' | 'help' | 'terms';
   href: Href;
 }
 
@@ -31,6 +31,7 @@ const MENU_SECTIONS: { key: 'account' | 'support'; items: MenuItem[] }[] = [
     items: [
       { icon: 'person', key: 'editProfile', href: '/edit-profile' },
       { icon: 'volume', key: 'notifications', href: '/notifications' },
+      { icon: 'volume', key: 'accessibility', href: '/accessibility' },
       { icon: 'check-circle', key: 'privacy', href: '/privacy' },
     ],
   },
@@ -137,6 +138,7 @@ export default function ProfileScreen() {
             <SummaryTags draft={profile} />
             <Text style={[Type.caption, styles.guestNote]}>{t('tab.guestNote')}</Text>
           </View>
+          <Button label={t('tab.accessibility')} variant="secondary" onPress={() => router.push('/accessibility')} />
           <Button label={tc('actions.signOut')} variant="secondary" onPress={handleSignOut} />
           {signOutError && (
             <Text style={[Type.caption, styles.errorText, styles.gapSm]} accessibilityLiveRegion="polite">{signOutError}</Text>

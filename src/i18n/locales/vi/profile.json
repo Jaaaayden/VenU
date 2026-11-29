@@ -18,7 +18,8 @@
     "deleteFailed": "Không xóa hết được dữ liệu của bạn. {{reason}}",
     "deleteData": "Xóa dữ liệu của tôi",
     "guest": "Khách",
-    "guestNote": "Bạn đang duyệt với tư cách khách. Thông tin của bạn chỉ được lưu trên thiết bị này."
+    "guestNote": "Bạn đang duyệt với tư cách khách. Thông tin của bạn chỉ được lưu trên thiết bị này.",
+    "accessibility": "Trợ năng"
   },
   "edit": {
     "title": "Sửa hồ sơ",
@@ -236,5 +237,23 @@
         "hint": "Khi nhân viên trả lời báo cáo cơ sở vật chất"
       }
     }
+  },
+  "accessibility": {
+    "title": "Trợ năng",
+    "subtitle": "Chọn cách VenU đọc nhãn và các nút điều khiển.",
+    "readAloud": "Đọc nhãn thành tiếng",
+    "readAloudHint": "Chạm hoặc nhấp vào nút hay liên kết để nghe tên. Giọng đọc tùy thuộc vào thiết bị.",
+    "readOnHover": "Đọc khi di chuột",
+    "readOnHoverHint": "Trên máy tính, di chuột lên nút hoặc liên kết để nghe tên.",
+    "speed": "Tốc độ đọc",
+    "speedHint": "Chọn tốc độ giọng đọc.",
+    "speedOption": "Tốc độ {{rate}}×",
+    "sample": "Nghe thử",
+    "sampleText": "Tìm tình nguyện viên",
+    "stop": "Dừng đọc",
+    "unavailable": "Trình duyệt này không hỗ trợ đọc thành tiếng. Hãy thử trình đọc màn hình của thiết bị.",
+    "note": "Giọng đọc và ngôn ngữ lấy từ thiết bị. Giọng đã cài có thể hoạt động ngoại tuyến.",
+    "on": "Bật",
+    "off": "Tắt"
   }
 }

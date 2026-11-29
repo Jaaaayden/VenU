@@ -18,7 +18,8 @@
     "deleteFailed": "Impossible de supprimer toutes vos données. {{reason}}",
     "deleteData": "Supprimer mes données",
     "guest": "Invité",
-    "guestNote": "Vous naviguez en tant qu'invité. Vos informations sont stockées uniquement sur cet appareil."
+    "guestNote": "Vous naviguez en tant qu'invité. Vos informations sont stockées uniquement sur cet appareil.",
+    "accessibility": "Accessibilité"
   },
   "edit": {
     "title": "Modifier le profil",
@@ -236,5 +237,23 @@
         "hint": "Quand le personnel répond à un signalement"
       }
     }
+  },
+  "accessibility": {
+    "title": "Accessibilité",
+    "subtitle": "Choisissez comment VenU lit les libellés et les commandes.",
+    "readAloud": "Lire les libellés à voix haute",
+    "readAloudHint": "Touchez ou cliquez sur un bouton ou un lien pour entendre son nom. La voix dépend de votre appareil.",
+    "readOnHover": "Lire au survol",
+    "readOnHoverHint": "Sur ordinateur, survolez un bouton ou un lien pour entendre son nom.",
+    "speed": "Vitesse de lecture",
+    "speedHint": "Choisissez la vitesse de la voix.",
+    "speedOption": "Vitesse {{rate}}×",
+    "sample": "Écouter un exemple",
+    "sampleText": "Trouver un bénévole",
+    "stop": "Arrêter la lecture",
+    "unavailable": "La lecture vocale est indisponible dans ce navigateur. Essayez le lecteur vocal intégré à votre appareil.",
+    "note": "La voix et la langue viennent de votre appareil. Une voix installée peut fonctionner hors ligne.",
+    "on": "Activé",
+    "off": "Désactivé"
   }
 }

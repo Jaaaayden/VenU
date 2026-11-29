@@ -18,7 +18,8 @@
     "deleteFailed": "Couldn't finish deleting your data. {{reason}}",
     "deleteData": "Delete my data",
     "guest": "Guest",
-    "guestNote": "You're browsing as a guest. Your info is stored on this device only and won't be shared."
+    "guestNote": "You're browsing as a guest. Your info is stored on this device only and won't be shared.",
+    "accessibility": "Accessibility"
   },
   "edit": {
     "title": "Edit profile",
@@ -236,5 +237,23 @@
         "hint": "When staff answer a facility report"
       }
     }
+  },
+  "accessibility": {
+    "title": "Accessibility",
+    "subtitle": "Choose how VenU reads labels and controls.",
+    "readAloud": "Read labels aloud",
+    "readAloudHint": "Tap or click a button or link to hear its name. Voice availability depends on your device.",
+    "readOnHover": "Read on hover",
+    "readOnHoverHint": "On a computer, hover over a button or link to hear its name.",
+    "speed": "Speech speed",
+    "speedHint": "Choose how quickly the voice speaks.",
+    "speedOption": "{{rate}}× speed",
+    "sample": "Hear a sample",
+    "sampleText": "Find a volunteer",
+    "stop": "Stop reading",
+    "unavailable": "Read aloud is not available in this browser. Try the screen reader on your device.",
+    "note": "Voice and language come from your device. A locally installed voice may work offline.",
+    "on": "On",
+    "off": "Off"
   }
 }

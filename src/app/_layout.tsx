@@ -9,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { FontWeights, WEB_COLUMN_MAX } from '@/constants/theme';
 import { ProfileProvider } from '@/features/profile/profile-context';
+import { ReadAloudProvider } from '@/features/settings/read-aloud-context';
 import { VolunteerSessionReset } from '@/features/volunteer/session-reset';
 import { LanguageSync } from '@/i18n/language-sync';
 
@@ -39,23 +40,25 @@ export default function RootLayout() {
   return (
     <WebSafeArea>
       <ProfileProvider>
-        <LanguageSync />
-        {/* Drops a volunteer request when its user signs out or someone else signs in. */}
-        <VolunteerSessionReset />
-        {/* Web only: keep the phone layout in a centred column instead of stretching across a desktop screen. */}
-        <View style={styles.backdrop}>
-          <View style={[styles.column, framed && styles.columnFramed]}>
-            <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
-              {/* index decides: sign-in → onboarding (no profile yet) → (tabs) */}
-              <Stack.Screen name="index" />
-              <Stack.Screen name="sign-in" />
-              <Stack.Screen name="onboarding" />
-              <Stack.Screen name="(tabs)" />
-              <Stack.Screen name="edit-profile" options={{ animation: 'slide_from_right' }} />
-              <Stack.Screen name="privacy" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-            </Stack>
+        <ReadAloudProvider>
+          <LanguageSync />
+          {/* Drops a volunteer request when its user signs out or someone else signs in. */}
+          <VolunteerSessionReset />
+          {/* Web only: keep the phone layout in a centred column instead of stretching across a desktop screen. */}
+          <View style={styles.backdrop}>
+            <View style={[styles.column, framed && styles.columnFramed]}>
+              <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
+                {/* index decides: sign-in → onboarding (no profile yet) → (tabs) */}
+                <Stack.Screen name="index" />
+                <Stack.Screen name="sign-in" />
+                <Stack.Screen name="onboarding" />
+                <Stack.Screen name="(tabs)" />
+                <Stack.Screen name="edit-profile" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="privacy" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+              </Stack>
+            </View>
           </View>
-        </View>
+        </ReadAloudProvider>
       </ProfileProvider>
     </WebSafeArea>
   );

@@ -18,7 +18,8 @@
     "deleteFailed": "No se pudieron eliminar todos tus datos. {{reason}}",
     "deleteData": "Eliminar mis datos",
     "guest": "Invitado",
-    "guestNote": "Estás navegando como invitado. Tu información se guarda solo en este dispositivo y no se compartirá."
+    "guestNote": "Estás navegando como invitado. Tu información se guarda solo en este dispositivo y no se compartirá.",
+    "accessibility": "Accesibilidad"
   },
   "edit": {
     "title": "Editar perfil",
@@ -236,5 +237,23 @@
         "hint": "Cuando el personal responde a un informe de instalación"
       }
     }
+  },
+  "accessibility": {
+    "title": "Accesibilidad",
+    "subtitle": "Elige cómo VenU lee las etiquetas y los controles.",
+    "readAloud": "Leer etiquetas en voz alta",
+    "readAloudHint": "Toca o haz clic en un botón o enlace para escuchar su nombre. La voz depende de tu dispositivo.",
+    "readOnHover": "Leer al pasar el cursor",
+    "readOnHoverHint": "En una computadora, pasa el cursor sobre un botón o enlace para escuchar su nombre.",
+    "speed": "Velocidad de lectura",
+    "speedHint": "Elige la velocidad de la voz.",
+    "speedOption": "{{rate}}× de velocidad",
+    "sample": "Escuchar una muestra",
+    "sampleText": "Buscar un voluntario",
+    "stop": "Detener lectura",
+    "unavailable": "La lectura en voz alta no está disponible en este navegador. Prueba el lector de pantalla de tu dispositivo.",
+    "note": "La voz y el idioma dependen de tu dispositivo. Una voz instalada puede funcionar sin conexión.",
+    "on": "Activado",
+    "off": "Desactivado"
   }
 }

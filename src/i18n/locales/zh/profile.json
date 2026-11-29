@@ -18,7 +18,8 @@
     "deleteFailed": "未能删除你的全部数据。{{reason}}",
     "deleteData": "删除我的数据",
     "guest": "访客",
-    "guestNote": "您正以访客身份浏览。您的信息仅存储在本设备上，不会被共享。"
+    "guestNote": "您正以访客身份浏览。您的信息仅存储在本设备上，不会被共享。",
+    "accessibility": "无障碍"
   },
   "edit": {
     "title": "编辑资料",
@@ -236,5 +237,23 @@
         "hint": "工作人员回复设施报告时"
       }
     }
+  },
+  "accessibility": {
+    "title": "无障碍",
+    "subtitle": "选择 VenU 如何朗读标签和控件。",
+    "readAloud": "朗读标签",
+    "readAloudHint": "轻触或点击按钮或链接即可听到其名称。语音取决于你的设备。",
+    "readOnHover": "悬停时朗读",
+    "readOnHoverHint": "在电脑上，将鼠标悬停在按钮或链接上即可听到其名称。",
+    "speed": "语速",
+    "speedHint": "选择朗读速度。",
+    "speedOption": "{{rate}}× 语速",
+    "sample": "试听",
+    "sampleText": "查找志愿者",
+    "stop": "停止朗读",
+    "unavailable": "此浏览器不支持朗读。请尝试使用设备的屏幕阅读器。",
+    "note": "语音和语言取决于你的设备。设备上安装的语音可能可以离线使用。",
+    "on": "开",
+    "off": "关"
   }
 }

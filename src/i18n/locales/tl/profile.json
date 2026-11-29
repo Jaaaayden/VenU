@@ -18,7 +18,8 @@
     "deleteFailed": "Hindi natapos burahin ang iyong data. {{reason}}",
     "deleteData": "Burahin ang aking data",
     "guest": "Bisita",
-    "guestNote": "Nagba-browse ka bilang bisita. Ang iyong impormasyon ay naka-store lamang sa device na ito."
+    "guestNote": "Nagba-browse ka bilang bisita. Ang iyong impormasyon ay naka-store lamang sa device na ito.",
+    "accessibility": "Accessibility"
   },
   "edit": {
     "title": "I-edit ang profile",
@@ -236,5 +237,23 @@
         "hint": "Kapag sinagot ng staff ang ulat sa pasilidad"
       }
     }
+  },
+  "accessibility": {
+    "title": "Accessibility",
+    "subtitle": "Piliin kung paano babasahin ng VenU ang mga label at control.",
+    "readAloud": "Basahin nang malakas ang mga label",
+    "readAloudHint": "I-tap o i-click ang button o link para marinig ang pangalan nito. Depende sa device ang boses.",
+    "readOnHover": "Basahin kapag itinapat ang cursor",
+    "readOnHoverHint": "Sa computer, itapat ang cursor sa button o link para marinig ang pangalan nito.",
+    "speed": "Bilis ng pagbasa",
+    "speedHint": "Piliin ang bilis ng boses.",
+    "speedOption": "{{rate}}× bilis",
+    "sample": "Makinig ng halimbawa",
+    "sampleText": "Maghanap ng volunteer",
+    "stop": "Ihinto ang pagbasa",
+    "unavailable": "Hindi available ang read aloud sa browser na ito. Subukan ang screen reader ng device mo.",
+    "note": "Galing sa device mo ang boses at wika. Maaaring gumana offline ang naka-install na boses.",
+    "on": "Naka-on",
+    "off": "Naka-off"
   }
 }
