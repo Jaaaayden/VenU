@@ -13,6 +13,7 @@ import { formatList, formatNumber } from '@/i18n/format';
 import { en } from '@/i18n/locales';
 
 import type { Facility, FacilityCategory, FacilityTag, Venue } from './types';
+import type { VenueMapLayer } from './venue-maps';
 
 export type VenueT = TFunction<'venue'>;
 
@@ -64,6 +65,30 @@ export function facilityOffer(f: Facility, t: VenueT = venueT()): string {
   if (!f.sponsor) return '';
   const id = f.id;
   return isKnown(id) && 'offer' in FACILITY_TEXT[id] ? t(`facilityText.${id}.offer` as never) : f.sponsor.offer;
+}
+
+/**
+ * A map layer's name, as the layer toggle and the walking steps say it.
+ * e.g. layerLabel({ kind: 'outside' }) → 'Outside'; layerLabel({ kind: 'level', level: 3 }) → 'Level 3'
+ * (in the language's own digits, as walkLabel does)
+ */
+export function layerLabel(layer: Pick<VenueMapLayer, 'kind' | 'level'>, t: VenueT = venueT()): string {
+  if (layer.kind === 'level' && layer.level !== undefined) {
+    return t('map.layers.level', { number: formatNumber(layer.level, undefined, languageOf(t)) });
+  }
+  return t('map.layers.outside');
+}
+
+/**
+ * What a screen reader says for a layer button while a chip is on: the layer and how many of the
+ * chip's pins it holds. Without a count (no chip) it's just the layer's name.
+ * e.g. layerCountLabel(level3, 3) → 'Level 3, 3 matches'; layerCountLabel(outside, 0) → 'Outside, no matches'
+ */
+export function layerCountLabel(layer: Pick<VenueMapLayer, 'kind' | 'level'>, count: number | undefined, t: VenueT = venueT()): string {
+  const name = layerLabel(layer, t);
+  if (count === undefined) return name;
+  if (count === 0) return t('map.layers.noMatches', { layer: name });
+  return t('map.layers.matches', { layer: name, count, number: formatNumber(count, undefined, languageOf(t)) });
 }
 
 /** Longest search text echoed back in an empty-results line before it's cut with "…". */

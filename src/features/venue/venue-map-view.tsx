@@ -32,11 +32,11 @@ const HIT = 44;
 /** The zoom buttons' column at the right edge. */
 const HIT_BUTTONS = 44 + 8;
 /** The source bar across the map's top edge. */
-const SOURCE_BAR = 40;
+export const SOURCE_BAR = 40;
 const DOUBLE_TAP_ZOOM = 2;
 const TIMING = { duration: 320 };
-/** Fits keep pins below the source bar and left of the zoom buttons. */
-const FIT_INSETS = { top: SOURCE_BAR + Spacing.sm, right: HIT_BUTTONS };
+/** Fits keep pins below the source bar (and `overlayTop` more) and left of the zoom buttons. */
+const fitInsets = (overlayTop: number) => ({ top: SOURCE_BAR + Spacing.sm + overlayTop, right: HIT_BUTTONS });
 /** Room the bottom overlays (pin card, zoom buttons) keep clear above the sheet. */
 export const MAP_CARD_SPACE = 104;
 
@@ -77,13 +77,15 @@ export interface VenueMapViewProps {
   revealId?: string | null;
   /** Keep this much at the bottom of the viewport clear when revealing (the pin card). */
   revealInset?: number;
+  /** Px under the source bar that fits keep clear, for a control laid over the map there (the layer toggle). */
+  overlayTop?: number;
   onPinPress: (f: Facility) => void;
   /** Laid over the map's bottom edge, above the sheet (the pin card). */
   children?: ReactNode;
 }
 
 export function VenueMapView(props: VenueMapViewProps) {
-  const { map, venueName, pins, width, height, viewportHeight, highlightIds, tinted, route, fitKey, fitRect: rect, fitMax, revealId, revealInset = 0, onPinPress, children } = props;
+  const { map, venueName, pins, width, height, viewportHeight, highlightIds, tinted, route, fitKey, fitRect: rect, fitMax, revealId, revealInset = 0, overlayTop = 0, onPinPress, children } = props;
   const t = useT('venue');
   const content = contentSize(mapAspect(map), width, map.image ? IMAGE_ZOOM_OUT_SLACK : undefined);
   const viewport: Box = { w: width, h: Math.max(viewportHeight, 1) };
@@ -126,7 +128,7 @@ export function VenueMapView(props: VenueMapViewProps) {
       view: current(),
       content,
       viewport,
-      fit: { rect, max: fitMax, pad: 24, insets: FIT_INSETS },
+      fit: { rect, max: fitMax, pad: 24, insets: fitInsets(overlayTop) },
       revealPin: revealId ? pins.find(f => f.id === revealId) : undefined,
       revealInset,
     });
@@ -245,9 +247,10 @@ export function VenueMapView(props: VenueMapViewProps) {
   const start = startMarker(route);
   const youId = start?.kind === 'you' ? start.at.id : null;
   const scaleLine = (n: number) => n / Math.max(zoom, 0.1);
-  // The dashed line from the visitor's spot to the facility, in content px.
+  // The dashed line from the visitor's spot to the facility, in content px. Its start is where the
+  // spot falls on this layer, e.g. Entry 4 on the edge of the Level 3 map (see routeFor).
   const line = route && !route.here
-    ? { x1: route.from.x * content.w, y1: route.from.y * content.h, x2: route.to.x * content.w, y2: route.to.y * content.h }
+    ? { x1: route.start.x * content.w, y1: route.start.y * content.h, x2: route.to.x * content.w, y2: route.to.y * content.h }
     : null;
 
   return (
@@ -291,8 +294,8 @@ export function VenueMapView(props: VenueMapViewProps) {
                 onPress={pressPin}
               />
             ))}
-            {start?.kind === 'you' ? <YouMarker left={start.at.x * content.w} top={start.at.y * content.h} counterScale={counterScale} label={t('map.you')} /> : null}
-            {start?.kind === 'start' ? <StartTag left={start.at.x * content.w} top={start.at.y * content.h} counterScale={counterScale} label={t('map.start')} /> : null}
+            {start?.kind === 'you' ? <YouMarker left={start.point.x * content.w} top={start.point.y * content.h} counterScale={counterScale} label={t('map.you')} /> : null}
+            {start?.kind === 'start' ? <StartTag left={start.point.x * content.w} top={start.point.y * content.h} counterScale={counterScale} label={t('map.start')} /> : null}
           </Animated.View>
         </View>
       </GestureDetector>
