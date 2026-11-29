@@ -9,6 +9,7 @@ import { supabase } from '@/lib/supabase';
 
 export const LOCAL_USER_ID = 'local-guest';
 const LOCAL_SESSION_KEY = 'venu.local.session';
+const GUEST_SESSION_KEY = 'venu.guest.session';
 
 /** `email`: the account's email once signed in (a username sign-in reads it from the new session). `field`: where to show the error. */
 export type AuthResult =
@@ -135,6 +136,11 @@ export async function signOut(): Promise<void> {
   await clearSavedDraft();
   // While still signed in: e.g. close an open help request, which the server refuses once signed out.
   await runBeforeSignOut();
+  // Guest session: just clear the guest key and local profile — no Supabase call.
+  if (await AsyncStorage.getItem(GUEST_SESSION_KEY) === '1') {
+    await AsyncStorage.removeItem(GUEST_SESSION_KEY);
+    return;
+  }
   if (!supabase) {
     await AsyncStorage.removeItem(LOCAL_SESSION_KEY);
     return;
@@ -147,6 +153,8 @@ export async function signOut(): Promise<void> {
 }
 
 export async function currentUserId(): Promise<string | null> {
+  // Guest session takes priority — no Supabase check needed.
+  if (await AsyncStorage.getItem(GUEST_SESSION_KEY) === '1') return LOCAL_USER_ID;
   if (!supabase) {
     return (await AsyncStorage.getItem(LOCAL_SESSION_KEY)) ? LOCAL_USER_ID : null;
   }
@@ -156,4 +164,17 @@ export async function currentUserId(): Promise<string | null> {
   // (revoked refresh token, deleted user) has already cleared the session, so it is signed out.
   if (error && !data.session && isAuthRetryableFetchError(error)) throw error;
   return data.session?.user.id ?? null;
+}
+
+/**
+ * Sign in as a guest visitor. Writes a guest session key so currentUserId() returns LOCAL_USER_ID
+ * regardless of whether Supabase is configured. No Supabase call is ever made.
+ * Only available to visitors; volunteers must create a real account.
+ */
+export async function signInAsGuest(): Promise<void> {
+  await AsyncStorage.setItem(GUEST_SESSION_KEY, '1');
+}
+
+export async function isGuestSession(): Promise<boolean> {
+  return (await AsyncStorage.getItem(GUEST_SESSION_KEY)) === '1';
 }

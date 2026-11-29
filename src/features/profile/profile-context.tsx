@@ -19,17 +19,28 @@ import {
   type PendingUpload,
   type ProfileStore,
 } from './store';
-import type { Profile, ProfileDraft, ProfileSettings } from './types';
+import { emptyDraft, type Profile, type ProfileDraft, type ProfileSettings } from './types';
 
 const store: ProfileStore = supabase
   ? createSupabaseStore(supabase, AVATAR_BUCKET)
   : createLocalStore(AsyncStorage);
 
+/** Always a local store — used for guest sessions even when Supabase is configured. */
+const localStore: ProfileStore = createLocalStore(AsyncStorage);
+
+/** A guest's id (and local mode's one user's): either way the profile lives on this device. */
+const isGuestId = (userId: string | null) => userId === auth.LOCAL_USER_ID;
+
+/** The store a user's profile lives in: a guest's stays on this device. */
+function storeFor(userId: string | null): ProfileStore {
+  return isGuestId(userId) ? localStore : store;
+}
+
 // Settings saved on their own (one app, one provider, like `store`). The provider plugs in what a
-// landed or refused save does to the screen.
+// landed or refused save does to the screen. A guest's go to the local store, like the rest of it.
 const syncHandlers: { saved(p: Profile): void; rejected(): void } = { saved: () => {}, rejected: () => {} };
 const sync = createSettingsSync({
-  save: (uid, settings) => store.saveSettings(uid, settings),
+  save: (uid, settings) => storeFor(uid).saveSettings(uid, settings),
   onSaved: p => syncHandlers.saved(p),
   onRejected: () => syncHandlers.rejected(),
 });
@@ -46,8 +57,15 @@ interface ProfileContextValue {
   userId: string | null;
   profile: Profile | null;
   avatarUrl: string | null;
+  /** True when the current session is a guest (no Supabase account, local profile only). */
+  isGuest: boolean;
   /** Re-reads the session and profile; returns the profile (null if none yet). */
   refresh(): Promise<Profile | null>;
+  /**
+   * Creates a local-only guest visitor session. No Supabase call; profile is stored in AsyncStorage.
+   * `firstName` may be empty; the profile shows a generic name. `language` defaults to 'en'.
+   */
+  signInAsGuest(firstName: string, language: string): Promise<void>;
   save(draft: ProfileDraft, avatar: AvatarChange): Promise<Profile>;
   /**
    * Saves only the app language (the language pills); consent and the rest of the profile stay as
@@ -80,19 +98,22 @@ interface Session {
   userId: string | null;
   profile: Profile | null;
   avatarUrl: string | null;
+  /** Signed in with "Continue as Guest" (local mode's own sign-in shares the id, so it's asked separately). */
+  guest: boolean;
 }
 
-const SIGNED_OUT: Session = { userId: null, profile: null, avatarUrl: null };
+const SIGNED_OUT: Session = { userId: null, profile: null, avatarUrl: null, guest: false };
 
 /** The one place a stored photo path becomes a displayable URL. */
 function urlFor(p: Profile | null): Promise<string | null> {
-  return p?.avatarPath ? store.avatarUrl(p.avatarPath) : Promise.resolve(null);
+  return p?.avatarPath ? storeFor(p.id).avatarUrl(p.avatarPath) : Promise.resolve(null);
 }
 
 async function loadSession(): Promise<Session> {
   const userId = await auth.currentUserId();
-  const profile = userId ? await store.get(userId) : null;
-  return { userId, profile, avatarUrl: await urlFor(profile) };
+  const profile = userId ? await storeFor(userId).get(userId) : null;
+  const guest = isGuestId(userId) && (await auth.isGuestSession());
+  return { userId, profile, avatarUrl: await urlFor(profile), guest };
 }
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
@@ -101,6 +122,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const [userId, setUserId] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [isGuest, setIsGuest] = useState(false);
 
   // Uploads kept after network-failed saves, reused by the next retry (see saveWithAvatar).
   const pendingUploads = useRef<PendingUpload[]>([]);
@@ -131,6 +153,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       setUserId(s.userId);
       setProfile(sync.overlay(s.profile));
       setSignedUrl(s.avatarUrl);
+      setIsGuest(s.guest);
       setStatus(s.userId ? 'ready' : 'signedOut');
       setLoadError(null);
     },
@@ -229,7 +252,8 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   // (signing failed, e.g. a blip right after saving), retry soon instead of waiting an hour.
   const avatarPath = profile?.avatarPath ?? null;
   useEffect(() => {
-    if (!supabase || !avatarPath) return;
+    // A guest's photo is stored on this device: its URL never expires.
+    if (!supabase || !avatarPath || isGuestId(userId)) return;
     const refreshAfterMs = (AVATAR_URL_TTL_S - 5 * 60) * 1000;
     // `alive` drops a re-sign that finishes after the photo changed, so it can't overwrite the new URL.
     let alive = true;
@@ -247,12 +271,12 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       retries.forEach(clearTimeout);
       sub.remove();
     };
-  }, [avatarPath, setSignedUrl]);
+  }, [avatarPath, userId, setSignedUrl]);
 
   const save = useCallback(
     async (draft: ProfileDraft, avatar: AvatarChange) => {
       if (!userId) throw new Error('Not signed in');
-      const saved = await saveWithAvatar(store, userId, draft, avatar, profile, pendingUploads);
+      const saved = await saveWithAvatar(storeFor(userId), userId, draft, avatar, profile, pendingUploads);
       // Someone else signed in (another tab) while this saved: that session wins; don't show A's
       // saved profile under B's session.
       if (userIdRef.current !== userId) return saved;
@@ -269,7 +293,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const saveAppLanguage = useCallback(
     async (code: string) => {
       if (!userId) throw new Error('Not signed in');
-      const saved = await setAppLanguageIfCurrent(store, userId, code, () => userIdRef.current);
+      const saved = await setAppLanguageIfCurrent(storeFor(userId), userId, code, () => userIdRef.current);
       if (!saved) return null;
       generation.current += 1;
       setProfile(sync.overlay(saved));
@@ -282,7 +306,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     const uid = userIdRef.current;
     if (!uid) return;
     const mine = generation.current;
-    const fresh = await store.get(uid);
+    const fresh = await storeFor(uid).get(uid);
     // Something newer happened (a load, a save, a sign-out): that wins.
     if (!fresh || mine !== generation.current || userIdRef.current !== uid) return;
     if (fresh.avatarPath !== avatarPathRef.current) {
@@ -314,9 +338,10 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     pendingUploads.current = [];
     let outcome: Awaited<ReturnType<typeof deleteAccount>>;
     try {
-      outcome = await deleteAccount();
-      // Not deployed yet (or local mode): delete what the app can reach itself.
-      if (outcome !== 'deleted') await store.deleteAll(userId);
+      // A guest has no account on the server: clearing this device's copy is the whole job.
+      outcome = isGuestId(userId) ? 'local' : await deleteAccount();
+      // Not deployed yet (or local mode, or a guest): delete what the app can reach itself.
+      if (outcome !== 'deleted') await storeFor(userId).deleteAll(userId);
     } catch (e) {
       // Part of it may be gone (e.g. the photo). Show what's actually there now, quietly, so the
       // Profile screen stays up to report the failure even if this reload fails too.
@@ -336,9 +361,20 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     goSignedOut();
   }, [goSignedOut]);
 
+  /**
+   * Creates a local-only guest visitor session. Writes a minimal profile to AsyncStorage under
+   * LOCAL_USER_ID — no Supabase call, no username, no password. Volunteers must use a real account.
+   */
+  const signInAsGuest = useCallback(async (firstName: string, language: string) => {
+    await auth.signInAsGuest();
+    const draft = { ...emptyDraft('visitor', language), firstName: firstName.trim() || 'Guest', appLanguage: language };
+    await localStore.save(auth.LOCAL_USER_ID, draft, null);
+    await load(false).catch(() => {});
+  }, [load]);
+
   const value = useMemo(
-    () => ({ status, loadError, userId, profile, avatarUrl, refresh, save, saveAppLanguage, saveSettings, recheck, deleteAll, signOut }),
-    [status, loadError, userId, profile, avatarUrl, refresh, save, saveAppLanguage, saveSettings, recheck, deleteAll, signOut],
+    () => ({ status, loadError, userId, profile, avatarUrl, isGuest, refresh, signInAsGuest, save, saveAppLanguage, saveSettings, recheck, deleteAll, signOut }),
+    [status, loadError, userId, profile, avatarUrl, isGuest, refresh, signInAsGuest, save, saveAppLanguage, saveSettings, recheck, deleteAll, signOut],
   );
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
 }
