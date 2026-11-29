@@ -58,3 +58,41 @@ To do (orchestrator):
 1. Apply `supabase/migrations/20261118050000_review_fixes.sql` to live (PGlite: 45 checks pass).
 2. Redeploy username-sign-in, password-reset and delete-account. Each deploys `index.ts`, `handler.ts`, `deno.json` and `_shared/edge.ts`; in the dashboard's flat editor upload it as `edge.ts` and change `'../_shared/edge.ts'` to `'./edge.ts'` (password-reset no longer needs the `username-sign-in-handler.ts` copy). Settings unchanged: Verify JWT off for all three.
 3. After both: `node scripts/e2e.mjs` against live (it now also checks author_id is hidden and that `facility_report_cards.mine` is right).
+
+## Sponsored stands demo
+For the Intuit demo: sponsored stands on the map, one promoted list card, an offer on the stand, and one ad slot on the waiting screen. Data and helpers in `src/features/venue/sponsors.ts`, look in `sponsor-ui.tsx`, banner in `src/components/volunteer/sponsor-banner.tsx`.
+- Demo placements only, not partnerships: real brand names as plain text (Coca-Cola at all three venues, Panda Express at Intuit Dome, Ben & Jerry's at SoFi), no logos or brand colours. Said in the data file's header comment; no UI copy claims endorsement.
+- An optional `sponsor` field (brand, offer) on food facilities, not a new category: no new chips or empty-state strings, and the Food & Drinks chip shows the stands.
+- Stands are kept out of `facilitiesFor()` (the meeting-spot picker, help requests, emergency screens read it); only the venue screen adds them (`venueFacilitiesFor`). Their page has no "I'm here", so an ad never becomes a meeting spot. Kept `mock.ts` untouched for the Intuit data fix.
+- Look: VenU's own glyph (a tag with a star cut out, drawn like the Figma icon sheet) in the theme accent (orange "U") on its soft tint; "Sponsored" pill on every pin card, row, card and banner, and "Sponsored" first in every screen-reader label.
+- Promoted card: one per venue (the featured stand, first in its list), only for "All" and "Food & Drinks" and only while the stand matches the search. Browsing: first in the list. Searching: after the first result, so the best match stays on top. The stand isn't listed twice; other sponsored stands are normal rows with the pill.
+- Offer on the pin card (pill, name, two-line offer instead of walk and wait) and in a tinted box on the stand's page, with "Show this screen at the stand" and "Paid listing, not venue information".
+- Waiting banner: below Cancel in the page flow, so it never covers the request, notices or Cancel; only for a visitor whose request is searching (`waitingBannerFor`, tested), never on match, chat, feedback, volunteer or emergency screens. Tapping opens the stand (Back and the Volunteer tab return to the search, which keeps running); × hides it for that request. The walk is from the visitor's spot, else the main way in.
+- Stand `walkMinutes` equal the route from the venue's main way in (tested), so the list, the page and the banner agree.
+- No tap or impression counting (no DB tables, the mock server untouched). Next step if the pitch wants numbers: a small `sponsor_events` table (stand id, kind, time) with insert-only RLS.
+
+## Intuit Dome map fixes (branch jayden/intuit-map)
+From the three vetters' brief (pins, facts, demo walkthrough). Decisions:
+- Pins moved to where the seating chart, laid over the exterior map, puts their sections: First Aid Floor (Wall 19, east tunnel), Answers Portal Terrace (Terrace 18), First Aid Terrace (Terrace 27), First Aid Main (Main 6). Added Infant Care Room Terrace (Terrace Wall 16) and Elevators (lobby by the Main Entrance).
+- Spots the venue doesn't publish (Sensory Room, Elevators) are `approximate`: the pin stays as a placeholder, there's no route, the detail says to ask staff, and the list says "Spot not published". An "I'm here" on one of them doesn't start walks (they start at the way in).
+- Walk times everywhere use the route panel's calculation (from the visitor's spot, else the way in), so the stand-in `walkMinutes` in mock.ts is only a fallback now. The start itself reads "Walks start here" / "You're here". Some numbers changed a lot (Answers Portal Terrace 9 → 4 min): it's the straight-line estimate the route already showed.
+- Chips with no facilities at the venue are hidden (the selected one stays). No venue lists food, so "Food & Drinks" is gone at all three until food stands are added (if the sponsors branch adds them, the chip comes back on its own).
+- Search also matches category and tag labels (English and the app language) plus a few English everyday words ("bathroom", "toilet", "elevator", "wheelchair").
+- Published map images stop zooming out once they fit (it was 75% of fit: a grey field with the pins piled up). The schematic Crypto.com Arena keeps its margin. Intuit Dome's map area is near-black like the image. No pin clustering.
+- While a pin card shows, the map may pan up until the image's bottom meets the card, so a tapped pin at the bottom (First Aid Terrace) is lifted clear of it.
+- Directions and I'm here moved right under the facility name (Figma has them after the tags), so they show on the half-open sheet.
+- "From Main Entrance." drops "the main way in" through a per-map flag (`arrivalNamedMain`) and a new string `directions.fromArrivalPlain` in 13 languages.
+- Garages: a new "Pass needed" tag replaces "Permit needed"; both garages count as accessible (accessible spaces are sold with a parking pass).
+- Contact: Intuit Dome's event-day text line +1 310-282-5779 (FAQ), so "Text venue staff" shows in the emergency dialog, as it does for SoFi.
+
+Left: ru "Отзывы" → "Сообщения" (about 12 ru strings call reports "отзыв", so renaming one would be inconsistent; needs a native pass). Also left: scrolling a selected chip at the row's end into view, and a pin under the − button when zoomed in. Sensory Room keeps the wheelchair icon and Infant Care the restroom icon, and routes stay straight lines through the bowl.
+
+## Demo review fixes (branch jayden/demo-review-fixes)
+From the code review of the sponsors + Intuit Dome map merge. Decisions:
+- Ads never answer accessibility or safety: a sponsored stand matches search only on its name, brand, offer, description and food words, never tag or "wheelchair" words, and only the Food & Drinks chip (not Accessibility). Its page keeps the wheelchair badge. Search "wheelchair" → no Sponsored card or rows; "drinks", "egg roll", "Panda" still find stands.
+- No reports on a paid listing: a stand's page has no Reports block or Add report, and `/reports/new` for a stand reads "not found".
+- Unpublished spots (Elevators, Sensory Room) have no "I'm here" and aren't in the "Where are you?" picker (`isMeetSpot`, `meetSpotsFor`). One saved before this is dropped on load, keeping the venue ("I'm not sure"); requests already sent keep naming it.
+- Kept the Food & Drinks chip on the venue screen, though at Intuit Dome it lists only the two stands (each marked Sponsored): it is how the demo shows them. Fixed the comment that said the chip was gone. Revisit once real food stands are listed.
+- One walk everywhere: the promoted card and the waiting banner use the list's walk (`walkTo`) and its wording (`walkLabel`), so after "I'm here" at First Aid Terrace the card says 5 min, not 1. The card stays first while browsing, as before.
+- +/− zoom clamps like pan and pinch, so a pin lifted clear of the pin card stays clear. The start spot reads "Walks start here" / "You're here" before "Spot not published".
+- The list finds the walk start once per render and caches each facility's search text per language.
