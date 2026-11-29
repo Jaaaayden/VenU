@@ -125,7 +125,9 @@
     "label": "地图：{{name}} 距你 {{distance}}，正前往{{place}}与你会合。",
     "you": "你",
     "nearYou": "在你附近",
-    "labelNoDistance": "地图：{{name}} 正前往{{place}}与你会合。"
+    "labelNoDistance": "地图：{{name}} 正前往{{place}}与你会合。",
+    "labelNear": "地图：{{name}} 距你 {{distance}}，正前往与你会合。",
+    "labelNearNoDistance": "地图：{{name}} 正前往与你会合。"
   },
   "messages": {
     "label": "消息",

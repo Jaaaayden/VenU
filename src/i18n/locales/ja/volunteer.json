@@ -125,7 +125,9 @@
     "label": "地図：{{name}} さんは {{distance}} 先にいて、{{place}}であなたのもとへ向かっています。",
     "you": "あなた",
     "nearYou": "あなたの近く",
-    "labelNoDistance": "地図：{{name}} さんが{{place}}であなたのもとへ向かっています。"
+    "labelNoDistance": "地図：{{name}} さんが{{place}}であなたのもとへ向かっています。",
+    "labelNear": "地図：{{name}} さんは {{distance}} 先にいて、あなたのもとへ向かっています。",
+    "labelNearNoDistance": "地図：{{name}} さんがあなたのもとへ向かっています。"
   },
   "messages": {
     "label": "メッセージ",

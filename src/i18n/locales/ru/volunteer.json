@@ -125,7 +125,9 @@
     "label": "Карта: {{name}} в {{distance}} от вас, идёт к вам: {{place}}.",
     "you": "Вы",
     "nearYou": "Рядом с вами",
-    "labelNoDistance": "Карта: {{name}} идёт к вам: {{place}}."
+    "labelNoDistance": "Карта: {{name}} идёт к вам: {{place}}.",
+    "labelNear": "Карта: {{name}} в {{distance}} от вас, идёт к вам.",
+    "labelNearNoDistance": "Карта: {{name}} идёт к вам."
   },
   "messages": {
     "label": "Сообщения",

@@ -125,7 +125,9 @@
     "label": "خريطة: {{name}} على بُعد {{distance}}، في الطريق إليك عند {{place}}.",
     "you": "أنت",
     "nearYou": "بالقرب منك",
-    "labelNoDistance": "خريطة: {{name}} في الطريق إليك عند {{place}}."
+    "labelNoDistance": "خريطة: {{name}} في الطريق إليك عند {{place}}.",
+    "labelNear": "خريطة: {{name}} على بُعد {{distance}}، في الطريق إليك.",
+    "labelNearNoDistance": "خريطة: {{name}} في الطريق إليك."
   },
   "messages": {
     "label": "الرسائل",

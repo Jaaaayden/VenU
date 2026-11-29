@@ -125,7 +125,9 @@
     "label": "Map: {{name}} is {{distance}} away, walking to you at {{place}}.",
     "you": "You",
     "nearYou": "Near you",
-    "labelNoDistance": "Map: {{name}} is walking to you at {{place}}."
+    "labelNoDistance": "Map: {{name}} is walking to you at {{place}}.",
+    "labelNear": "Map: {{name}} is {{distance}} away, walking to you.",
+    "labelNearNoDistance": "Map: {{name}} is walking to you."
   },
   "messages": {
     "label": "Messages",

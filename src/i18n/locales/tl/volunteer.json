@@ -125,7 +125,9 @@
     "label": "Mapa: {{distance}} ang layo ni {{name}}, papunta sa iyo sa {{place}}.",
     "you": "Ikaw",
     "nearYou": "Malapit sa iyo",
-    "labelNoDistance": "Mapa: papunta sa iyo si {{name}} sa {{place}}."
+    "labelNoDistance": "Mapa: papunta sa iyo si {{name}} sa {{place}}.",
+    "labelNear": "Mapa: {{distance}} ang layo ni {{name}}, papunta sa iyo.",
+    "labelNearNoDistance": "Mapa: papunta sa iyo si {{name}}."
   },
   "messages": {
     "label": "Mga mensahe",

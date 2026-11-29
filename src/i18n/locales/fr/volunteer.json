@@ -125,7 +125,9 @@
     "label": "Carte : {{name}} est à {{distance}} et vient vers vous ({{place}}).",
     "you": "Vous",
     "nearYou": "Près de vous",
-    "labelNoDistance": "Carte : {{name}} vient vers vous ({{place}})."
+    "labelNoDistance": "Carte : {{name}} vient vers vous ({{place}}).",
+    "labelNear": "Carte : {{name}} est à {{distance}} et vient vers vous.",
+    "labelNearNoDistance": "Carte : {{name}} vient vers vous."
   },
   "messages": {
     "label": "Messages",

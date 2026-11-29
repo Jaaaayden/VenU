@@ -125,7 +125,9 @@
     "label": "نقشه: {{name}} در فاصله {{distance}} است و در {{place}} به سمت شما می‌آید.",
     "you": "شما",
     "nearYou": "نزدیک شما",
-    "labelNoDistance": "نقشه: {{name}} در {{place}} به سمت شما می‌آید."
+    "labelNoDistance": "نقشه: {{name}} در {{place}} به سمت شما می‌آید.",
+    "labelNear": "نقشه: {{name}} در فاصله {{distance}} است و به سمت شما می‌آید.",
+    "labelNearNoDistance": "نقشه: {{name}} به سمت شما می‌آید."
   },
   "messages": {
     "label": "پیام‌ها",

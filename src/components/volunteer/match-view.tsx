@@ -56,6 +56,7 @@ export function MatchView({ request, match, unread }: { request: HelpRequest; ma
         distanceLabel={distance}
         // A guest demo is matched by the phone's location (src/features/volunteer/demo-location.ts), not the venue.
         place={match.demo ? t('map.nearYou') : meetSpotName(request.location, tv) ?? meetVenueName(request.location)}
+        nearYou={!!match.demo}
       />
 
       <View style={[styles.gutter, styles.card]}>

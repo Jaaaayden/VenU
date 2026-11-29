@@ -125,7 +125,9 @@
     "label": "Bản đồ: {{name}} cách bạn {{distance}}, đang đến chỗ bạn ở {{place}}.",
     "you": "Bạn",
     "nearYou": "Gần bạn",
-    "labelNoDistance": "Bản đồ: {{name}} đang đến chỗ bạn ở {{place}}."
+    "labelNoDistance": "Bản đồ: {{name}} đang đến chỗ bạn ở {{place}}.",
+    "labelNear": "Bản đồ: {{name}} cách bạn {{distance}}, đang đến chỗ bạn.",
+    "labelNearNoDistance": "Bản đồ: {{name}} đang đến chỗ bạn."
   },
   "messages": {
     "label": "Tin nhắn",

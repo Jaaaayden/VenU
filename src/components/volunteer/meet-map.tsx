@@ -31,8 +31,10 @@ function fitLabel(label: string, max: number): string {
 /**
  * `place`: where you wait, in the language on screen ("Entry 4", or the venue with no spot).
  * `distanceLabel`: "180 ft", or null when the service doesn't know (live matching).
+ * `nearYou`: a guest demo, matched by the phone's location: the pill says "Near you" and the
+ * screen-reader label leaves the place out ("walking to you", not "walking to you at Near you").
  */
-export function MeetMap({ volunteerName, distanceLabel, place }: { volunteerName: string; distanceLabel: string | null; place: string }) {
+export function MeetMap({ volunteerName, distanceLabel, place, nearYou = false }: { volunteerName: string; distanceLabel: string | null; place: string; nearYou?: boolean }) {
   const [w, setW] = useState(0);
   const t = useT('volunteer');
   const gate = fitLabel(place, Math.max(64, w * 0.84));
@@ -54,7 +56,11 @@ export function MeetMap({ volunteerName, distanceLabel, place }: { volunteerName
       style={styles.wrap}
       onLayout={onLayout}
       role="img"
-      aria-label={distanceLabel ? t('map.label', { name: volunteerName, distance: distanceLabel, place }) : t('map.labelNoDistance', { name: volunteerName, place })}>
+      aria-label={
+        nearYou
+          ? distanceLabel ? t('map.labelNear', { name: volunteerName, distance: distanceLabel }) : t('map.labelNearNoDistance', { name: volunteerName })
+          : distanceLabel ? t('map.label', { name: volunteerName, distance: distanceLabel, place }) : t('map.labelNoDistance', { name: volunteerName, place })
+      }>
       {w > 0 && (
         <Svg width={w} height={H}>
           <Rect x={0} y={0} width={w} height={H} fill={Colors.surfaceAlt} />

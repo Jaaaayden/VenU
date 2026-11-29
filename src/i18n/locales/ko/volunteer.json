@@ -125,7 +125,9 @@
     "label": "지도: {{name}} 님이 {{distance}} 거리에 있으며 {{place}}(으)로 오고 있어요.",
     "you": "나",
     "nearYou": "내 근처",
-    "labelNoDistance": "지도: {{name}} 님이 {{place}}(으)로 오고 있어요."
+    "labelNoDistance": "지도: {{name}} 님이 {{place}}(으)로 오고 있어요.",
+    "labelNear": "지도: {{name}} 님이 {{distance}} 거리에 있으며 내게 오고 있어요.",
+    "labelNearNoDistance": "지도: {{name}} 님이 내게 오고 있어요."
   },
   "messages": {
     "label": "메시지",

@@ -125,7 +125,9 @@
     "label": "Mapa: {{name}} está a {{distance}}, indo até você em {{place}}.",
     "you": "Você",
     "nearYou": "Perto de você",
-    "labelNoDistance": "Mapa: {{name}} está indo até você em {{place}}."
+    "labelNoDistance": "Mapa: {{name}} está indo até você em {{place}}.",
+    "labelNear": "Mapa: {{name}} está a {{distance}}, indo até você.",
+    "labelNearNoDistance": "Mapa: {{name}} está indo até você."
   },
   "messages": {
     "label": "Mensagens",
