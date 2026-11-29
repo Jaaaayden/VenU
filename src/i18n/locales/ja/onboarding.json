@@ -8,6 +8,7 @@
     "signIn": "ログイン",
     "socialTitle": "または次の方法で登録",
     "languageTitle": "アプリの言語",
+    "continueAsGuest": "ゲストとして続ける",
     "accountDeleted": "アカウントを削除しました。いつでも新しく作成できます。",
     "signInKept": "プロフィールと写真を削除しました。ログイン情報（メールアドレス）はまだ残っています。削除は VenU チームに依頼してください。"
   },

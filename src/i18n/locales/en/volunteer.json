@@ -20,7 +20,9 @@
   "skills": {
     "wheelchair": "Wheelchair trained",
     "first_aid": "First aid",
-    "asl": "ASL"
+    "asl": "ASL",
+    "sighted_guide": "Sighted guide",
+    "mental_health": "Mental health support"
   },
   "form": {
     "title": "Find a Volunteer",
@@ -37,6 +39,17 @@
     "photoOff": "Photo access is off. Turn it on in Settings.",
     "pickOne": "Choose what you need help with.",
     "send": "Send Request"
+  },
+  "selection": {
+    "title": "Choose volunteers",
+    "subtitle": "Choose up to 3 volunteers to contact.",
+    "selectedCount": "{{count}} of 3 selected",
+    "requestSentTo": "Request sent to:",
+    "noNearbyTitle": "No matching volunteers nearby",
+    "noNearbyBody": "We couldn't find matching volunteers within 5 miles. If this is an emergency, call 911.",
+    "locationPermission": "Allow location access in your browser, then try again.",
+    "locationUnavailable": "Your location isn't available. Check your browser settings and try again.",
+    "locationTimeout": "We couldn't get your location in time. Try again."
   },
   "where": {
     "title": "Where are you?",

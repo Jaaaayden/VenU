@@ -16,7 +16,9 @@
     "signOutFailed": "Hindi makapag-sign out. {{reason}}",
     "deleteWarning": "Permanenteng mabubura ang iyong account, profile at larawan. Hindi ka na makakapag-sign in gamit ito.",
     "deleteFailed": "Hindi natapos burahin ang iyong data. {{reason}}",
-    "deleteData": "Burahin ang aking data"
+    "deleteData": "Burahin ang aking data",
+    "guest": "Bisita",
+    "guestNote": "Nagba-browse ka bilang bisita. Ang iyong impormasyon ay naka-store lamang sa device na ito."
   },
   "edit": {
     "title": "I-edit ang profile",

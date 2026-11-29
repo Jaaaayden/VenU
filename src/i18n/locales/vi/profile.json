@@ -16,7 +16,9 @@
     "signOutFailed": "Không thể đăng xuất. {{reason}}",
     "deleteWarning": "Thao tác này xóa vĩnh viễn tài khoản, hồ sơ và ảnh của bạn. Bạn sẽ không thể đăng nhập bằng tài khoản này nữa.",
     "deleteFailed": "Không xóa hết được dữ liệu của bạn. {{reason}}",
-    "deleteData": "Xóa dữ liệu của tôi"
+    "deleteData": "Xóa dữ liệu của tôi",
+    "guest": "Khách",
+    "guestNote": "Bạn đang duyệt với tư cách khách. Thông tin của bạn chỉ được lưu trên thiết bị này."
   },
   "edit": {
     "title": "Sửa hồ sơ",

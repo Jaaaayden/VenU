@@ -20,7 +20,9 @@
   "skills": {
     "wheelchair": "轮椅协助培训",
     "first_aid": "急救",
-    "asl": "ASL"
+    "asl": "ASL",
+    "sighted_guide": "视障人士引导",
+    "mental_health": "心理健康支持"
   },
   "form": {
     "title": "寻找志愿者",
@@ -37,6 +39,17 @@
     "photoOff": "照片访问已关闭。请在“设置”中开启。",
     "pickOne": "请选择你需要的帮助。",
     "send": "发送请求"
+  },
+  "selection": {
+    "title": "选择志愿者",
+    "subtitle": "最多选择 3 位志愿者联系。",
+    "selectedCount": "已选择 {{count}}/3 位",
+    "requestSentTo": "请求已发送给：",
+    "noNearbyTitle": "附近没有符合条件的志愿者",
+    "noNearbyBody": "5 英里范围内没有找到符合条件的志愿者。如遇紧急情况，请拨打 911。",
+    "locationPermission": "请在浏览器中允许访问位置信息，然后重试。",
+    "locationUnavailable": "无法获取你的位置。请检查浏览器设置后重试。",
+    "locationTimeout": "未能及时获取你的位置，请重试。"
   },
   "where": {
     "title": "你在哪里？",

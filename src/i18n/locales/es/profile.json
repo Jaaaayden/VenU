@@ -16,7 +16,9 @@
     "signOutFailed": "No se pudo cerrar sesión. {{reason}}",
     "deleteWarning": "Esto elimina tu cuenta, tu perfil y tu foto para siempre. Ya no podrás iniciar sesión con ella.",
     "deleteFailed": "No se pudieron eliminar todos tus datos. {{reason}}",
-    "deleteData": "Eliminar mis datos"
+    "deleteData": "Eliminar mis datos",
+    "guest": "Invitado",
+    "guestNote": "Estás navegando como invitado. Tu información se guarda solo en este dispositivo y no se compartirá."
   },
   "edit": {
     "title": "Editar perfil",

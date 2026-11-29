@@ -16,7 +16,9 @@
     "signOutFailed": "Couldn't sign out. {{reason}}",
     "deleteWarning": "This deletes your account, profile and photo for good. You won’t be able to sign in with it again.",
     "deleteFailed": "Couldn't finish deleting your data. {{reason}}",
-    "deleteData": "Delete my data"
+    "deleteData": "Delete my data",
+    "guest": "Guest",
+    "guestNote": "You're browsing as a guest. Your info is stored on this device only and won't be shared."
   },
   "edit": {
     "title": "Edit profile",

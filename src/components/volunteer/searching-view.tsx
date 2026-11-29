@@ -51,6 +51,15 @@ export function SearchingView({ request, notice }: { request: HelpRequest; notic
 
       <AskedCard request={request} />
 
+      {request.demoCandidates?.length ? (
+        <View style={styles.requested}>
+          <Text style={styles.requestedLabel}>{t('selection.requestSentTo')}</Text>
+          {request.demoCandidates.map(volunteer => (
+            <Text key={volunteer.id} style={styles.requestedName}>{volunteer.name}</Text>
+          ))}
+        </View>
+      ) : null}
+
       <Button label={t('cancelRequest')} variant="link" onPress={volunteerRequests.cancel} style={styles.cancel} />
 
       {/* The one ad slot here: after Cancel, in the flow, so it never covers the request or the notice. */}
@@ -161,4 +170,7 @@ const styles = StyleSheet.create({
   askedText: { ...Type.body, flex: 1 },
   note: { ...Type.body, color: Colors.text },
   cancel: { alignSelf: 'center' },
+  requested: { gap: Spacing.xs, padding: Spacing.md, borderRadius: Radius.md, backgroundColor: Colors.surface },
+  requestedLabel: { ...Type.label },
+  requestedName: { ...Type.body },
 });

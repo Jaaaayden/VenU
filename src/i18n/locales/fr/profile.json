@@ -16,7 +16,9 @@
     "signOutFailed": "Impossible de se déconnecter. {{reason}}",
     "deleteWarning": "Votre compte, votre profil et votre photo seront supprimés définitivement. Vous ne pourrez plus vous connecter avec ce compte.",
     "deleteFailed": "Impossible de supprimer toutes vos données. {{reason}}",
-    "deleteData": "Supprimer mes données"
+    "deleteData": "Supprimer mes données",
+    "guest": "Invité",
+    "guestNote": "Vous naviguez en tant qu'invité. Vos informations sont stockées uniquement sur cet appareil."
   },
   "edit": {
     "title": "Modifier le profil",

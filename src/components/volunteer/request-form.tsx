@@ -13,19 +13,24 @@ import { LanguageSearchModal } from '@/components/language-picker';
 import { AppLanguagePill } from '@/components/volunteer/app-language-pill';
 import { Colors, Face, Fonts, Radius, Spacing, Type } from '@/constants/theme';
 import { isolatedLanguageName, languageName } from '@/features/profile/options';
+import type { HelperAgePref, HelperGenderPref } from '@/features/profile/types';
+import { findDemoVolunteers, getBrowserLocation, BrowserLocationError } from '@/features/volunteer/demo-location';
+import type { DemoVolunteerCandidate, HelpTypeId, RequestDraft, RequestState } from '@/features/volunteer/types';
 import { useWhereAmI } from '@/features/venue/current';
 import { meetPointFrom, meetSpotLabel, meetVenueName } from '@/features/volunteer/meet-point';
 import { HELP_TYPES } from '@/features/volunteer/mock';
-import { EMPTY_DRAFT, volunteerRequests } from '@/features/volunteer/request-store';
-import type { HelpTypeId, RequestDraft, RequestState } from '@/features/volunteer/types';
+import { EMPTY_DRAFT, volunteerRequests, type NewRequest } from '@/features/volunteer/request-store';
+import { supabase } from '@/lib/supabase';
 import { useDictation } from '@/features/voice/use-dictation';
 import { useLayoutRtl, useT } from '@/i18n';
 
+import { DemoVolunteerSelection } from './demo-volunteer-selection';
 import { EmergencyCard } from './emergency-card';
 import { chosenHelpType, HelpRow } from './help-card';
 import { Hint, useHint } from './hint';
 import { LocationPicker } from './location-picker';
 import { NoteBanner } from './note-banner';
+import { NoNearbyVolunteers } from './no-nearby-volunteers';
 import { NOTE_MAX, NoteBox } from './note-box';
 import { NoteToggle } from './note-toggle';
 
@@ -33,12 +38,15 @@ import { NoteToggle } from './note-toggle';
 interface RequestFormProps {
   visitorName: string;
   defaultLanguage: string;
+  isGuest: boolean;
+  helperGenderPref: HelperGenderPref;
+  helperAgePref: HelperAgePref;
   notice: RequestState['notice'];
   /** The fields as last filled in (kept in the store, so a failed search or a cancel keeps them). */
   draft: RequestDraft | null;
 }
 
-export function RequestForm({ visitorName, defaultLanguage, notice, draft }: RequestFormProps) {
+export function RequestForm({ visitorName, defaultLanguage, isGuest, helperGenderPref, helperAgePref, notice, draft }: RequestFormProps) {
   const { helpTypes, note, photoUri } = draft ?? EMPTY_DRAFT;
   const language = draft?.language ?? defaultLanguage;
   const edit = volunteerRequests.editDraft;
@@ -63,6 +71,10 @@ export function RequestForm({ visitorName, defaultLanguage, notice, draft }: Req
   // Set when the row itself opened the box, so the text box takes focus (not when the camera or mic did).
   const [focusNote, setFocusNote] = useState(false);
   const showNote = noteOpen || dictation.listening;
+  // Guests (demo matching): nearby volunteers to pick from, with the request they were found for.
+  const [searchingNearby, setSearchingNearby] = useState(false);
+  const [demoPick, setDemoPick] = useState<{ request: NewRequest; candidates: DemoVolunteerCandidate[] } | null>(null);
+  const [noNearby, setNoNearby] = useState(false);
 
   function choose(id: HelpTypeId) {
     setError(null);
@@ -88,7 +100,7 @@ export function RequestForm({ visitorName, defaultLanguage, notice, draft }: Req
 
   async function send() {
     if (!chosen) return setError(t('form.pickOne'));
-    if (finishing) return;
+    if (finishing || searchingNearby) return;
     let text = note;
     if (dictation.listening) {
       // Let the recogniser finish the last words (a few seconds at most) so they're sent too.
@@ -98,7 +110,57 @@ export function RequestForm({ visitorName, defaultLanguage, notice, draft }: Req
     }
     volunteerRequests.dismissNotice();
     // Still a list for the database's help_types column; one item since the list is single-choice.
-    void volunteerRequests.sendRequest({ visitorName, helpTypes: [chosen], note: text.trim(), photoUri, language, location });
+    const request: NewRequest = { visitorName, helpTypes: [chosen], note: text.trim(), photoUri, language, location };
+
+    // A guest picks from nearby demo volunteers (a database function); without a project (local
+    // mode) the request goes to the on-device mock like anyone's.
+    if (isGuest && supabase) {
+      setSearchingNearby(true);
+      setError(null);
+      try {
+        const coordinates = await getBrowserLocation();
+        const found = await findDemoVolunteers(supabase, {
+          coordinates,
+          helpTypes: request.helpTypes,
+          language,
+          genderPreference: helperGenderPref,
+          agePreference: helperAgePref,
+        });
+        if (found.length === 0) setNoNearby(true);
+        else setDemoPick({ request, candidates: found });
+      } catch (e) {
+        if (e instanceof BrowserLocationError) {
+          const key = e.code === 'permissionDenied' ? 'selection.locationPermission'
+            : e.code === 'timeout' ? 'selection.locationTimeout'
+              : 'selection.locationUnavailable';
+          setError(t(key));
+        } else {
+          setError(t('notice.searchFailed'));
+        }
+      } finally {
+        setSearchingNearby(false);
+      }
+      return;
+    }
+
+    void volunteerRequests.sendRequest(request);
+  }
+
+  if (demoPick) {
+    return (
+      <DemoVolunteerSelection
+        candidates={demoPick.candidates}
+        onBack={() => setDemoPick(null)}
+        onSubmit={selected => {
+          setDemoPick(null);
+          void volunteerRequests.sendRequest({ ...demoPick.request, demoCandidates: selected });
+        }}
+      />
+    );
+  }
+
+  if (noNearby) {
+    return <NoNearbyVolunteers onBack={() => setNoNearby(false)} />;
   }
 
   return (
@@ -182,7 +244,13 @@ export function RequestForm({ visitorName, defaultLanguage, notice, draft }: Req
 
       <View style={styles.actions}>
         {error ? <Text style={styles.error} accessibilityLiveRegion="polite">{error}</Text> : null}
-        <Button label={t('form.send')} size="lg" onPress={() => void send()} loading={finishing} style={styles.send} />
+        <Button
+          label={t('form.send')}
+          size="lg"
+          onPress={() => void send()}
+          loading={finishing || searchingNearby}
+          style={styles.send}
+        />
         <EmergencyCard />
       </View>
 
