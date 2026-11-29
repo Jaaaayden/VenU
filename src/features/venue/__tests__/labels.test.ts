@@ -49,7 +49,7 @@ describe('venue labels', () => {
     const dome = getVenue('intuit-dome')!;
     const label = (lng: string) => eventsLabel(dome, i18n.getFixedT(lng, 'venue'), lng);
     expect(['en', 'es', 'ja', 'ko', 'zh', 'ar', 'pt'].map(label)).toEqual(['Basketball', 'Baloncesto', 'バスケットボール', '농구', '篮球', 'كرة السلة', 'Basquete']);
-    expect(searchVenues('basketball').map(v => v.id)).toEqual(['intuit-dome']);
+    expect(searchVenues('basketball').map(v => v.id)).toEqual(['intuit-dome', 'ucla-campus']);
   });
 
   it('translates facility names', () => {

@@ -740,22 +740,22 @@ const UCLA_CAMPUS: Template[] = [
     tags: [{ id: 'accessible', tone: 'good' }, { id: 'escalators', tone: 'note' }, { id: 'busy_before_events', tone: 'note' }],
   },
   {
-    // Bruin Store — inside Ackerman Union; pin offset slightly south-east.
-    id: 'bruin-store-campus', name: 'Bruin Store', category: 'gate', x: 0.37, y: 0.50,
+    // Bruin Store — inside Ackerman Union; pin placed east of the main Ackerman pin.
+    id: 'bruin-store-campus', name: 'Bruin Store', category: 'gate', x: 0.40, y: 0.53,
     description: 'Official UCLA campus store selling merchandise, books, and gifts.',
     location: 'Ackerman Union, ground level', walkMinutes: 4, wait: 'none', accessible: true,
     tags: [{ id: 'accessible', tone: 'good' }],
   },
   {
     // James West Alumni Center — labelled just north of Pauley Pavilion.
-    id: 'wescom-terrace', name: 'Wescom Student Terrace & Dining', category: 'food', x: 0.35, y: 0.54,
+    id: 'wescom-terrace', name: 'Wescom Student Terrace & Dining', category: 'food', x: 0.33, y: 0.55,
     description: 'Outdoor terrace dining with indoor first-floor dining room. Good views toward Pauley Pavilion.',
     location: 'James West Alumni Center, south campus', walkMinutes: 5, wait: 'short', accessible: true,
     tags: [{ id: 'accessible', tone: 'good' }, { id: 'outdoor_seating', tone: 'note' }],
   },
   {
     // Morgan Center (Athletic HQ) — labelled between John Wooden and Pauley Pavilion.
-    id: 'game-info-desk', name: 'Game Info Desk', category: 'info', x: 0.34, y: 0.57,
+    id: 'game-info-desk', name: 'Game Info Desk', category: 'info', x: 0.34, y: 0.59,
     description: 'Official game-day info desk for schedules, directions, lost and found, and accessibility services.',
     location: 'Morgan Center, south campus', walkMinutes: 5, wait: 'none', accessible: true,
     tags: [{ id: 'accessible', tone: 'good' }, { id: 'lost_items', tone: 'note' }],

@@ -135,7 +135,7 @@ describe('venue search', () => {
   it('matches every word against name and address', () => {
     expect(searchVenues('inglewood').map(v => v.id)).toEqual(['sofi', 'intuit-dome']);
     expect(searchVenues('figueroa angeles').map(v => v.id)).toEqual(['crypto-arena']);
-    expect(searchVenues('  ')).toHaveLength(4);
+    expect(searchVenues('  ')).toHaveLength(5);
   });
 
   it('filters facilities by category and words', () => {

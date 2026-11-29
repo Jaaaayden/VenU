@@ -89,6 +89,24 @@ const SPONSORED_STANDS: Readonly<Record<string, Template[]>> = {
       sponsor: { brand: 'Coca-Cola', offer: '$1 off any Coca-Cola drink with VenU', logo: 'coca-cola' },
     },
   ],
+  'ucla-village': [
+    {
+      id: 'panda-express-village', name: 'Panda Express Stand', category: 'food', x: 0.56, y: 0.57,
+      description: 'Orange chicken, chow mein and rice bowls near the Village dining halls.',
+      location: 'Near Carnesale Commons / Bruin Plate', walkMinutes: 2, wait: 'short', accessible: true,
+      tags: [{ id: 'accessible', tone: 'good' }],
+      sponsor: { brand: 'Panda Express', offer: 'Free egg roll with any bowl', logo: 'panda-express' },
+    },
+  ],
+  'ucla-campus': [
+    {
+      id: 'coca-cola-refresh-campus', name: 'Coca-Cola Refresh Stand', category: 'food', x: 0.40, y: 0.44,
+      description: 'Cold Coca-Cola drinks, bottled water and snacks outside Ackerman Union.',
+      location: 'Bruin Walk, outside Ackerman Union', walkMinutes: 2, wait: 'short', accessible: true,
+      tags: [{ id: 'accessible', tone: 'good' }],
+      sponsor: { brand: 'Coca-Cola', offer: '$1 off any Coca-Cola drink with VenU', logo: 'coca-cola' },
+    },
+  ],
 };
 
 export function isSponsored(f: Facility): f is SponsoredStand {

@@ -425,8 +425,78 @@
       "name": "Parking Lot 11",
       "description": "Surface lot on the west side of the Village. Pay by permit or daily pass.",
       "location": "West Village, near Sunset Amphitheater"
+    },
+    "pauley-pavilion": {
+      "name": "Pauley Pavilion",
+      "description": "Main arena for basketball and volleyball. Info desks, food concessions and restrooms on every level.",
+      "location": "South Campus, off Bruin Walk"
+    },
+    "drake-stadium": {
+      "name": "Drake Stadium",
+      "description": "Outdoor track and field stadium. Accessible entrances on the east and west sides.",
+      "location": "South-west Campus, off Strathmore Dr."
+    },
+    "wallis-annenberg-stadium": {
+      "name": "Wallis Annenberg Stadium",
+      "description": "Outdoor soccer stadium. Accessible entrances from the east plaza.",
+      "location": "South-west Campus, next to John Wooden Center"
+    },
+    "la-tennis-center": {
+      "name": "Los Angeles Tennis Center",
+      "description": "Outdoor tennis facility with stadium courts. Parking in Structure 7 to the west.",
+      "location": "South Campus, east of Pauley Pavilion"
+    },
+    "john-wooden-center": {
+      "name": "John Wooden Center",
+      "description": "Multi-sport gym hosting fencing events. Water fountains on every floor, accessible restrooms inside.",
+      "location": "South-west Campus, next to Wallis Annenberg Stadium"
+    },
+    "ackerman-union": {
+      "name": "Ackerman Union",
+      "description": "Student union with food court, Bruin Store, and restrooms. Info desks on the ground floor.",
+      "location": "Central Campus, top of Bruin Walk"
+    },
+    "bruin-store-campus": {
+      "name": "Bruin Store",
+      "description": "Official UCLA campus store selling merchandise, books, and gifts.",
+      "location": "Ackerman Union, ground level"
+    },
+    "wescom-terrace": {
+      "name": "Wescom Student Terrace & Dining",
+      "description": "Outdoor terrace dining with indoor first-floor dining room. Good views toward Pauley Pavilion.",
+      "location": "James West Alumni Center, south campus"
+    },
+    "game-info-desk": {
+      "name": "Game Info Desk",
+      "description": "Official game-day info desk for schedules, directions, lost and found, and accessibility services.",
+      "location": "Morgan Center, south campus"
+    },
+    "parking-structure-7": {
+      "name": "Parking Structure 7",
+      "description": "Main event parking structure for south campus venues. ADA spaces on every level.",
+      "location": "South-west Campus, off Strathmore Dr."
+    },
+    "parking-structure-2": {
+      "name": "Parking Structure 2",
+      "description": "North campus parking. Convenient for visitors arriving from Hilgard Ave.",
+      "location": "North Campus, off Hilgard Ave."
+    },
+    "parking-structure-8": {
+      "name": "Parking Structure 8",
+      "description": "South campus parking close to Pauley Pavilion and the tennis center.",
+      "location": "South Campus, near Emergency Center"
+    },
+    "campus-restrooms": {
+      "name": "Campus Restrooms & Water Fountains",
+      "description": "Accessible restrooms and water fountains throughout campus. Powell Library is the most central.",
+      "location": "Campus-wide; most central at Powell Library"
+    },
+    "first-aid-campus": {
+      "name": "First Aid / Emergency Center",
+      "description": "On-campus emergency medical services open during all events.",
+      "location": "South Campus, near Parking Structure 8"
     }
-  },
+    },
   "facility": {
     "notFound": "Հարմարությունը չի գտնվել",
     "wheelchair": "Մատչելի սայլակով",
