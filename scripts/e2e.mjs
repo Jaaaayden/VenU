@@ -247,7 +247,12 @@ const STEPS = [
         if (error) throw new Error(`open_help_requests failed: ${error.message}`);
         return (data ?? []).find(r => r.id === ctx.request.id);
       }, opts.waitMs);
-      if (!found) throw new Error('the volunteer does not see the request in open_help_requests()');
+      if (!found) {
+        // Busy or Off lists nothing (20261129000000_volunteer_availability.sql).
+        const availability = ctx.volunteer.profile?.availability;
+        const hint = availability && availability !== 'free' ? ` (the volunteer's profile is on ${availability}: set it to free)` : '';
+        throw new Error(`the volunteer does not see the request in open_help_requests()${hint}`);
+      }
       return `age ${found.age_seconds} s`;
     },
   },

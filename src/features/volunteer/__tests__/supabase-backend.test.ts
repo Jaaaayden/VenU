@@ -54,6 +54,7 @@ const errorClass = (name: string): new () => Error =>
 const AlreadyHelpingError = errorClass('AlreadyHelpingError');
 const RequestClosedError = errorClass('RequestClosedError');
 const NotVerifiedError = errorClass('NotVerifiedError');
+const NotAvailableError = errorClass('NotAvailableError');
 
 /** How long an open request stays on volunteers' lists (open_help_requests in the migration). */
 const OPEN_WINDOW_S = 5 * 60;
@@ -759,6 +760,7 @@ describe('the Supabase calls', () => {
     await expect(supabaseHelpDb(failing('request_closed')).accept('r1')).rejects.toBeInstanceOf(RequestClosedError);
     await expect(supabaseHelpDb(failing('already_helping')).accept('r1')).rejects.toBeInstanceOf(AlreadyHelpingError);
     await expect(supabaseHelpDb(failing('not_verified')).accept('r1')).rejects.toBeInstanceOf(NotVerifiedError);
+    await expect(supabaseHelpDb(failing('not_available')).accept('r1')).rejects.toBeInstanceOf(NotAvailableError);
   });
 
   it('lists open requests and hands a request back through the database functions', async () => {

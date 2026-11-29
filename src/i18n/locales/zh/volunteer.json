@@ -124,7 +124,10 @@
   "map": {
     "label": "地图：{{name}} 距你 {{distance}}，正前往{{place}}与你会合。",
     "you": "你",
-    "labelNoDistance": "地图：{{name}} 正前往{{place}}与你会合。"
+    "nearYou": "在你附近",
+    "labelNoDistance": "地图：{{name}} 正前往{{place}}与你会合。",
+    "labelNear": "地图：{{name}} 距你 {{distance}}，正前往与你会合。",
+    "labelNearNoDistance": "地图：{{name}} 正前往与你会合。"
   },
   "messages": {
     "label": "消息",
@@ -258,6 +261,7 @@
     "taken": "这个请求已被其他志愿者接受。",
     "acceptFailed": "无法接受请求。请检查网络连接后重试。",
     "notVerified": "LA28 验证你的身份后，你就可以接受请求了。",
+    "notAvailable": "切换到“空闲”即可接受请求。",
     "cancelled": "{{name}} 取消了请求。",
     "closed": "{{name}} 的请求已关闭。",
     "done": "{{name}} 已将帮助标记为完成。谢谢你！",

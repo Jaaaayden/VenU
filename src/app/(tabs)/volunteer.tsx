@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { useEffect, useRef } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { useCallback, useEffect, useRef } from 'react';
+import { ScrollView, StyleSheet, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PageGradient } from '@/components/page-gradient';
@@ -29,6 +29,9 @@ export default function VolunteerScreen() {
   const { bottom } = useSafeAreaInsets();
   // A guest's demo match opens its chat once per request.
   const openedDemoChat = useRef<string | null>(null);
+  // The form's own steps (a guest's volunteer picker) share this scroll view: each starts at the top.
+  const scroll = useRef<ScrollViewInstance>(null);
+  const scrollToTop = useCallback(() => scroll.current?.scrollTo({ y: 0, animated: false }), []);
 
   useEffect(() => {
     const request = state.request;
@@ -66,6 +69,7 @@ export default function VolunteerScreen() {
         helperAgePref={profile.helperAgePref}
         notice={state.notice}
         draft={state.draft}
+        onStepChange={scrollToTop}
       />
     );
     onForm = true;
@@ -76,6 +80,7 @@ export default function VolunteerScreen() {
     <SafeAreaView style={styles.safe} edges={['top']}>
       {onForm ? <PageGradient /> : null}
       <ScrollView
+        ref={scroll}
         key={isVolunteer ? 'volunteer' : status} // each step starts at the top
         style={styles.scroll}
         contentContainerStyle={[styles.content, { paddingBottom: NAV_BAR_CLEARANCE + bottom }, bleed && styles.bleed]}

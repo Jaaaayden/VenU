@@ -10,7 +10,7 @@ import { useSyncExternalStore } from 'react';
 import { onBeforeSignOut } from '@/lib/before-sign-out';
 
 import { appBackend } from './app-backend';
-import { AlreadyHelpingError, AlreadyTakenError, newId, NotVerifiedError, RequestClosedError, type VolunteerBackend } from './backend';
+import { AlreadyHelpingError, AlreadyTakenError, newId, NotAvailableError, NotVerifiedError, RequestClosedError, type VolunteerBackend } from './backend';
 import type { Assignment, ChatMessage, IncomingRequest, RequestClosed } from './types';
 
 /**
@@ -18,7 +18,7 @@ import type { Assignment, ChatMessage, IncomingRequest, RequestClosed } from './
  * closed: called off without either of them (e.g. the visitor's account was deleted).
  * handedBack: this volunteer tapped "Can't make it".
  */
-export type DeskNoticeKey = 'taken' | 'withdrawn' | 'acceptFailed' | 'notVerified' | 'cancelled' | 'closed' | 'done' | 'ended' | 'handedBack';
+export type DeskNoticeKey = 'taken' | 'withdrawn' | 'acceptFailed' | 'notVerified' | 'notAvailable' | 'cancelled' | 'closed' | 'done' | 'ended' | 'handedBack';
 
 /** The other person ended it: the banner stays until dismissed, so it isn't missed on the way back from the chat. */
 export const STICKY_DESK_NOTICES: DeskNoticeKey[] = ['cancelled', 'closed', 'done'];
@@ -211,7 +211,7 @@ export function createDeskStore(backend: VolunteerBackend) {
           return false;
         }
         const gone = e instanceof AlreadyTakenError || e instanceof RequestClosedError;
-        const key = e instanceof NotVerifiedError ? 'notVerified' : e instanceof RequestClosedError ? 'withdrawn' : gone ? 'taken' : 'acceptFailed';
+        const key = e instanceof NotVerifiedError ? 'notVerified' : e instanceof NotAvailableError ? 'notAvailable' : e instanceof RequestClosedError ? 'withdrawn' : gone ? 'taken' : 'acceptFailed';
         set({
           accepting: null,
           open: gone ? state.open.filter(r => r.id !== requestId) : state.open,

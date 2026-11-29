@@ -124,7 +124,10 @@
   "map": {
     "label": "Map: {{name}} is {{distance}} away, walking to you at {{place}}.",
     "you": "You",
-    "labelNoDistance": "Map: {{name}} is walking to you at {{place}}."
+    "nearYou": "Near you",
+    "labelNoDistance": "Map: {{name}} is walking to you at {{place}}.",
+    "labelNear": "Map: {{name}} is {{distance}} away, walking to you.",
+    "labelNearNoDistance": "Map: {{name}} is walking to you."
   },
   "messages": {
     "label": "Messages",
@@ -260,6 +263,7 @@
     "taken": "Someone else already took this request.",
     "acceptFailed": "Couldn't accept the request. Check your connection and try again.",
     "notVerified": "You can accept requests once LA28 verifies you.",
+    "notAvailable": "Switch to Free to accept requests.",
     "cancelled": "{{name}} cancelled the request.",
     "closed": "The request from {{name}} was closed.",
     "done": "{{name}} marked the help as done. Thank you!",
