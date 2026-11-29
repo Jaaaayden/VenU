@@ -44,7 +44,9 @@ export type FacilityTagId =
   | 'sensory_room'
   | 'assistive_listening'
   | 'lost_items'
-  | 'changing_table';
+  | 'changing_table'
+  | 'water_fountain'
+  | 'outdoor_seating';
 
 /** Green "Accessible"-style tag, or an orange heads-up ("Busy before events"). */
 export interface FacilityTag {

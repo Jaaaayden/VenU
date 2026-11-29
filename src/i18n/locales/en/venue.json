@@ -123,7 +123,9 @@
     "sensory_room": "Sensory room",
     "assistive_listening": "Assistive listening",
     "lost_items": "Lost & found",
-    "changing_table": "Changing table"
+    "changing_table": "Changing table",
+    "water_fountain": "Water fountain",
+    "outdoor_seating": "Outdoor seating"
   },
   "facilityText": {
     "entry-3": {
