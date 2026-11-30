@@ -34,6 +34,8 @@ const HIT_BUTTONS = 44 + 8;
 /** The source bar across the map's top edge. */
 export const SOURCE_BAR = 40;
 const DOUBLE_TAP_ZOOM = 2;
+/** Px a finger may move during a tap of the double tap; the pan starts at 6. */
+const TAP_SLOP = 10;
 const TIMING = { duration: 320 };
 /** Fits keep pins below the source bar (and `overlayTop` more) and left of the zoom buttons. */
 const fitInsets = (overlayTop: number) => ({ top: SOURCE_BAR + Spacing.sm + overlayTop, right: HIT_BUTTONS });
@@ -194,8 +196,11 @@ export function VenueMapView(props: VenueMapViewProps) {
     },
   });
 
+  // A tap that moves further than this is a drag: without the limit, two quick one-finger swipes
+  // count as a double tap and zoom the map.
   const doubleTap = useTapGesture({
     numberOfTaps: 2,
+    maxDistance: TAP_SLOP,
     onActivate: e => {
       'worklet';
       const d = dims.get();
