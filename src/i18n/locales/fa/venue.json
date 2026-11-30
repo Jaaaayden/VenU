@@ -1,4 +1,4 @@
-﻿{
+{
   "search": {
     "placeholder": "جستجو",
     "clear": "پاک کردن جستجو"
@@ -151,8 +151,8 @@
     "assistive_listening": "کمک‌شنوایی",
     "lost_items": "اشیای گمشده",
     "changing_table": "میز تعویض پوشک",
-    "water_fountain": "Water fountain",
-    "outdoor_seating": "Outdoor seating"
+    "water_fountain": "آبخوری",
+    "outdoor_seating": "نشیمن روباز"
   },
   "facilityText": {
     "coca-cola-refresh-intuit": {
@@ -166,6 +166,24 @@
       "description": "مرغ پرتقالی، چاو مین و کاسه‌های برنج.",
       "location": "سالن طبقه Main، بعد از ورودی The Wall",
       "offer": "یک اگ‌رول رایگان با هر کاسه"
+    },
+    "coca-cola-refresh-village": {
+      "name": "غرفه Coca-Cola Refresh",
+      "description": "نوشیدنی‌های سرد Coca-Cola، آب بطری و تنقلات.",
+      "location": "درست داخل Village North Entrance",
+      "offer": "۱ دلار تخفیف برای هر نوشیدنی Coca-Cola با VenU"
+    },
+    "panda-express-village": {
+      "name": "غرفه Panda Express",
+      "description": "مرغ پرتقالی، چاو مین و کاسه‌های برنج نزدیک سالن‌های غذاخوری Village.",
+      "location": "نزدیک Carnesale Commons / Bruin Plate",
+      "offer": "یک اگ‌رول رایگان با هر کاسه"
+    },
+    "coca-cola-refresh-campus": {
+      "name": "غرفه Coca-Cola Refresh",
+      "description": "نوشیدنی‌های سرد Coca-Cola، آب بطری و تنقلات بیرون Ackerman Union.",
+      "location": "Bruin Walk، بیرون Ackerman Union",
+      "offer": "۱ دلار تخفیف برای هر نوشیدنی Coca-Cola با VenU"
     },
     "coca-cola-refresh-sofi": {
       "name": "غرفه Coca-Cola Refresh",
@@ -547,8 +565,8 @@
     },
     "west-garage": {
       "name": "پارکینگ غربی",
-      "description": "پارکینگ VIP آن سوی Prairie Ave.؛ مجوز پارک را از قبل بخرید.",
-      "location": "ورودی از Prairie Ave."
+      "description": "پارکینگ VIP آن سوی Prairie Ave.؛ مجوز پارک را از قبل بخرید. جاهای پارک دسترس‌پذیر همراه مجوز پارک و به ترتیب ورود خریده می‌شوند.",
+      "location": "10117 S Prairie Ave (ورودی از Prairie Ave.)"
     },
     "village-north-entrance": {
       "name": "Village North Entrance",
@@ -704,8 +722,18 @@
       "name": "First Aid / Emergency Center",
       "description": "On-campus emergency medical services open during all events.",
       "location": "South Campus, near Parking Structure 8"
-    }
     },
+    "infant-care-terrace": {
+      "name": "اتاق مراقبت از نوزاد طبقه Terrace",
+      "description": "اتاقی خصوصی برای مراقبت از نوزاد. همه سرویس‌های بهداشتی میز تعویض پوشک دارند.",
+      "location": "طبقه Terrace، Terrace Wall 16"
+    },
+    "elevators": {
+      "name": "آسانسورها",
+      "description": "آسانسورها از ورودی اصلی به همه طبقات می‌روند و پله‌برقی‌های سالن اصلی طبقه Main را به Terrace وصل می‌کنند. افراد کم‌توان حرکتی در اولویت‌اند.",
+      "location": "نزدیک‌ترین را از میزبانان سالن بپرسید"
+    }
+  },
   "facility": {
     "notFound": "این مکان پیدا نشد",
     "wheelchair": "مناسب ویلچر",

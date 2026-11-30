@@ -167,6 +167,24 @@
       "location": "Main Level concourse, past The Wall Entrance",
       "offer": "Free egg roll with any bowl"
     },
+    "coca-cola-refresh-village": {
+      "name": "Coca-Cola Refresh Stand",
+      "description": "Cold Coca-Cola drinks, bottled water and snacks.",
+      "location": "Just inside the Village North Entrance",
+      "offer": "$1 off any Coca-Cola drink with VenU"
+    },
+    "panda-express-village": {
+      "name": "Panda Express Stand",
+      "description": "Orange chicken, chow mein and rice bowls near the Village dining halls.",
+      "location": "Near Carnesale Commons / Bruin Plate",
+      "offer": "Free egg roll with any bowl"
+    },
+    "coca-cola-refresh-campus": {
+      "name": "Coca-Cola Refresh Stand",
+      "description": "Cold Coca-Cola drinks, bottled water and snacks outside Ackerman Union.",
+      "location": "Bruin Walk, outside Ackerman Union",
+      "offer": "$1 off any Coca-Cola drink with VenU"
+    },
     "coca-cola-refresh-sofi": {
       "name": "Coca-Cola Refresh Stand",
       "description": "Cold Coca-Cola drinks, bottled water and snacks.",
@@ -547,8 +565,8 @@
     },
     "west-garage": {
       "name": "West Garage",
-      "description": "VIP parking across Prairie Ave.; buy a pass ahead.",
-      "location": "Entrance on Prairie Ave."
+      "description": "VIP parking across Prairie Ave.; buy a pass ahead. Accessible spaces can be bought with a parking pass, first come, first served.",
+      "location": "10117 S Prairie Ave (entrance on Prairie Ave.)"
     },
     "village-north-entrance": {
       "name": "Village North Entrance",
@@ -704,6 +722,16 @@
       "name": "First Aid / Emergency Center",
       "description": "On-campus emergency medical services open during all events.",
       "location": "South Campus, near Parking Structure 8"
+    },
+    "infant-care-terrace": {
+      "name": "Infant Care Room Terrace",
+      "description": "A private room for infant care. Every restroom also has a baby changing station.",
+      "location": "Terrace Level, Terrace Wall 16"
+    },
+    "elevators": {
+      "name": "Elevators",
+      "description": "Elevators go from the Main Entrance to every level, and escalators link the Main and Terrace levels in the main lobby. Guests with limited mobility go first.",
+      "location": "Ask an Arena Host for the nearest one"
     }
   },
   "facility": {

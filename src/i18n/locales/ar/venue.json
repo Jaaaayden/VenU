@@ -1,4 +1,4 @@
-﻿{
+{
   "search": {
     "placeholder": "بحث",
     "clear": "مسح البحث"
@@ -159,8 +159,8 @@
     "assistive_listening": "مساعدة السمع",
     "lost_items": "المفقودات",
     "changing_table": "طاولة تغيير الحفاضات",
-    "water_fountain": "Water fountain",
-    "outdoor_seating": "Outdoor seating"
+    "water_fountain": "نافورة مياه شرب",
+    "outdoor_seating": "جلسات خارجية"
   },
   "facilityText": {
     "coca-cola-refresh-intuit": {
@@ -174,6 +174,24 @@
       "description": "دجاج بالبرتقال وتشاو مين وأطباق أرز.",
       "location": "ردهة مستوى Main، بعد مدخل The Wall",
       "offer": "لفافة بيض مجانية مع أي طبق"
+    },
+    "coca-cola-refresh-village": {
+      "name": "كشك Coca-Cola Refresh",
+      "description": "مشروبات Coca-Cola باردة ومياه معبأة ووجبات خفيفة.",
+      "location": "داخل Village North Entrance مباشرةً",
+      "offer": "خصم 1$ على أي مشروب Coca-Cola مع VenU"
+    },
+    "panda-express-village": {
+      "name": "كشك Panda Express",
+      "description": "دجاج بالبرتقال وتشاو مين وأطباق أرز قرب قاعات الطعام في Village.",
+      "location": "قرب Carnesale Commons / Bruin Plate",
+      "offer": "لفافة بيض مجانية مع أي طبق"
+    },
+    "coca-cola-refresh-campus": {
+      "name": "كشك Coca-Cola Refresh",
+      "description": "مشروبات Coca-Cola باردة ومياه معبأة ووجبات خفيفة خارج Ackerman Union.",
+      "location": "Bruin Walk، خارج Ackerman Union",
+      "offer": "خصم 1$ على أي مشروب Coca-Cola مع VenU"
     },
     "coca-cola-refresh-sofi": {
       "name": "كشك Coca-Cola Refresh",
@@ -555,8 +573,8 @@
     },
     "west-garage": {
       "name": "المرآب الغربي",
-      "description": "مواقف VIP مقابل Prairie Ave.؛ اشترِ تصريح الوقوف مسبقًا.",
-      "location": "المدخل من Prairie Ave."
+      "description": "مواقف VIP مقابل Prairie Ave.؛ اشترِ تصريح الوقوف مسبقًا. تُشترى الأماكن المهيأة مع تصريح الوقوف، بالأسبقية.",
+      "location": "10117 S Prairie Ave (المدخل من Prairie Ave.)"
     },
     "village-north-entrance": {
       "name": "Village North Entrance",
@@ -712,8 +730,18 @@
       "name": "First Aid / Emergency Center",
       "description": "On-campus emergency medical services open during all events.",
       "location": "South Campus, near Parking Structure 8"
-    }
     },
+    "infant-care-terrace": {
+      "name": "غرفة رعاية الرضع مستوى Terrace",
+      "description": "غرفة خاصة لرعاية الرضع. في كل دورات المياه طاولة لتغيير الحفاضات.",
+      "location": "مستوى Terrace، Terrace Wall 16"
+    },
+    "elevators": {
+      "name": "المصاعد",
+      "description": "تصل المصاعد من المدخل الرئيسي إلى كل المستويات، وتربط السلالم الكهربائية في الردهة الرئيسية بين مستويي Main وTerrace. الأولوية لذوي الإعاقة الحركية.",
+      "location": "اسأل أحد مضيفي الساحة عن أقربها"
+    }
+  },
   "facility": {
     "notFound": "المرفق غير موجود",
     "wheelchair": "مهيأ للكراسي المتحركة",
