@@ -1,4 +1,5 @@
 /** Venue list cards: Stadium Card (151:16024), facility row (Frame 2209), Report (134:15181), Notification (276:28618). */
+import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { FigmaIcon } from '@/components/icons/figma-icon';
@@ -13,11 +14,13 @@ import { SponsoredTag, StandIcon } from './sponsor-ui';
 import { MAP_BACKGROUND, VenueDrawing } from './stadium-map';
 import type { Facility, Venue } from './types';
 import { inset, venueText } from './ui';
+import { venuePhoto } from './venue-photos';
 
-/** Gray card with the venue name, address and a drawing of its map (the Figma photo slot). */
+/** Gray card with the venue name, address and the venue's photo (or, without one, a drawing of its map). */
 export function StadiumCard({ venue, onPress }: { venue: Venue; onPress: () => void }) {
   const t = useT('venue');
   const rtl = useLayoutRtl();
+  const photo = venuePhoto(venue.id);
   return (
     <Pressable
       onPress={onPress}
@@ -28,7 +31,9 @@ export function StadiumCard({ venue, onPress }: { venue: Venue; onPress: () => v
       <Text style={venueText.label}>{venue.name}</Text>
       <Text style={venueText.caption}>{venue.address}</Text>
       <View style={styles.tile}>
-        <VenueDrawing shape={venue.shape} width={170} height={130} />
+        {photo
+          ? <Image source={photo} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} accessible={false} />
+          : <VenueDrawing shape={venue.shape} width={170} height={130} />}
         <Text style={[styles.tileTag, inset('start', 10, rtl)]}>{eventsLabel(venue, t)}</Text>
       </View>
     </Pressable>
