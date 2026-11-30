@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,17 +10,23 @@ import { SPEECH_RATES, type SpeechRate } from '@/features/settings/read-aloud';
 import { useReadAloud } from '@/features/settings/read-aloud-context';
 import { useLayoutRtl, useT } from '@/i18n';
 
+const HOVER_QUERY = '(hover: hover) and (pointer: fine)';
+const hoverQuery = () =>
+  Platform.OS === 'web' && typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(HOVER_QUERY) : null;
+/** Whether this device has a mouse or trackpad (read-aloud on hover needs one); false while rendering on the server. */
+const hasHoverPointer = () => hoverQuery()?.matches ?? false;
+function subscribeHover(onChange: () => void) {
+  const query = hoverQuery();
+  query?.addEventListener?.('change', onChange);
+  return () => query?.removeEventListener?.('change', onChange);
+}
+
 /** Profile → Accessibility: free browser speech for translated controls and labels. */
 export default function AccessibilityScreen() {
   const { settings, available, updateSettings, speak, stop } = useReadAloud();
   const t = useT('profile');
   const webRtl = useLayoutRtl() && Platform.OS === 'web';
-  const [hoverAvailable, setHoverAvailable] = useState(false);
-
-  useEffect(() => {
-    if (Platform.OS !== 'web' || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    setHoverAvailable(window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-  }, []);
+  const hoverAvailable = useSyncExternalStore(subscribeHover, hasHoverPointer, () => false);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>

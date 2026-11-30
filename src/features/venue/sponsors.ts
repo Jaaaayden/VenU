@@ -26,6 +26,8 @@
  *   Entrance (north side of the bowl).
  * - SoFi Stadium: under the canopy inside Entries 1 and 2, and American Airlines Plaza (south-east).
  * - Crypto.com Arena: the Main Concourse on the Figueroa side, between Star Plaza and Guest Services M12.
+ * - UCLA Village: just inside the Village North Entrance, and by Carnesale Commons / Bruin Plate.
+ * - UCLA Campus: Bruin Walk, outside Ackerman Union.
  * `walkMinutes` is the walk from the venue's main way in (its map's `arrival`), so the list, the
  * stand's page and its route agree; `wait` is a stand-in, as in ./mock.ts.
  */
@@ -91,9 +93,16 @@ const SPONSORED_STANDS: Readonly<Record<string, Template[]>> = {
   ],
   'ucla-village': [
     {
+      id: 'coca-cola-refresh-village', name: 'Coca-Cola Refresh Stand', category: 'food', x: 0.60, y: 0.11,
+      description: 'Cold Coca-Cola drinks, bottled water and snacks.',
+      location: 'Just inside the Village North Entrance', walkMinutes: 2, wait: 'short', accessible: true,
+      tags: [{ id: 'accessible', tone: 'good' }],
+      sponsor: { brand: 'Coca-Cola', offer: '$1 off any Coca-Cola drink with VenU', logo: 'coca-cola' },
+    },
+    {
       id: 'panda-express-village', name: 'Panda Express Stand', category: 'food', x: 0.56, y: 0.57,
       description: 'Orange chicken, chow mein and rice bowls near the Village dining halls.',
-      location: 'Near Carnesale Commons / Bruin Plate', walkMinutes: 2, wait: 'short', accessible: true,
+      location: 'Near Carnesale Commons / Bruin Plate', walkMinutes: 10, wait: 'short', accessible: true,
       tags: [{ id: 'accessible', tone: 'good' }],
       sponsor: { brand: 'Panda Express', offer: 'Free egg roll with any bowl', logo: 'panda-express' },
     },
@@ -102,7 +111,7 @@ const SPONSORED_STANDS: Readonly<Record<string, Template[]>> = {
     {
       id: 'coca-cola-refresh-campus', name: 'Coca-Cola Refresh Stand', category: 'food', x: 0.40, y: 0.44,
       description: 'Cold Coca-Cola drinks, bottled water and snacks outside Ackerman Union.',
-      location: 'Bruin Walk, outside Ackerman Union', walkMinutes: 2, wait: 'short', accessible: true,
+      location: 'Bruin Walk, outside Ackerman Union', walkMinutes: 3, wait: 'short', accessible: true,
       tags: [{ id: 'accessible', tone: 'good' }],
       sponsor: { brand: 'Coca-Cola', offer: '$1 off any Coca-Cola drink with VenU', logo: 'coca-cola' },
     },

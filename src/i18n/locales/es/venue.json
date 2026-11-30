@@ -1,4 +1,4 @@
-﻿{
+{
   "search": {
     "placeholder": "Buscar",
     "clear": "Borrar búsqueda"
@@ -153,8 +153,8 @@
     "assistive_listening": "Audición asistida",
     "lost_items": "Objetos perdidos",
     "changing_table": "Cambiador",
-    "water_fountain": "Water fountain",
-    "outdoor_seating": "Outdoor seating"
+    "water_fountain": "Fuente de agua",
+    "outdoor_seating": "Asientos al aire libre"
   },
   "facilityText": {
     "coca-cola-refresh-intuit": {
@@ -168,6 +168,24 @@
       "description": "Pollo a la naranja, chow mein y tazones de arroz.",
       "location": "Explanada del nivel Main, pasando la Entrada de The Wall",
       "offer": "Rollito primavera gratis con cualquier tazón"
+    },
+    "coca-cola-refresh-village": {
+      "name": "Puesto Coca-Cola Refresh",
+      "description": "Bebidas Coca-Cola frías, agua embotellada y refrigerios.",
+      "location": "Justo al entrar por la Village North Entrance",
+      "offer": "$1 de descuento en cualquier bebida Coca-Cola con VenU"
+    },
+    "panda-express-village": {
+      "name": "Puesto Panda Express",
+      "description": "Pollo a la naranja, chow mein y tazones de arroz cerca de los comedores de Village.",
+      "location": "Cerca de Carnesale Commons / Bruin Plate",
+      "offer": "Rollito primavera gratis con cualquier tazón"
+    },
+    "coca-cola-refresh-campus": {
+      "name": "Puesto Coca-Cola Refresh",
+      "description": "Bebidas Coca-Cola frías, agua embotellada y refrigerios afuera de Ackerman Union.",
+      "location": "Bruin Walk, afuera de Ackerman Union",
+      "offer": "$1 de descuento en cualquier bebida Coca-Cola con VenU"
     },
     "coca-cola-refresh-sofi": {
       "name": "Puesto Coca-Cola Refresh",
@@ -549,8 +567,8 @@
     },
     "west-garage": {
       "name": "Garaje Oeste",
-      "description": "Estacionamiento VIP al otro lado de Prairie Ave.; compra el pase con anticipación.",
-      "location": "Entrada por Prairie Ave."
+      "description": "Estacionamiento VIP al otro lado de Prairie Ave.; compra el pase con anticipación. Los espacios accesibles se compran con un pase de estacionamiento, por orden de llegada.",
+      "location": "10117 S Prairie Ave (entrada por Prairie Ave.)"
     },
     "village-north-entrance": {
       "name": "Village North Entrance",
@@ -706,8 +724,18 @@
       "name": "First Aid / Emergency Center",
       "description": "On-campus emergency medical services open during all events.",
       "location": "South Campus, near Parking Structure 8"
-    }
     },
+    "infant-care-terrace": {
+      "name": "Sala de cuidado infantil, nivel Terrace",
+      "description": "Sala privada para el cuidado de bebés. Todos los baños tienen cambiador.",
+      "location": "Nivel Terrace, Terrace Wall 16"
+    },
+    "elevators": {
+      "name": "Elevadores",
+      "description": "Los elevadores van de la entrada principal a todos los niveles, y las escaleras mecánicas unen los niveles Main y Terrace en el vestíbulo principal. Las personas con movilidad reducida tienen prioridad.",
+      "location": "Pide a un anfitrión de la arena el más cercano"
+    }
+  },
   "facility": {
     "notFound": "Servicio no encontrado",
     "wheelchair": "Accesible en silla de ruedas",

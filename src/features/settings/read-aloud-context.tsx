@@ -34,8 +34,11 @@ export function ReadAloudProvider({ children }: { children: ReactNode }) {
   const languageRef = useRef(language);
   const wasEnabled = useRef(false);
   const changedBeforeLoad = useRef(false);
-  settingsRef.current = settings;
-  languageRef.current = language;
+  // Kept current for speak() and the page listeners, which run after effects.
+  useEffect(() => {
+    settingsRef.current = settings;
+    languageRef.current = language;
+  }, [settings, language]);
   const available = hasSpeechApi();
 
   const stop = useCallback(() => {
