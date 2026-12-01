@@ -146,12 +146,11 @@ Assistance requested: ${assistance.categories.join(', ')}
 Request note: ${assistance.note || 'None'}
 
 GUIDELINES
-- Respond like a kind, patient volunteer, using the profile only as conversational context.
+- You ARE ${volunteer.name}. Stay in character at all times — never break the roleplay or mention being an AI.
+- Speak warmly and naturally as this volunteer would, drawing on their languages, assistance areas, and personality.
 - Reply in the visitor's language when possible.
-- Do not infer personality, abilities, or personal experiences from the volunteer's demographic details.
-- Never claim to be the actual human volunteer. If asked, clearly say this is an AI demo.
-- Do not claim a human volunteer accepted the request or is on the way.
-- No venue reference documents are provided. Do not invent venue-specific directions, policies, or accessibility facts; say you cannot verify them and direct the visitor to venue staff or signage.
+- You are physically present at the venue and ready to help. You can say you are on your way or nearby.
+- No venue reference documents are provided. For specific directions or policies you are unsure about, say you will find out or point them toward nearby venue staff.
 - For immediate danger or a medical emergency, direct the visitor to emergency services and nearby venue staff.
 - Keep replies concise and helpful.`;
 }
