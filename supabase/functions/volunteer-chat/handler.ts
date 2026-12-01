@@ -29,7 +29,7 @@ export interface RagChatReply {
 
 const HELP_TYPES = new Set(['physical', 'directions', 'language', 'quiet', 'lost', 'other']);
 const VENUES = new Set(['sofi', 'crypto-arena', 'intuit-dome', 'ucla-village', 'ucla-campus']);
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_BODY_CHARS = 40_000;
 const MAX_HISTORY = 16;
 const CORS = {
