@@ -1,29 +1,28 @@
 # Volunteer chat with a hosted LLM
 
-The guest demo keeps VenU's existing volunteer matching, Supabase profile lookup, and chat UI. Guests can chat by default; `VOLUNTEER_CHAT_ALLOW_GUESTS=false` requires sign-in. The selected volunteer's profile is loaded in the `volunteer-chat` Edge Function and sent to Groq with the visitor's message, language, venue, request, and recent conversation history. The provider model is `qwen/qwen3.8-27b`; no local Qwen checkpoint, GPU, Python inference server, or venue-document RAG is required at runtime.
+The guest demo keeps VenU's existing volunteer matching, Supabase profile lookup, and chat UI. The web app calls the Vercel Function at `/api/volunteer-chat`; native builds can use `EXPO_PUBLIC_VOLUNTEER_CHAT_API_URL` to point to that endpoint. The function loads the selected volunteer's profile from Supabase and sends it to Groq with the visitor's message, language, venue, request, and recent conversation history. The provider model is `qwen/qwen3.8-27b`; no local Qwen checkpoint, GPU, Python inference server, or venue-document RAG is required at runtime.
 
 The model is instructed to speak in a friendly volunteer style, but not to claim it is the real volunteer. It must say the chat is AI-generated if asked, must not claim that a human volunteer is on the way, and must not invent venue-specific facts. For exact venue directions, it directs visitors to venue staff or signage.
 
-## Configure Groq
+## Configure Vercel
 
-Create a Groq API key and store it as the Supabase Edge Function secret `GROQ_API_KEY`. Set it through the Supabase dashboard or the Supabase CLI in your own environment; do not put it in `EXPO_PUBLIC_*`, commit it, or paste it into chat. The Edge Function calls Groq directly and returns only the generated reply and language to the app.
+Add these server-side environment variables in the Vercel project settings. Do not use the `EXPO_PUBLIC_` prefix for secrets:
 
-Other required server-side Supabase Function secrets are:
+- `GROQ_API_KEY` — the Groq API key.
+- `SUPABASE_URL` — the existing Supabase project URL; the function also accepts the existing `EXPO_PUBLIC_SUPABASE_URL`.
+- `SUPABASE_SERVICE_ROLE_KEY` — needed by Vercel to read the selected demo volunteer's profile and location. Keep it private.
+- `SUPABASE_ANON_KEY` — optional when guest chat is enabled; needed if `VOLUNTEER_CHAT_ALLOW_GUESTS=false`. The function also accepts `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
+- `VOLUNTEER_CHAT_ALLOW_GUESTS` — optional; guest chat is enabled unless set to `false`.
 
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY` for the volunteer profile lookup
-- `GROQ_API_KEY`
+The Vercel function calls Groq directly and returns only the generated reply and language. The Groq key is never sent to the app. Vercel still uses Supabase for profile lookup and the app continues to use Supabase for its existing matching and data flows.
 
-Guest chat is enabled by default. To require sign-in, set `VOLUNTEER_CHAT_ALLOW_GUESTS=false`.
+Deploy by pushing the app to the connected Vercel project; Vercel builds the `/api/volunteer-chat` function together with the web app. No Supabase Edge Function deployment is needed for this chat path. After changing environment variables, redeploy so the function receives them.
 
-Deploy the backend with:
+The function validates signed-in tokens when Supabase auth secrets are configured and accepts guests by default. It checks that the selected volunteer exists in the existing `demo_volunteer_locations` table. No Supabase tables, records, or document-search RPCs need to be created or modified.
 
-```powershell
-supabase functions deploy volunteer-chat --no-verify-jwt
-```
+For native builds, set `EXPO_PUBLIC_VOLUNTEER_CHAT_API_URL` to the full Vercel endpoint URL (for example, `https://your-site.vercel.app/api/volunteer-chat`) in the build environment. This is a public URL, not a secret. Web production uses the same-origin endpoint automatically.
 
-The function validates signed-in tokens itself and accepts guests by default. It checks that the selected volunteer exists in the existing `demo_volunteer_locations` table. No Supabase tables, records, or document-search RPCs need to be created or modified.
+For local web development, set that variable in `.env.local` to the deployed Vercel endpoint; otherwise the app will try the local Expo server's `/api/volunteer-chat` path.
 
 ## Free-tier and privacy limits
 
@@ -33,7 +32,7 @@ The request includes volunteer profile fields and visitor-provided chat content.
 
 ## Mobile app release
 
-Deploying the Edge Function makes the backend available, but does not publish the mobile app. Public distribution still requires an Expo/EAS build and the appropriate Apple App Store and Google Play developer accounts. The code changes in this worktree are local commits and have not been pushed or deployed.
+The Vercel Function is available with the web deployment. Publishing a native app still requires an Expo/EAS build with `EXPO_PUBLIC_VOLUNTEER_CHAT_API_URL` set and the appropriate Apple App Store and Google Play developer accounts.
 
 ## Previous RAG assets
 

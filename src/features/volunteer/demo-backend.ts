@@ -34,7 +34,7 @@ function historyFromMessages(messages: ChatMessage[] = []): RagChatTurn[] {
 
 /**
  * Keeps selected guest-demo requests and chat state local, while optionally sourcing replies from
- * the server-side RAG service. Non-demo requests continue through the configured backend unchanged.
+ * the Vercel chat API. Non-demo requests continue through the configured backend unchanged.
  */
 export function createDemoBackend(base: VolunteerBackend, options: DemoBackendOptions = {}): VolunteerBackend {
   const random = options.random ?? Math.random;
