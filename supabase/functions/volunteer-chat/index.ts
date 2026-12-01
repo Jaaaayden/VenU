@@ -3,7 +3,7 @@
 // signed-in sessions, while guest access remains disabled unless explicitly enabled by an operator.
 import { createClient } from '@supabase/supabase-js';
 
-import { createVolunteerChatHandler, type DemoVolunteerProfile, type RagChatReply, type VolunteerChatInput } from './handler.ts';
+import { createVolunteerChatHandler, isGuestChatEnabled, type DemoVolunteerProfile, type RagChatReply, type VolunteerChatInput } from './handler.ts';
 
 declare const Deno: {
   env: { get(name: string): string | undefined };
@@ -116,7 +116,7 @@ function createRagReply(): ((input: VolunteerChatInput & { volunteer: DemoVolunt
 
 Deno.serve(createVolunteerChatHandler({
   verifyUser,
-  allowGuestDemo: env('VOLUNTEER_CHAT_ALLOW_GUESTS')?.trim().toLowerCase() === 'true',
+  allowGuestDemo: isGuestChatEnabled(env('VOLUNTEER_CHAT_ALLOW_GUESTS')),
   loadVolunteer,
   generateReply: createRagReply(),
 }));

@@ -38,6 +38,10 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
+export function isGuestChatEnabled(setting: string | undefined): boolean {
+  return setting?.trim().toLowerCase() !== 'false';
+}
+
 function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {
     status,

@@ -1,6 +1,6 @@
 import { describe, expect, it, jest } from '@jest/globals';
 
-import { createVolunteerChatHandler, parseVolunteerChatInput, type DemoVolunteerProfile } from '../handler';
+import { createVolunteerChatHandler, isGuestChatEnabled, parseVolunteerChatInput, type DemoVolunteerProfile } from '../handler';
 
 const VOLUNTEER_ID = '123e4567-e89b-42d3-a456-426614174000';
 
@@ -34,6 +34,12 @@ function request(payload: unknown, authorization?: string): Request {
 }
 
 describe('volunteer chat Edge Function handler', () => {
+  it('allows guest demo chat by default and supports explicitly disabling it', () => {
+    expect(isGuestChatEnabled(undefined)).toBe(true);
+    expect(isGuestChatEnabled(' true ')).toBe(true);
+    expect(isGuestChatEnabled(' FALSE ')).toBe(false);
+  });
+
   it('validates venue, assistance and conversation shapes before invoking the RAG service', () => {
     expect(parseVolunteerChatInput(body)).toMatchObject({
       volunteerId: VOLUNTEER_ID,
