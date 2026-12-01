@@ -4,7 +4,7 @@
 // The points stay English in every language (legal text wants a reviewed translation); the summary
 // and section headings are translated: profile:privacy.summary and profile:privacy.sections.<key>.
 
-export const PRIVACY_VERSION = '2026-11-draft-4';
+export const PRIVACY_VERSION = '2026-11-draft-5';
 
 export type PrivacySectionKey = 'collect' | 'why' | 'who' | 'where' | 'keep' | 'choices';
 
@@ -58,6 +58,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
       'Facility reports are shown to other visitors at that venue, with your first name.',
       'Ratings and problem reports go to the VenU team. The helper never sees who left them.',
       'Chat messages go to a translation service so each person reads them in their own language. It gets only the message text and the two languages, never your name or profile.',
+      'In fake-volunteer demo chats, the AI service receives the visitor first name, selected volunteer profile (name, gender, age range, languages and training), venue and help request, and chat messages to generate replies. Those replies are AI-generated, not sent by a real volunteer.',
       "Voice typing uses your phone's or browser's speech recognition. If it can't run on the device, Apple, Google or your browser's maker turns the audio into text. VenU never keeps recordings.",
       "Venue maps are the venue's own map pages (e.g. SoFi Stadium, Crypto.com Arena) shown inside the app; those sites may set their own cookies.",
     ],

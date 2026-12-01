@@ -112,7 +112,16 @@ export default function ChatScreen() {
           </Pressable>
           <Avatar name={peer.firstName} uri={null} size={40} />
           <View style={styles.headerText}>
-            <Text style={[styles.name, startAligned]} accessibilityRole="header" numberOfLines={1}>{peer.name}</Text>
+            <View style={[styles.nameLine, rtl && styles.rowRtl]}>
+              <Text
+                style={[styles.name, startAligned]}
+                accessibilityRole="header"
+                accessibilityLabel={c.aiVolunteer ? `${peer.name}, AI volunteer` : undefined}
+                numberOfLines={1}>
+                {peer.name}
+              </Text>
+              {c.aiVolunteer ? <Text style={styles.aiBadge} accessibilityLabel="AI-generated volunteer">AI</Text> : null}
+            </View>
             {/* Digits as on "Volunteer found" (۲ in Persian). The volunteer sees where the visitor waits. */}
             {c.etaMinutes != null ? (
               <Text style={[styles.away, startAligned]}>{t('chat.away', { minutes: formatNumber(c.etaMinutes, undefined, languageOf(t)) })}</Text>
@@ -229,7 +238,10 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingStart: Spacing.md, paddingEnd: Spacing.gutter, paddingVertical: Spacing.lg },
   back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   headerText: { flex: 1, gap: 4 },
+  nameLine: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
+  rowRtl: { flexDirection: 'row-reverse' },
   name: { fontFamily: Fonts.display, fontSize: 24, lineHeight: 28, color: Colors.text },
+  aiBadge: { overflow: 'hidden', borderRadius: 6, backgroundColor: Colors.primarySoft, paddingHorizontal: 6, paddingVertical: 2, fontFamily: Fonts.text, fontSize: 11, lineHeight: 16, color: Colors.primary },
   away: { fontFamily: Fonts.text, fontSize: 13, lineHeight: 16, color: Colors.text },
   call: { width: 50, height: 50 },
   hint: { marginHorizontal: Spacing.gutter, marginBottom: Spacing.sm },
