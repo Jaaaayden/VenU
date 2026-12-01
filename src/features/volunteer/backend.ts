@@ -27,7 +27,7 @@ export interface VolunteerBackend {
    * Picks a matched request back up after an app restart (the store calls it before listening), so
    * the service knows who is on the other end. Optional: a server-side service already knows.
    */
-  resume?(requestId: string, match: Match): void;
+  resume?(requestId: string, match: Match, request?: HelpRequest, messages?: ChatMessage[]): void;
   /**
    * The other person's messages for a request, as they arrive (a live service also sends the ones
    * already there when you subscribe; the store skips ids it has). `since` (ms, the newest message
@@ -125,6 +125,13 @@ export function abortError(): Error {
 /** Timings for the fake service, in ms. Tests shrink them to 0 with fake timers anyway. */
 export const MOCK_TIMING = { search: 2500, greeting: 1200, reply: 1500 };
 
+export interface GeneratedMessage {
+  text: string;
+  language?: string | null;
+}
+
+export type MessageReplyGenerator = (requestId: string, text: string, language?: string | null) => Promise<GeneratedMessage>;
+
 /**
  * The mock volunteer for a request: the first who speaks its language, else (chat translation
  * covers the app's languages) the first on shift. Nobody for a language no one speaks and the app
@@ -138,11 +145,12 @@ export function mockVolunteerFor(language: string): Volunteer | null {
  * On-device stand-in: "finds" mockVolunteerFor the request after a short wait (or never, leaving
  * the store's timeout to give up), and has them answer each message with a canned reply.
  */
-export function createMockBackend(timing = MOCK_TIMING): VolunteerBackend {
+export function createMockBackend(timing = MOCK_TIMING, generateReply?: MessageReplyGenerator): VolunteerBackend {
   const listeners = new Map<string, Set<(m: ChatMessage) => void>>();
   const replyIndex = new Map<string, number>();
   const timers = new Map<string, ReturnType<typeof setTimeout>[]>();
   const typingListeners = new Map<string, Set<(typing: boolean) => void>>();
+  const generations = new Map<string, number>();
   /** Replies scheduled but not sent yet, per request: the volunteer is "typing" while any are. */
   const pending = new Map<string, number>();
   /** The language the matched volunteer's lines are in, per request (kept in the saved Match too). */
@@ -153,8 +161,8 @@ export function createMockBackend(timing = MOCK_TIMING): VolunteerBackend {
     typingListeners.get(requestId)?.forEach(l => l(typing));
   }
 
-  function emit(requestId: string, text: string) {
-    const lang = langs.get(requestId);
+  function emit(requestId: string, text: string, language?: string | null) {
+    const lang = language ?? langs.get(requestId);
     const message: ChatMessage = { id: newId('msg'), from: 'them', text, sentAt: Date.now(), ...(lang ? { lang } : {}) };
     listeners.get(requestId)?.forEach(l => l(message));
   }
@@ -172,6 +180,7 @@ export function createMockBackend(timing = MOCK_TIMING): VolunteerBackend {
   }
 
   function stop(requestId: string) {
+    generations.set(requestId, (generations.get(requestId) ?? 0) + 1);
     timers.get(requestId)?.forEach(clearTimeout);
     timers.delete(requestId);
     replyIndex.delete(requestId);
@@ -205,7 +214,25 @@ export function createMockBackend(timing = MOCK_TIMING): VolunteerBackend {
       listeners.delete(requestId);
       return null;
     },
-    async sendMessage(requestId) {
+    async sendMessage(requestId, text, language) {
+      if (generateReply) {
+        const generation = generations.get(requestId) ?? 0;
+        pending.set(requestId, (pending.get(requestId) ?? 0) + 1);
+        notifyTyping(requestId);
+        try {
+          const reply = await generateReply(requestId, text, language);
+          if (!reply.text.trim()) throw new Error('The volunteer reply was empty');
+          if ((generations.get(requestId) ?? 0) === generation) emit(requestId, reply.text, reply.language);
+        } finally {
+          if ((generations.get(requestId) ?? 0) === generation) {
+            const count = (pending.get(requestId) ?? 1) - 1;
+            if (count > 0) pending.set(requestId, count);
+            else pending.delete(requestId);
+            notifyTyping(requestId);
+          }
+        }
+        return;
+      }
       const i = replyIndex.get(requestId) ?? 0;
       replyIndex.set(requestId, i + 1);
       replyLater(requestId, timing.reply, mockReply(i, langs.get(requestId)));
