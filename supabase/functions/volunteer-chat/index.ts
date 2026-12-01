@@ -1,9 +1,10 @@
 // Guest demo chat proxy. Model and service-role credentials stay in Supabase secrets.
 // Deploy with `supabase functions deploy volunteer-chat --no-verify-jwt`; verifyUser below checks
-// signed-in sessions, while guest access remains disabled unless explicitly enabled by an operator.
+// signed-in sessions, and guest access is enabled unless explicitly disabled by an operator.
 import { createClient } from '@supabase/supabase-js';
 
 import { createVolunteerChatHandler, isGuestChatEnabled, type DemoVolunteerProfile, type RagChatReply, type VolunteerChatInput } from './handler.ts';
+import { createGroqReply } from './groq.ts';
 
 declare const Deno: {
   env: { get(name: string): string | undefined };
@@ -58,69 +59,9 @@ async function loadVolunteer(volunteerId: string): Promise<DemoVolunteerProfile 
   };
 }
 
-function createRagReply(): ((input: VolunteerChatInput & { volunteer: DemoVolunteerProfile }) => Promise<RagChatReply>) | null {
-  const endpoint = env('VOLUNTEER_RAG_URL')?.trim();
-  const apiKey = env('VOLUNTEER_RAG_API_KEY')?.trim();
-  if (!endpoint || !apiKey) return null;
-  const parsedEndpoint = new URL(endpoint);
-  if (parsedEndpoint.protocol !== 'https:') {
-    throw new Error('VOLUNTEER_RAG_URL must use HTTPS');
-  }
-
-  return async input => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 60_000);
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          message: input.message,
-          message_language: input.messageLanguage,
-          history: input.history,
-          assistant_instructions: [
-            'Roleplay in a warm, natural volunteer-assistant style using the supplied volunteer profile.',
-            'Never claim to be a human volunteer; if asked, clearly say you are an AI assistant in the demo.',
-            'Reply in the visitor message language when possible. Use retrieved venue information and do not invent venue facts.',
-            'For emergencies or immediate danger, tell the visitor to contact emergency services and venue staff.',
-          ],
-          context: {
-            visitor: input.visitor,
-            venue: {
-              id: input.venue.id,
-              name: input.venue.name,
-              spot_id: input.venue.spotId,
-            },
-            assistance: input.assistance,
-            volunteer: {
-              name: input.volunteer.name,
-              gender: input.volunteer.gender,
-              age_band: input.volunteer.ageBand,
-              languages: input.volunteer.languages,
-              best_assistance_areas: input.volunteer.bestAssistanceAreas,
-            },
-          },
-        }),
-      });
-      if (!response.ok) throw new Error(`RAG service returned HTTP ${response.status}`);
-      const data: unknown = await response.json();
-      if (typeof data !== 'object' || data === null || !('reply' in data) || typeof data.reply !== 'string') {
-        throw new Error('RAG service response must contain a reply string');
-      }
-      return {
-        reply: data.reply,
-        ...('language' in data && typeof data.language === 'string' ? { language: data.language } : {}),
-      };
-    } finally {
-      clearTimeout(timer);
-    }
-  };
-}
-
 Deno.serve(createVolunteerChatHandler({
   verifyUser,
   allowGuestDemo: isGuestChatEnabled(env('VOLUNTEER_CHAT_ALLOW_GUESTS')),
   loadVolunteer,
-  generateReply: createRagReply(),
+  generateReply: createGroqReply(env('GROQ_API_KEY')),
 }));
