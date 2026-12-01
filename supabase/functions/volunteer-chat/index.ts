@@ -62,6 +62,10 @@ function createRagReply(): ((input: VolunteerChatInput & { volunteer: DemoVolunt
   const endpoint = env('VOLUNTEER_RAG_URL')?.trim();
   const apiKey = env('VOLUNTEER_RAG_API_KEY')?.trim();
   if (!endpoint || !apiKey) return null;
+  const parsedEndpoint = new URL(endpoint);
+  if (parsedEndpoint.protocol !== 'https:') {
+    throw new Error('VOLUNTEER_RAG_URL must use HTTPS');
+  }
 
   return async input => {
     const controller = new AbortController();

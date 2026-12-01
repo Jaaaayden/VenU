@@ -39,6 +39,10 @@ yarn-error.*
 /rag/**/*.zip
 /rag/*.safetensors
 /rag/**/*.safetensors
+/rag/__pycache__/
+/rag/**/__pycache__/
+/rag/.pytest_cache/
+/rag/.venv/
 
 # typescript
 *.tsbuildinfo
