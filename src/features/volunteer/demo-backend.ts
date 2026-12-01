@@ -1,23 +1,78 @@
 import { chatLanguage } from '@/features/translate/languages';
+import { supabase } from '@/lib/supabase';
 
-import { abortError, createMockBackend, type VolunteerBackend } from './backend';
-import type { HelpRequest, Match } from './types';
+import { abortError, createMockBackend, type GeneratedMessage, type VolunteerBackend } from './backend';
+import { generateDemoVolunteerReply, type RagChatInput, type RagChatTurn } from './rag-chat';
+import type { ChatMessage, HelpRequest, Match } from './types';
 
 export interface DemoBackendOptions {
   random?: () => number;
   delayMs?: () => number;
+  generateReply?: (input: RagChatInput) => Promise<GeneratedMessage>;
+}
+
+interface DemoConversation {
+  request: HelpRequest;
+  match: Match;
+  history: RagChatTurn[];
+  replyQueue: Promise<void>;
+}
+
+function historyFromMessages(messages: ChatMessage[] = []): RagChatTurn[] {
+  return messages
+    .filter(message => message.text.trim())
+    .map((message): RagChatTurn => {
+      const turn: RagChatTurn = {
+        role: message.from === 'me' ? 'user' : 'assistant',
+        content: message.text,
+      };
+      if (message.lang) turn.language = message.lang;
+      return turn;
+    })
+    .slice(-16);
 }
 
 /**
- * Routes selected guest-demo requests through local simulation instead of the real request/chat
- * tables. Non-demo requests continue through the configured backend unchanged.
+ * Keeps selected guest-demo requests and chat state local, while optionally sourcing replies from
+ * the server-side RAG service. Non-demo requests continue through the configured backend unchanged.
  */
 export function createDemoBackend(base: VolunteerBackend, options: DemoBackendOptions = {}): VolunteerBackend {
   const random = options.random ?? Math.random;
   const delayMs = options.delayMs ?? (() => Math.floor(5_000 + random() * 10_001));
-  const chat = createMockBackend();
+  const conversations = new Map<string, DemoConversation>();
   const demoRequests = new Set<string>();
   const isDemoRequest = (id: string) => demoRequests.has(id);
+  const supabaseClient = supabase;
+  const generateReply = options.generateReply ?? (supabaseClient
+    ? (input: RagChatInput) => generateDemoVolunteerReply(supabaseClient, input)
+    : undefined);
+  const chat = createMockBackend(undefined, generateReply
+    ? async (requestId, message, messageLanguage) => {
+        const conversation = conversations.get(requestId);
+        if (!conversation) throw new Error('The demo conversation is no longer available');
+
+        const task = conversation.replyQueue.then(async () => {
+          const previousHistory = conversation.history;
+          const reply = await generateReply({
+            request: conversation.request,
+            match: conversation.match,
+            history: previousHistory.slice(-16),
+            message,
+            messageLanguage,
+          });
+          if (!reply.text.trim()) throw new Error('The volunteer reply was empty');
+          const assistantLanguage = reply.language ?? conversation.match.language;
+          conversation.history = [
+            ...previousHistory,
+            { role: 'user', content: message, ...(messageLanguage ? { language: messageLanguage } : {}) },
+            { role: 'assistant', content: reply.text, ...(assistantLanguage ? { language: assistantLanguage } : {}) },
+          ];
+          return { text: reply.text, language: assistantLanguage };
+        });
+        conversation.replyQueue = task.then(() => undefined, () => undefined);
+        return task;
+      }
+    : undefined);
 
   function findDemoMatch(request: HelpRequest, signal: AbortSignal): Promise<Match> {
     const candidates = request.demoCandidates ?? [];
@@ -43,6 +98,7 @@ export function createDemoBackend(base: VolunteerBackend, options: DemoBackendOp
       };
       const onAbort = () => finish(() => {
         demoRequests.delete(request.id);
+        conversations.delete(request.id);
         reject(abortError());
       });
       timer = setTimeout(() => finish(() => {
@@ -54,6 +110,7 @@ export function createDemoBackend(base: VolunteerBackend, options: DemoBackendOp
           distanceFeet: Math.round(volunteer.distanceMeters * 3.28084),
           demo: true,
         };
+        conversations.set(request.id, { request, match, history: [], replyQueue: Promise.resolve() });
         chat.resume?.(request.id, match);
         resolve(match);
       }), Math.max(0, delayMs()));
@@ -73,6 +130,7 @@ export function createDemoBackend(base: VolunteerBackend, options: DemoBackendOp
     cancelRequest(requestId) {
       if (!isDemoRequest(requestId)) return base.cancelRequest(requestId);
       demoRequests.delete(requestId);
+      conversations.delete(requestId);
       return chat.cancelRequest(requestId);
     },
     // A demo search that runs out of time: nobody else can have taken it, so it's always withdrawn.
@@ -83,6 +141,7 @@ export function createDemoBackend(base: VolunteerBackend, options: DemoBackendOp
         return null;
       }
       demoRequests.delete(requestId);
+      conversations.delete(requestId);
       await chat.cancelRequest(requestId);
       return null;
     },
@@ -111,16 +170,26 @@ export function createDemoBackend(base: VolunteerBackend, options: DemoBackendOp
         ? () => {}
         : base.onReleased?.(requestId, volunteerId, listener) ?? (() => {});
     },
-    resume(requestId, match) {
+    resume(requestId, match, request, messages) {
       if (match.demo) {
         demoRequests.add(requestId);
+        if (request) {
+          conversations.set(requestId, {
+            request,
+            match,
+            history: historyFromMessages(messages),
+            replyQueue: Promise.resolve(),
+          });
+        }
         chat.resume?.(requestId, match);
       } else {
-        base.resume?.(requestId, match);
+        base.resume?.(requestId, match, request, messages);
       }
     },
     endHelp(requestId) {
-      return isDemoRequest(requestId) ? chat.endHelp(requestId) : base.endHelp(requestId);
+      if (!isDemoRequest(requestId)) return base.endHelp(requestId);
+      conversations.delete(requestId);
+      return chat.endHelp(requestId);
     },
     submitFeedback(feedback) {
       return demoRequests.has(feedback.requestId)

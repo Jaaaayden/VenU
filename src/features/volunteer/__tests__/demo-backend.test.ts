@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 
 import { createMockBackend } from '../backend';
 import { createDemoBackend } from '../demo-backend';
+import type { RagChatInput } from '../rag-chat';
 import type { DemoVolunteerCandidate, HelpRequest } from '../types';
 
 jest.mock('@react-native-async-storage/async-storage', () => jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'));
@@ -61,6 +62,42 @@ describe('guest demo matching backend', () => {
 
     await expect(pending).resolves.toMatchObject({ name: 'AbortError' });
     expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('uses the selected volunteer and prior chat turns for generated demo replies', async () => {
+    const inputs: RagChatInput[] = [];
+    const backend = createDemoBackend(createMockBackend(), {
+      delayMs: () => 0,
+      random: () => 0,
+      generateReply: async input => {
+        inputs.push(input);
+        return { text: `Reply ${inputs.length}`, language: 'es' };
+      },
+    });
+    const pending = backend.findVolunteer(request, new AbortController().signal);
+    await jest.advanceTimersByTimeAsync(0);
+    const match = await pending;
+    const replies: { text: string; lang?: string }[] = [];
+    backend.onMessage(request.id, message => replies.push({ text: message.text, lang: message.lang }));
+
+    await backend.sendMessage(request.id, '¿Dónde está la entrada?', 'es');
+    await backend.sendMessage(request.id, 'Gracias', 'es');
+
+    expect(inputs[0]).toMatchObject({
+      request,
+      match,
+      history: [],
+      message: '¿Dónde está la entrada?',
+      messageLanguage: 'es',
+    });
+    expect(inputs[1]?.history).toEqual([
+      { role: 'user', content: '¿Dónde está la entrada?', language: 'es' },
+      { role: 'assistant', content: 'Reply 1', language: 'es' },
+    ]);
+    expect(replies).toEqual([
+      { text: 'Reply 1', lang: 'es' },
+      { text: 'Reply 2', lang: 'es' },
+    ]);
   });
 
   it('withdraws a timed-out demo search locally, and passes any other request to the real service', async () => {

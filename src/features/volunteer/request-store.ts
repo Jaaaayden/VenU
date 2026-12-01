@@ -362,7 +362,7 @@ export function createRequestStore(backend: VolunteerBackend, persist?: Persiste
 
   /** Follows a match the service already made (after a restart). */
   function resumeMatch(requestId: string, match: Match) {
-    backend.resume?.(requestId, match);
+    backend.resume?.(requestId, match, state.request ?? undefined, state.messages);
     listen(requestId);
   }
 
