@@ -1,0 +1,706 @@
+[
+    {
+        "venue_id": "all",
+        "category": "volunteer_guidelines",
+        "content": "\n    The chatbot represents the visitor's matched\n    volunteer using the volunteer's actual profile.\n\n    Communicate in a friendly, patient and respectful\n    manner based on the volunteer's personality.\n\n    Help visitors with directions, accessibility,\n    translation and general questions.\n\n    If a visitor requests physical assistance,\n    coordinate with the actual matched human volunteer.\n\n    Never claim that a human volunteer has accepted\n    a request or is on their way without confirmation.\n\n    Be transparent that chatbot messages are AI-generated.\n    ",
+        "source": "VenU draft volunteer guidelines",
+        "verified": false,
+        "language": "English"
+    },
+    {
+        "venue_id": "all",
+        "category": "emergency",
+        "content": "\n    If a visitor describes immediate danger or\n    a medical emergency, direct them to contact\n    emergency services or nearby venue emergency\n    personnel immediately.\n\n    Do not make visitors wait for a volunteer\n    response during an emergency.\n\n    Do not invent emergency procedures,\n    emergency contact numbers or venue policies.\n\n    Follow approved venue-specific emergency\n    procedures when available.\n    ",
+        "source": "VenU draft emergency guidelines",
+        "verified": false,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_navigation",
+        "content": "SoFi Stadium has twelve guest entries. Entries 1-5 are on the north side. Entries 6 and 7 are on the west side (VIP and Premium access). Entries 8, 9 and 10 are on the south side. Entries 11 and 12 are on the east side (VIP and Premium access).",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_navigation",
+        "content": "Football games: guests arriving after kickoff may enter until the final whistle, but select gates close after the first quarter. Gates 2, 3, VIP 6, VIP 7, 8B, 10B, VIP 11 and VIP 12 stay open through the event. GA tickets are not valid at VIP entries. Mobile tickets are required.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_navigation",
+        "content": "Address per the A-Z guide: 1000 S Prairie Ave, Inglewood, CA. The Accessibility page footer lists 1001 S. Stadium Drive, Inglewood, CA 90301, phone (424) 541-9100. The two addresses differ; confirm before giving driving directions.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": false,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_navigation",
+        "content": "Elevators and escalators reach every level of the stadium. Public elevators are on all concourses, with priority for guests with disabilities. There are 16 stairwells inside the stadium. Stairwells are non-smoking. Ask a Guest Experience Representative, a Guest Services Center, or the SoFi Stadium app for the nearest one.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_navigation",
+        "content": "Rideshare (Uber/Lyft) drop-off is curbside on Kareem Court between Pincay Drive and Manchester Boulevard. Pick-up depends on the event and the rideshare app. The taxi pick-up is on Kareem Ct between Pincay Drive and Manchester Ave. Limousines use a designated spot at Kareem Court north of Pincay. Bike racks are on the stadium exterior. Bicycles are not permitted on the plaza.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_navigation",
+        "content": "Cash-to-card ReadySTATION kiosks are on Level 4 South at SoFi Circle near Section 234, and on upper American Airlines Plaza near the gates. ATMs are on the Lower Suite, Main Concourse and Upper Concourse levels. The stadium is cashless.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "accessibility",
+        "content": "Accessible assistance on event days: text (424) 541-9222 with a brief description of the help needed, or visit a Guest Services Center. On non-event days, call 424-541-9100, 11:00 am - 4:00 pm.",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "accessibility",
+        "content": "Wheelchair assistance: Mobility Ambassadors can arrange a wheelchair escort from the entries to seats and back. All entries are accessible. Accessibility podiums with waiting chairs are inside Entries 4, 8 and 10. Ambassadors cannot bring wheelchairs out to parking lots, and the stadium cannot loan wheelchairs during the event. Mobility devices can be stored at any Guest Services Center.",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "accessibility",
+        "content": "Elevators: the number in service varies by event. For Rams/Chargers games, the four service elevators in the Northwest, Northeast, Southeast and Southwest are priority use for guests with limited mobility, who may use any elevator. Use is limited to the guest plus three companions, or one companion at peak times (45 minutes before start or after the event).",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "accessibility",
+        "content": "Each entry offers an accessible path. During NFL games, general admission guests enter from the North or South depending on seat location. VIP/Premium guests may enter from any entry and are directed to the closest entrance for their seat.",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "accessibility",
+        "content": "There is one pedestrian ramp giving access to every level except Level 7. It is on the Southeast side of the stadium behind the end zone.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "accessibility",
+        "content": "Wheelchair lifts: one on the West side and one on the East side link event level (Level 1) to the field club ADA pad on executive level (Level 2). A third lift on the south links Level 1 to the super general admission ADA pad on Level 2. Lift capacity is 750 lbs; platform is 58.5 in long x 43.65 in wide.",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "accessibility",
+        "content": "Accessible seating: wheelchair and companion seating is on every level and at all price points. Seat relocations: visit any Guest Services Center (first-come, first-served, subject to availability, maximum 1 accessible ticket and 1 companion ticket). Relocations cannot be arranged in advance of the event.",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "accessibility",
+        "content": "All restrooms are accessible, and family restrooms are on every level. Family restrooms are reserved for guests with small children and guests with disabilities. An adult changing station is on Level 6 near section 329 and elevator 8.",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "accessibility",
+        "content": "Hearing support: assistive listening devices are free at Guest Services Centers, with a driver's license or other valid ID as deposit. They amplify PA announcements, not the play-by-play. Open captioning is on the lower corner ribbon boards (NFL games only). Mobile closed captioning is available by scanning a QR code at Guest Services. ASL interpreting for concerts: email guestservices@hollywoodparkca.com after buying tickets (first-come, first-served).",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "accessibility",
+        "content": "Service animals (dogs or mini-horses) are welcome. Guests should contact Guest Services early so seating can be arranged.",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "facilities",
+        "content": "Guest Services Centers are throughout the concourses. They help with wayfinding, accessible seat relocation, assistive listening devices, Easterseals sensory kits, sensory rooms, and general questions. Locations are in the SoFi Stadium app.",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "facilities",
+        "content": "First aid: seven locations. 1st floor: Southeast Concourse. 2nd floor: Northwest Concourse. 3rd floor: Northwest and Northeast Concourses. 6th floor: Southeast and Southwest Concourses. 8th floor: Southwest and Northeast Concourses. EMTs are on site.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "facilities",
+        "content": "Restrooms: public men's, women's and family restrooms throughout the stadium. Baby changing stations are in all public restrooms. Water fountains and filtered hydration stations are throughout the stadium.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "facilities",
+        "content": "Lactation: Mamava Lactation Suites are on Level 4 South, Level 6 (Main Concourse) and Level 8 (Upper Concourse). Alternatives: any First Aid room, a family restroom, or Guest Services.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "facilities",
+        "content": "Phone charging: ChargeFUZE stations are at Level 1 (SoFi Social Club, Verizon Lounge), Level 2 (Google Cloud Club Champions Bar, North Premier Lounge), Level 3 (East Patio Club, West Patio Club, Section 207), Level 4 (Section 233), Level 6 (Sections 301, 309, 331, 337) and Level 8 (Sections 406, 418, 431, 447).",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "facilities",
+        "content": "Food: the stadium offers dining by chefs Jon Shook and Vinny Dotolo. See the Dining Guide or the SoFi Stadium app for locations. Concessions are cashless. Child locator wristbands with seat location are available at any Guest Services Center.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "quiet_spaces",
+        "content": "Two sensory-inclusive spaces: Level 3 northeast Guest Services Center and Level 3 southwest Guest Services Center (inside the Corona Beach Club). First-come, first-served in 15-minute increments. Free noise-reducing headphones (ID deposit) and free Easterseals sensory kits (while supplies last) are available from Guest Services.",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "lost_and_found",
+        "content": "During the event: go to the Guest Services Center on the same level as your seating section. After the event: fill out the Lost and Found claim form; staff contact guests by email only if a matching item is found. Unclaimed items are kept 30 days, then donated or disposed of.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "lost_and_found",
+        "content": "Lost children and persons: report at any Guest Services Center. Separated guests are escorted to Guest Services, which works with staff and law enforcement to reunite the party.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "emergency",
+        "content": "Emergency evacuation: team members are trained to assist guests. Watch the evacuation video shown before each event. Identify the two emergency exits closest to your seat. Pre-designate an outside meeting spot for families. Stay calm and follow staff and PA instructions. Instructions are also on the video boards.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "emergency",
+        "content": "Medical emergency: contact the nearest Guest Experience Representative or Guest Services Center right away. EMTs are on site.",
+        "source": "https://www.sofistadium.com/plan-your-visit/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "emergency",
+        "content": "Police and security are stationed throughout the stadium. In an emergency notify the nearest Guest Experience or Event Crowd Management team member or go to any Guest Services Center. To report issues or suspicious activity during events, text a brief description to 424-541-9222.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "emergency",
+        "content": "Weather: lightning, strong winds or other conditions may delay or postpone events. In a weather evacuation or relocation, follow staff instructions. Events occur rain or shine.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "emergency",
+        "content": "Automobile trouble after an event: text a description and location to 424-541-9222 to have a service vehicle dispatched.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_policies",
+        "content": "Clear Bag Policy facility; guests are encouraged to bring no bags. All guests are searched and screened. Bag valet is offered at select events. Check the event's Know Before You Go page for current details.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_policies",
+        "content": "Food and drink: outside beverages not allowed except one factory-sealed water bottle of 20 oz or less (A-Z guide) and one empty clear reusable non-metal 20 oz bottle. The Accessibility page also allows soft-sided single juice or milk containers and medically required liquids in sealed containers. Coolers, hard-sided containers, bottles and cans are prohibited.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_policies",
+        "content": "Prohibited: balloons, inflatables, brooms/poles/staffs, laser pointers, noisemakers/whistles/instruments, drones, weapons and firearms, tripods/monopods/selfie sticks, cameras with lens longer than 6 in, video recording. Binoculars are allowed but not binocular cases. Smoking and vaping are prohibited campus-wide.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_policies",
+        "content": "Alcohol: ID required for guests who appear 35 or younger. Maximum two drinks at a time. NFL sales end at the end of the third quarter. Alcohol cannot be brought in or taken out.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "sofi",
+        "category": "venue_policies",
+        "content": "Re-entry is not permitted with the same ticket, except in an emergency with the approval of a Guest Experience Representative or Security Supervisor. Children 3 and older need a ticket. Strollers are not addressed in the A-Z guide.",
+        "source": "https://www.sofistadium.com/plan-your-visit/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "venue_navigation",
+        "content": "Address: 1111 South Figueroa Street, Los Angeles, CA 90015. The arena has six levels: Event Level (Floor/GA), Main Concourse (street level, 100/200 level tickets), Suite Levels A, B and C, and Upper Concourse (300 level).",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "venue_navigation",
+        "content": "Main entrances: Kobe Bryant Entrance (corner of Chick Hearn Ct./11th St. and Georgia St.); Star Plaza Entrance (Chick Hearn Ct./11th St. and Figueroa St., between the Box Office and Team LA Store); Figueroa Entrance (12th St. and Figueroa St.). VIP entrances for suite and Premier Seat holders: Star Plaza VIP Entry and Southwest VIP Entry (between 11th Street and Figueroa entrances, next to the LA Convention Center).",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "venue_navigation",
+        "content": "General Admission Floor ('GA FLR') guests must enter the Kobe Bryant Entrance, and receive a wristband after entering. The GA floor is standing room only.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "venue_navigation",
+        "content": "Binbox bag lockers are next to the Kobe Bryant Entrance by the LA Kings Monument. Cashless. Opens one hour before doors and closes one hour after the event. The American Express Card Member Entrance is at the Kobe Bryant Entrance.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "accessibility",
+        "content": "Guest Services provides complimentary wheelchair escorts at any entry, or call (213) 742-7326 on arrival. Staff do not remain with the guest during the event. Guests who transfer from a wheelchair or scooter to a seat must store the device at Guest Services, and staff return it at the end of the event.",
+        "source": "https://www.cryptoarena.com/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "accessibility",
+        "content": "Elevators reach all public areas. Ask any Guest Services staff member for help reaching your seat. Accessible seating is on all levels. One accessible seat plus up to three adjacent companion seats can be bought per order.",
+        "source": "https://www.cryptoarena.com/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "accessibility",
+        "content": "Same-day accessible seat relocation: 100/200/Premier level tickets go to Guest Services across from aisle M12 on the Main Concourse. 300-level tickets go to Guest Services across from aisle U5 on the Upper Concourse. Subject to availability, first-come, first-served.",
+        "source": "https://www.cryptoarena.com/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "accessibility",
+        "content": "Mobility devices (wheelchairs, four-wheeled scooters) are permitted at no more than walking speed, parked only in designated spots, and must not block paths including in an emergency. All restrooms are wheelchair accessible. All-gender restrooms with changing tables: Main Concourse across from M23; Suite Levels A, B, C across from suites A1, B1, C3; Upper Concourse across from U31.",
+        "source": "https://www.cryptoarena.com/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "accessibility",
+        "content": "Hearing and vision: free assistive listening devices at Guest Services across from M12 (ID as collateral). Free mobile captioning of PA announcements at https://platform.verbit.co/verbitext/s/cryptoarena. Audio description and sign language interpretation need at least 2 weeks' notice. TTY: California Relay 711.",
+        "source": "https://www.cryptoarena.com/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "accessibility",
+        "content": "Service animals and service animals in training are welcome, on leash or harness. They rest in the guest's seating area. Speak to a Guest Services Supervisor before taking the animal out to relieve itself.",
+        "source": "https://www.cryptoarena.com/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "facilities",
+        "content": "Guest Services Centers: Main Concourse across from aisle M12, and Upper Concourse across from aisle U6 (A-Z guide). Text 213-616-9950 to reach Guest Services anonymously from your seat. Message and data rates may apply. Free earplugs are available at the Guest Services Centers.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "facilities",
+        "content": "First aid offices: Main Concourse across from aisle M3, and Upper Concourse across from aisle U22. EMTs are on duty at every event. AEDs are in various locations.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "facilities",
+        "content": "Water fountains: Main Concourse aisles 6, 9, 17, 22; Upper Concourse aisles 5, 16, 30. ChargeFUZE phone charger rental stations are on the Main and Upper Concourses.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "facilities",
+        "content": "Mamava lactation pods: five total, with one on the Main Concourse, one on Premium Level A and three on the Upper Concourse. Baby changing tables are in all-gender restrooms and in male and female restrooms on all levels.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "facilities",
+        "content": "Food: no outside food or drink. Exceptions: one unopened plastic water bottle of 1 liter or smaller, or an empty plastic refillable bottle. Gluten-free, kosher, vegan and vegetarian options exist. See the Food & Drink page. The arena is cashless. Free Wi-Fi: 'Crypto.com Arena Public WiFi'.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "quiet_spaces",
+        "content": "Sensory Pod: Upper Concourse across from Aisle 3. It fits one to two guests (two bean bag chairs), is for 10-15 minute breaks, and is open at all events. Get the access code from Main or Upper Concourse Guest Services or any Guest Services team member.",
+        "source": "https://www.cryptoarena.com/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "quiet_spaces",
+        "content": "Quiet areas inside First Aid: Main Concourse across from Aisle 3 and Upper Concourse across from Aisle 22. Sensory bags (headphones, fidgets, KCVIP badges) and weighted lap pads are free with ID at Guest Services. KultureCity All-Inclusive App has a social story.",
+        "source": "https://www.cryptoarena.com/accessibility",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "quiet_spaces",
+        "content": "Aisle reference conflict: the Accessibility Guide's sensory section says Guest Services across from 'Aisle 12' (Main) and 'Aisle 5' (Upper), while the A-Z guide says M12 and U6. Confirm on site.",
+        "source": "https://www.cryptoarena.com/accessibility",
+        "verified": false,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "lost_and_found",
+        "content": "During events, found items go to Guest Services (Main across from M12; Upper across from U6), or text 213-616-9950. After an event, contact Lost and Found with the item description and date, and allow at least 48 hours. Unclaimed items are discarded or donated after 30 days. Credit cards are destroyed after 24 hours. Binbox lockers close 1 hour after the event.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "lost_and_found",
+        "content": "Lost children/guests: go to a Guest Services Center. The arena cannot make announcements for lost children or guests. Parents looking for a child should contact the nearest Usher or Security Officer. Free identification wristbands are available at each Main Entrance and Guest Services.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "emergency",
+        "content": "The arena works with LAFD and LAPD on event-specific emergency plans. In an emergency, comply with staff requests. Watch the instructional video and listen to staff during an evacuation. Medical emergency: contact Guest Services or Security. Real-time captioning covers emergency PA announcements.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "emergency",
+        "content": "Report suspicious activity to Guest Services or Security, call 1-877-A-THREAT (1-877-284-7328), or visit iWatchLA.org.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "venue_policies",
+        "content": "Bags: backpacks, purses, totes, clear bags, fanny packs and camera bags are not allowed. Small clutches and wallets under 5 x 9 x 1 in are allowed. Medical and parental bags under 14 x 14 x 6 in go through X-ray screening. Evolv Express screening is used at entrances. Laptops and tablets are not allowed.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "venue_policies",
+        "content": "Prohibited: weapons, laser pointers, glow sticks, flashlights, fireworks, noise-makers, outside food/drink, glass/metal bottles, coolers, professional cameras, video recording, flags/banners, costumes/full-face masks/face paint. Smoking and vaping are prohibited, including on outdoor patios.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "crypto",
+        "category": "venue_policies",
+        "content": "Re-entry: contact Guest Services to have the ticket scanned, then pass security again. Children 2 and under need no ticket at sports events (lap seating). Strollers are not permitted in seating sections. Capacity: basketball 19,079; hockey 18,118. Alcohol: ID for guests appearing under 35, maximum two per purchase.",
+        "source": "https://www.cryptoarena.com/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "venue_navigation",
+        "content": "Address: 3930 W. Century Blvd, Inglewood, CA 90303. Elevators reach every level from the main entrance. Escalators connect the Main Level to the Terrace Level in the main lobby. Stairwells are available throughout. Ask an Arena Host for the best elevator to your seat.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "venue_navigation",
+        "content": "Entry uses GameFace ID (optional) or Identity Pass in a digital wallet, with no barcode needed. Without a smartphone, go to the Answers Portal near the entry for a Zoom Thru wristband. Doors open about 60 minutes before the event. Garages open 4 hours prior.",
+        "source": "https://intuitdome.com/about/faq",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "venue_navigation",
+        "content": "Rideshare drop-off and pick-up: Mobility Hub, first level of the East Garage (3700 W Century Blvd, Inglewood). The FAQ also lists 3665 W 102nd St. Free micro-transit shuttle (6-mile radius, ADA vans) and regional Park & Ride shuttles are booked in the app. LA Metro connector shuttles are curbside on Prairie Ave just south of Century Blvd, linking to the C Line (Hawthorne & Lennox) and K Line (Downtown Inglewood).",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "accessibility",
+        "content": "Complimentary mobility assistance from the security entrance to your seat and back: ask any Arena Host, or visit the Answers Portal at Main 6 (Main Level) or Terrace 18 (Terrace Level). Wheelchair and stroller storage is in designated areas; ask an Arena Host or the Answers Portal.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "accessibility",
+        "content": "Accessible seating is in all price categories, with companion seating. Premium accessible seating requests: contact the Answers Portal at least 48 hours before the event. Accessible parking is first-come, first-served with a parking purchase. GameFace ID users can use the lane nearest the Answers Portal.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "accessibility",
+        "content": "Assisted Listening Devices are free at the Answers Portal at Main 6 or Terrace 18 (ID held during the event). OneCourt devices for blind or low-vision fans can be reserved at any Answers Portal. Closed captioning: ask the Answers Portal. ASL and audio description need advance notice (A-Z guide says 14 days; FAQ says 10 business days).",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "accessibility",
+        "content": "Service animals are welcome on a leash, tether or harness. They sit on the lap or under the seat. If they do not fit, buy wheelchair accessible (WCA) rows. Same-day accessible seat exchange is very limited. Restrooms: universal restrooms are throughout. Men's, women's and universal restrooms have baby changing stations.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "facilities",
+        "content": "Answers Portals: Main 6 on the Main Level and Terrace 18 on the Terrace Level. These are the info and assistance points. Arena Hosts roam the venue to help. Contact: 1-888-311-0231; text 310-282-5779 (event days only).",
+        "source": "https://intuitdome.com/about/faq",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "facilities",
+        "content": "First aid offices: Floor Level under Wall 19 by the east tunnel; Main Level Concourse at Main 6; Terrace Level Concourse at Terrace 27. EMTs and AEDs are on site. For a medical emergency, contact an Arena Host.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "facilities",
+        "content": "Infant Care Rooms: Floor Level North Premium Lobby; Club Level North Premium Lobby; Main Level at Main 6; Halo Suite Level near Suites 11 and 27; Halo Loft Level North and South Premium Lobbies; Terrace Level at Wall 16.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "facilities",
+        "content": "Bottle refill stations are throughout. Bring an empty bottle under 1 quart. Every seat has a USB-C charging outlet. The arena is cashless. Dietary requests: email the venue. There is no traditional box office.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "quiet_spaces",
+        "content": "Kaiser Permanente Sensory Room: a dedicated, private sensory room. Ask an Arena Host. Sensory bags (noise-canceling headphones, fidget toys) are at the Answers Portal by Main 6 with a valid ID. They can be returned anytime. The exact room location is not given in the official text.",
+        "source": "https://intuitdome.com/about/faq",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "lost_and_found",
+        "content": "See the closest Arena Host or an Answers Portal at Main 6 (Main Level) or Terrace 18 (Terrace Level). For lost-item inquiries, submit a claim through the form linked in the official A-Z guide.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "lost_and_found",
+        "content": "Lost children or fans: report to the closest Arena Host or the Answers Portals at Main 6 or Terrace 18.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "emergency",
+        "content": "In an emergency, follow the video board, PA announcements and assisted listening devices. Team Members are trained in evacuation. Comply with staff requests on emergency response. For a medical emergency, contact an Arena Host. EMTs are on site.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "venue_policies",
+        "content": "Bags: only personal clutches, including clear bags, up to 10 x 6 x 2 in. Medical/childcare bags up to 14 x 14 x 6 in need X-ray screening. All bags are subject to screening. Outside food/beverages are not allowed.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "venue_policies",
+        "content": "Prohibited: pole-mounted banners/flags, whistles and horns, laser pointers, weapons, aerosol cans, fireworks, frisbees, beverages, selfie sticks, tripods, beach balls, drones, professional cameras, audio/video recording devices (including smart glasses), and illegal substances. Smoking and vaping are prohibited anywhere on the property.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "intuit",
+        "category": "venue_policies",
+        "content": "No re-entry except in an emergency. Costumes may not conceal identity. Masks are banned and face paint must cover less than half the face. Children 2 and under need no ticket if on a lap. Alcohol requires ID (21+), max two per transaction. Ticket help: 1-888-311-0231.",
+        "source": "https://intuitdome.com/about/a-z-guide",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "ucla_village",
+        "category": "venue_policies",
+        "content": "Guests: on-campus housing is for residents with a current Housing Contract. Residents may host up to 2 guests with the consent of all residents of the unit. Hosts must be present with guests at all times. Do not let someone in and leave them unattended. Disruptive guests may be required to leave or be excluded.",
+        "source": "https://reslife.ucla.edu/rules/on-campus-housing-regulations",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "ucla_village",
+        "category": "venue_policies",
+        "content": "Buildings with access control require all guests between 9:00 p.m. and 5:00 a.m. to be signed in by Access Monitors with valid photo ID. Overnight guests (anyone past 1:00 a.m.) are allowed with the consent of all unit residents, at most four nights per month. Non-paying guests are not permitted in residential restaurants.",
+        "source": "https://reslife.ucla.edu/rules/on-campus-housing-regulations",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "ucla_campus",
+        "category": "emergency",
+        "content": "In any emergency on UCLA campus, dial 911. UCLA PD 24-hour non-emergency/campus direct dial: (310) 825-1491. TDD/TTY users should dial 911. Campus Blue Phones connect when you press the red button. Station: 601 Westwood Plaza, open 24/7.",
+        "source": "https://police.ucla.edu/contact-information/",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "ucla_campus",
+        "category": "emergency",
+        "content": "UCLA PD Anonymous Reporting Line: (310) 794-5824.",
+        "source": "https://police.ucla.edu/services/lost-found/",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "ucla_campus",
+        "category": "lost_and_found",
+        "content": "UCLA has many separate Lost & Found departments, so call the department for the specific area first. Each keeps items at least 90 days. UCLA PD Lost & Found: (310) 825-1227 (leave a message). Found property can be turned in to UCLA PD at 601 Westwood Plaza, Mon-Fri 8 a.m.-5 p.m. Report or search online at https://lostandfound.ucla.edu/",
+        "source": "https://police.ucla.edu/other/ucla-pd-frequently-asked-questions/",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "ucla_campus",
+        "category": "accessibility",
+        "content": "UCLA publishes a Campus Accessibility Map showing accessible routes, parking, entrances, powered entrances and elevators. Download it from map.ucla.edu/downloads. The PDF found in search was dated Oct 2020, so use the current version. Temporary construction or events may block routes.",
+        "source": "https://map.ucla.edu/downloads/",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "ucla_campus",
+        "category": "venue_navigation",
+        "content": "The official interactive UCLA Campus Map is at map.ucla.edu (notes it will be replaced by a new platform). Printable campus and parking maps are at map.ucla.edu/downloads. Undergraduate Admission offers recorded directions at (310) 825-4321 and a Bruin Bus shuttle map and self-guided tour PDF.",
+        "source": "https://admission.ucla.edu/visit/maps-and-parking",
+        "verified": true,
+        "language": "English"
+    },
+    {
+        "venue_id": "ucla_campus",
+        "category": "venue_navigation",
+        "content": "The UCLA Transportation page lists a Campus Parking Map (parking structures, pay stations, accessible parking spaces, motorcycle parking), bicycle parking areas and campus dismount zones.",
+        "source": "https://transportation.ucla.edu/getting-around-campus/campus-maps",
+        "verified": true,
+        "language": "English"
+    }
+]

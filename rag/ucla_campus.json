@@ -1,0 +1,50 @@
+[
+  {
+    "venue_id": "ucla_campus",
+    "category": "emergency",
+    "content": "In any emergency on UCLA campus, dial 911. UCLA PD 24-hour non-emergency/campus direct dial: (310) 825-1491. TDD/TTY users should dial 911. Campus Blue Phones connect when you press the red button. Station: 601 Westwood Plaza, open 24/7.",
+    "source": "https://police.ucla.edu/contact-information/",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "ucla_campus",
+    "category": "emergency",
+    "content": "UCLA PD Anonymous Reporting Line: (310) 794-5824.",
+    "source": "https://police.ucla.edu/services/lost-found/",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "ucla_campus",
+    "category": "lost_and_found",
+    "content": "UCLA has many separate Lost & Found departments, so call the department for the specific area first. Each keeps items at least 90 days. UCLA PD Lost & Found: (310) 825-1227 (leave a message). Found property can be turned in to UCLA PD at 601 Westwood Plaza, Mon-Fri 8 a.m.-5 p.m. Report or search online at https://lostandfound.ucla.edu/",
+    "source": "https://police.ucla.edu/other/ucla-pd-frequently-asked-questions/",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "ucla_campus",
+    "category": "accessibility",
+    "content": "UCLA publishes a Campus Accessibility Map showing accessible routes, parking, entrances, powered entrances and elevators. Download it from map.ucla.edu/downloads. The PDF found in search was dated Oct 2020, so use the current version. Temporary construction or events may block routes.",
+    "source": "https://map.ucla.edu/downloads/",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "ucla_campus",
+    "category": "venue_navigation",
+    "content": "The official interactive UCLA Campus Map is at map.ucla.edu (notes it will be replaced by a new platform). Printable campus and parking maps are at map.ucla.edu/downloads. Undergraduate Admission offers recorded directions at (310) 825-4321 and a Bruin Bus shuttle map and self-guided tour PDF.",
+    "source": "https://admission.ucla.edu/visit/maps-and-parking",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "ucla_campus",
+    "category": "venue_navigation",
+    "content": "The UCLA Transportation page lists a Campus Parking Map (parking structures, pay stations, accessible parking spaces, motorcycle parking), bicycle parking areas and campus dismount zones.",
+    "source": "https://transportation.ucla.edu/getting-around-campus/campus-maps",
+    "verified": true,
+    "language": "English"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "venue_id": "intuit",
+    "category": "venue_navigation",
+    "content": "Address: 3930 W. Century Blvd, Inglewood, CA 90303. Elevators reach every level from the main entrance. Escalators connect the Main Level to the Terrace Level in the main lobby. Stairwells are available throughout. Ask an Arena Host for the best elevator to your seat.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "venue_navigation",
+    "content": "Entry uses GameFace ID (optional) or Identity Pass in a digital wallet, with no barcode needed. Without a smartphone, go to the Answers Portal near the entry for a Zoom Thru wristband. Doors open about 60 minutes before the event. Garages open 4 hours prior.",
+    "source": "https://intuitdome.com/about/faq",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "venue_navigation",
+    "content": "Rideshare drop-off and pick-up: Mobility Hub, first level of the East Garage (3700 W Century Blvd, Inglewood). The FAQ also lists 3665 W 102nd St. Free micro-transit shuttle (6-mile radius, ADA vans) and regional Park & Ride shuttles are booked in the app. LA Metro connector shuttles are curbside on Prairie Ave just south of Century Blvd, linking to the C Line (Hawthorne & Lennox) and K Line (Downtown Inglewood).",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "accessibility",
+    "content": "Complimentary mobility assistance from the security entrance to your seat and back: ask any Arena Host, or visit the Answers Portal at Main 6 (Main Level) or Terrace 18 (Terrace Level). Wheelchair and stroller storage is in designated areas; ask an Arena Host or the Answers Portal.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "accessibility",
+    "content": "Accessible seating is in all price categories, with companion seating. Premium accessible seating requests: contact the Answers Portal at least 48 hours before the event. Accessible parking is first-come, first-served with a parking purchase. GameFace ID users can use the lane nearest the Answers Portal.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "accessibility",
+    "content": "Assisted Listening Devices are free at the Answers Portal at Main 6 or Terrace 18 (ID held during the event). OneCourt devices for blind or low-vision fans can be reserved at any Answers Portal. Closed captioning: ask the Answers Portal. ASL and audio description need advance notice (A-Z guide says 14 days; FAQ says 10 business days).",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "accessibility",
+    "content": "Service animals are welcome on a leash, tether or harness. They sit on the lap or under the seat. If they do not fit, buy wheelchair accessible (WCA) rows. Same-day accessible seat exchange is very limited. Restrooms: universal restrooms are throughout. Men's, women's and universal restrooms have baby changing stations.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "facilities",
+    "content": "Answers Portals: Main 6 on the Main Level and Terrace 18 on the Terrace Level. These are the info and assistance points. Arena Hosts roam the venue to help. Contact: 1-888-311-0231; text 310-282-5779 (event days only).",
+    "source": "https://intuitdome.com/about/faq",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "facilities",
+    "content": "First aid offices: Floor Level under Wall 19 by the east tunnel; Main Level Concourse at Main 6; Terrace Level Concourse at Terrace 27. EMTs and AEDs are on site. For a medical emergency, contact an Arena Host.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "facilities",
+    "content": "Infant Care Rooms: Floor Level North Premium Lobby; Club Level North Premium Lobby; Main Level at Main 6; Halo Suite Level near Suites 11 and 27; Halo Loft Level North and South Premium Lobbies; Terrace Level at Wall 16.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "facilities",
+    "content": "Bottle refill stations are throughout. Bring an empty bottle under 1 quart. Every seat has a USB-C charging outlet. The arena is cashless. Dietary requests: email the venue. There is no traditional box office.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "quiet_spaces",
+    "content": "Kaiser Permanente Sensory Room: a dedicated, private sensory room. Ask an Arena Host. Sensory bags (noise-canceling headphones, fidget toys) are at the Answers Portal by Main 6 with a valid ID. They can be returned anytime. The exact room location is not given in the official text.",
+    "source": "https://intuitdome.com/about/faq",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "lost_and_found",
+    "content": "See the closest Arena Host or an Answers Portal at Main 6 (Main Level) or Terrace 18 (Terrace Level). For lost-item inquiries, submit a claim through the form linked in the official A-Z guide.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "lost_and_found",
+    "content": "Lost children or fans: report to the closest Arena Host or the Answers Portals at Main 6 or Terrace 18.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "emergency",
+    "content": "In an emergency, follow the video board, PA announcements and assisted listening devices. Team Members are trained in evacuation. Comply with staff requests on emergency response. For a medical emergency, contact an Arena Host. EMTs are on site.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "venue_policies",
+    "content": "Bags: only personal clutches, including clear bags, up to 10 x 6 x 2 in. Medical/childcare bags up to 14 x 14 x 6 in need X-ray screening. All bags are subject to screening. Outside food/beverages are not allowed.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "venue_policies",
+    "content": "Prohibited: pole-mounted banners/flags, whistles and horns, laser pointers, weapons, aerosol cans, fireworks, frisbees, beverages, selfie sticks, tripods, beach balls, drones, professional cameras, audio/video recording devices (including smart glasses), and illegal substances. Smoking and vaping are prohibited anywhere on the property.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  },
+  {
+    "venue_id": "intuit",
+    "category": "venue_policies",
+    "content": "No re-entry except in an emergency. Costumes may not conceal identity. Masks are banned and face paint must cover less than half the face. Children 2 and under need no ticket if on a lap. Alcohol requires ID (21+), max two per transaction. Ticket help: 1-888-311-0231.",
+    "source": "https://intuitdome.com/about/a-z-guide",
+    "verified": true,
+    "language": "English"
+  }
+]
