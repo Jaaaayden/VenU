@@ -148,7 +148,7 @@ export function createVolunteerChatHandler({
     }
     const input = parseVolunteerChatInput(body);
     if (!input) return json(400, { error: 'The chat request is invalid.' });
-    if (!generateReply) return json(503, { error: 'The volunteer RAG service is not configured.' });
+    if (!generateReply) return json(503, { error: 'The volunteer chat service is not configured.' });
 
     let volunteer: DemoVolunteerProfile | null;
     try {
@@ -163,16 +163,16 @@ export function createVolunteerChatHandler({
       const result = await generateReply({ ...input, volunteer });
       const reply = result.reply.trim();
       if (!reply || reply.length > 1000 || (result.language !== undefined && !language(result.language))) {
-        log('volunteer-chat RAG service returned an invalid reply');
-        return json(502, { error: 'The volunteer RAG service returned an invalid reply.' });
+        log('volunteer-chat provider returned an invalid reply');
+        return json(502, { error: 'The volunteer chat service returned an invalid reply.' });
       }
       return json(200, {
         reply,
         ...(result.language ? { language: result.language } : {}),
       });
     } catch {
-      log('volunteer-chat RAG service failed');
-      return json(502, { error: 'The volunteer RAG service failed. Try again.' });
+      log('volunteer-chat provider request failed');
+      return json(502, { error: 'The volunteer chat service failed. Try again.' });
     }
   };
 }

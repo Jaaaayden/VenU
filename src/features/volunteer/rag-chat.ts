@@ -25,12 +25,29 @@ export interface RagChatReply {
 interface VolunteerChatResponse {
   reply?: unknown;
   language?: unknown;
+  error?: unknown;
 }
 
-/** Sends only the selected demo volunteer ID; the server resolves private profile context. */
+function volunteerChatUrl(): string {
+  const configuredUrl = process.env.EXPO_PUBLIC_VOLUNTEER_CHAT_API_URL?.trim();
+  if (configuredUrl) return configuredUrl;
+  const origin = typeof window !== 'undefined' ? window.location?.origin : undefined;
+  if (origin) return `${origin}/api/volunteer-chat`;
+  throw new Error('Set EXPO_PUBLIC_VOLUNTEER_CHAT_API_URL to the deployed Vercel chat endpoint');
+}
+
+/** Sends only the selected demo volunteer ID; Vercel resolves private profile context. */
 export async function generateDemoVolunteerReply(client: SupabaseClient, input: RagChatInput): Promise<RagChatReply> {
-  const { data, error } = await client.functions.invoke<VolunteerChatResponse>('volunteer-chat', {
-    body: {
+  const { data: sessionData, error: sessionError } = await client.auth.getSession();
+  if (sessionError) throw sessionError;
+
+  const response = await fetch(volunteerChatUrl(), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(sessionData.session ? { Authorization: `Bearer ${sessionData.session.access_token}` } : {}),
+    },
+    body: JSON.stringify({
       volunteer_id: input.match.volunteer.id,
       visitor: { name: input.request.visitorName, language: input.request.language },
       venue: {
@@ -42,9 +59,18 @@ export async function generateDemoVolunteerReply(client: SupabaseClient, input: 
       history: input.history,
       message: input.message,
       message_language: input.messageLanguage ?? null,
-    },
+    }),
   });
-  if (error) throw error;
+
+  let data: VolunteerChatResponse | null = null;
+  try {
+    data = await response.json() as VolunteerChatResponse;
+  } catch {
+    // The response body may be empty when a Vercel deployment or upstream service fails.
+  }
+  if (!response.ok) {
+    throw new Error(typeof data?.error === 'string' ? data.error : `The volunteer chat service failed (${response.status})`);
+  }
   if (typeof data?.reply !== 'string' || !data.reply.trim() || data.reply.length > 1000) {
     throw new Error('The volunteer AI service returned an invalid reply');
   }
