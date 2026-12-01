@@ -9,8 +9,6 @@ import type { ChatMessage, HelpTypeId, MeetPoint } from './types';
 
 export interface Conversation {
   side: 'visitor' | 'volunteer';
-  /** The visitor is chatting with the AI roleplay used by the fake-volunteer demo. */
-  aiVolunteer: boolean;
   /** The other person: the name on the header, and the language they read. */
   peer: { name: string; firstName: string; language: string };
   messages: ChatMessage[];
@@ -50,7 +48,6 @@ export function useConversation(id: string | undefined): { conversation: Convers
       restored,
       conversation: {
         side: 'visitor',
-        aiVolunteer: match.demo === true,
         peer: { name: v.name, firstName: v.firstName, language: match.language },
         messages: visitor.messages,
         unread: visitor.unread,
@@ -71,7 +68,6 @@ export function useConversation(id: string | undefined): { conversation: Convers
       restored,
       conversation: {
         side: 'volunteer',
-        aiVolunteer: false,
         peer: { name: a.visitorName, firstName: a.visitorName, language: chatLanguage([a.language]) },
         messages: desk.messages,
         unread: desk.unread,
