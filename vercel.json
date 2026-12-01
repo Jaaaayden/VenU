@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/volunteer-chat.ts": {
-      "includeFiles": "supabase/functions/volunteer-chat/**"
+      "maxDuration": 60
     }
   }
 }
