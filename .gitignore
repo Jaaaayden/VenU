@@ -32,6 +32,13 @@ yarn-error.*
 
 # local env files
 .env*.local
+/rag/.env
+/rag/.env.*
+!/rag/.env.example
+/rag/*.zip
+/rag/**/*.zip
+/rag/*.safetensors
+/rag/**/*.safetensors
 
 # typescript
 *.tsbuildinfo
