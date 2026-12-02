@@ -79,6 +79,13 @@ describe('Groq volunteer replies', () => {
       expect(bodies[0]!.messages[0]!.content).toContain('a Spanish translation');
     });
 
+    it('sends the earlier turns as a transcript, so plain-text replies do not break the JSON', async () => {
+      const { bodies, reply } = groq([JSON.stringify({ reply: 'Sure.', translation: 'Claro.' })]);
+      await reply({ ...english, history: [{ role: 'user', content: 'Hola' }, { role: 'assistant', content: 'Hi there!' }], message: 'Gracias' });
+      expect(bodies[0]!.messages).toHaveLength(2);
+      expect(bodies[0]!.messages[1]!.content).toBe("CONVERSATION SO FAR\nVisitor: Hola\nYou: Hi there!\n\nVISITOR'S NEW MESSAGE\nGracias");
+    });
+
     it.each([
       ['not JSON', 'Voy en camino.'],
       ['half of it', '{"reply":"On my way."}'],
