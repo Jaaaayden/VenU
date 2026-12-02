@@ -79,6 +79,21 @@ describe('Vercel volunteer chat client', () => {
     );
   });
 
+  it('sends the language the volunteer writes in, and reads the translation that comes back', async () => {
+    const client = { auth: { getSession: async () => ({ data: { session: null }, error: null }) } } as unknown as SupabaseClient;
+    const reply = (translation: unknown) => new Response(JSON.stringify({ reply: 'On my way.', language: 'en', translation }), { status: 200 });
+    const english = { ...input, match: { ...input.match, language: 'en' } };
+    const fetchRequest = jest.spyOn(globalThis, 'fetch').mockResolvedValueOnce(reply({ text: ' Voy en camino. ', language: 'es' }));
+
+    await expect(generateDemoVolunteerReply(client, english)).resolves.toEqual({
+      text: 'On my way.', language: 'en', translation: { text: 'Voy en camino.', lang: 'es' },
+    });
+    expect(JSON.parse(String(fetchRequest.mock.calls[0]![1]!.body))).toMatchObject({ reply_language: 'en', message_language: 'es' });
+
+    fetchRequest.mockResolvedValueOnce(reply({ text: '', language: 'es' }));
+    await expect(generateDemoVolunteerReply(client, english)).resolves.toEqual({ text: 'On my way.', language: 'en' });
+  });
+
   it('surfaces Vercel function errors instead of showing a canned reply', async () => {
     const client = {
       auth: {

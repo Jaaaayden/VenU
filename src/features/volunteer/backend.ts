@@ -128,6 +128,7 @@ export const MOCK_TIMING = { search: 2500, greeting: 1200, reply: 1500 };
 export interface GeneratedMessage {
   text: string;
   language?: string | null;
+  translation?: ChatMessage['translation'];
 }
 
 export type MessageReplyGenerator = (requestId: string, text: string, language?: string | null) => Promise<GeneratedMessage>;
@@ -161,9 +162,9 @@ export function createMockBackend(timing = MOCK_TIMING, generateReply?: MessageR
     typingListeners.get(requestId)?.forEach(l => l(typing));
   }
 
-  function emit(requestId: string, text: string, language?: string | null) {
+  function emit(requestId: string, text: string, language?: string | null, translation?: ChatMessage['translation']) {
     const lang = language ?? langs.get(requestId);
-    const message: ChatMessage = { id: newId('msg'), from: 'them', text, sentAt: Date.now(), ...(lang ? { lang } : {}) };
+    const message: ChatMessage = { id: newId('msg'), from: 'them', text, sentAt: Date.now(), ...(lang ? { lang } : {}), ...(translation ? { translation } : {}) };
     listeners.get(requestId)?.forEach(l => l(message));
   }
 
@@ -222,7 +223,7 @@ export function createMockBackend(timing = MOCK_TIMING, generateReply?: MessageR
         try {
           const reply = await generateReply(requestId, text, language);
           if (!reply.text.trim()) throw new Error('The volunteer reply was empty');
-          if ((generations.get(requestId) ?? 0) === generation) emit(requestId, reply.text, reply.language);
+          if ((generations.get(requestId) ?? 0) === generation) emit(requestId, reply.text, reply.language, reply.translation);
         } finally {
           if ((generations.get(requestId) ?? 0) === generation) {
             const count = (pending.get(requestId) ?? 1) - 1;

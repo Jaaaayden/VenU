@@ -258,6 +258,20 @@ describe('what a bubble shows', () => {
   });
 });
 
+describe('a message that came with its translation', () => {
+  const incoming = { id: 'm1', from: 'them' as const, text: 'On my way.', lang: 'en', translation: { text: 'Voy en camino.', lang: 'es' } };
+
+  it('shows it without asking the translator', () => {
+    expect(needsTranslation(incoming, 'es')).toBe(false);
+    expect(viewOf(undefined, incoming, 'es')).toEqual({ kind: 'translated', text: 'Voy en camino.', source: 'en', partial: false });
+  });
+
+  it('is only used for the language it is in', () => {
+    expect(viewOf(undefined, incoming, 'en')).toEqual({ kind: 'original' });
+    expect(needsTranslation(incoming, 'ar')).toBe(true);
+  });
+});
+
 describe('shownText', () => {
   it('shows the translation, its start with "…", or the original when switched or untranslated', () => {
     expect(shownText({ kind: 'translated', text: 'Hi', source: 'es', partial: false }, 'Hola', false)).toBe('Hi');

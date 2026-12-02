@@ -54,6 +54,23 @@ describe('volunteer chat Edge Function handler', () => {
     expect(parseVolunteerChatInput({ ...body, assistance: { ...body.assistance, categories: ['medical'] } })).toBeNull();
   });
 
+  it('takes the language the volunteer writes in, and passes the translation on', async () => {
+    expect(parseVolunteerChatInput(body)?.replyLanguage).toBeNull();
+    expect(parseVolunteerChatInput({ ...body, reply_language: 'en' })?.replyLanguage).toBe('en');
+    expect(parseVolunteerChatInput({ ...body, reply_language: 'English, please' })).toBeNull();
+
+    const translation = { text: 'Voy en camino.', language: 'es' };
+    const handler = createVolunteerChatHandler({
+      verifyUser: async () => false,
+      allowGuestDemo: true,
+      loadVolunteer: async () => volunteer,
+      generateReply: async () => ({ reply: 'On my way.', language: 'en', translation }),
+      log: () => {},
+    });
+    const response = await handler(request({ ...body, reply_language: 'en' }));
+    await expect(response.json()).resolves.toEqual({ reply: 'On my way.', language: 'en', translation });
+  });
+
   it('rejects unauthenticated requests unless guest demo access is enabled', async () => {
     const handler = createVolunteerChatHandler({
       verifyUser: async () => false,

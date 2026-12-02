@@ -1,5 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { baseLanguage } from '@/features/translate/languages';
+
 import { meetVenueName } from './meet-point';
 import type { HelpRequest, Match } from './types';
 
@@ -20,12 +22,22 @@ export interface RagChatInput {
 export interface RagChatReply {
   text: string;
   language?: string;
+  /** `text` in the visitor's language, when the volunteer writes in another one. */
+  translation?: { text: string; lang: string };
 }
 
 interface VolunteerChatResponse {
   reply?: unknown;
   language?: unknown;
+  translation?: unknown;
   error?: unknown;
+}
+
+/** { text: 'Hola', language: 'es' } → { text: 'Hola', lang: 'es' }; anything else → null. */
+function readTranslation(value: unknown): { text: string; lang: string } | null {
+  if (typeof value !== 'object' || value === null) return null;
+  const { text, language } = value as { text?: unknown; language?: unknown };
+  return typeof text === 'string' && text.trim() && typeof language === 'string' ? { text: text.trim(), lang: baseLanguage(language) } : null;
 }
 
 function volunteerChatUrl(): string {
@@ -59,6 +71,8 @@ export async function generateDemoVolunteerReply(client: SupabaseClient, input: 
       history: input.history,
       message: input.message,
       message_language: input.messageLanguage ?? null,
+      // What the volunteer writes in: for a visitor who reads another language, the reply comes with a translation.
+      reply_language: input.match.language,
     }),
   });
 
@@ -75,8 +89,10 @@ export async function generateDemoVolunteerReply(client: SupabaseClient, input: 
     throw new Error('The volunteer AI service returned an invalid reply');
   }
 
+  const translation = readTranslation(data.translation);
   return {
     text: data.reply.trim(),
     ...(typeof data.language === 'string' ? { language: data.language } : {}),
+    ...(translation ? { translation } : {}),
   };
 }
