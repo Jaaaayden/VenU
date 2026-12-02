@@ -1,4 +1,12 @@
 {
+  "rewrites": [
+    { "source": "/chat/:id", "destination": "/chat/[id].html" },
+    { "source": "/venue/:venueId", "destination": "/venue/[venueId]/index.html" },
+    { "source": "/venue/:venueId/:facilityId", "destination": "/venue/[venueId]/[facilityId].html" },
+    { "source": "/venue/:venueId/:facilityId/reports/new", "destination": "/venue/[venueId]/[facilityId]/reports/new.html" },
+    { "source": "/venue/:venueId/:facilityId/reports/:reportId", "destination": "/venue/[venueId]/[facilityId]/reports/[reportId].html" },
+    { "source": "/:path((?!api/).*)", "destination": "/:path.html" }
+  ],
   "functions": {
     "api/volunteer-chat.ts": {
       "maxDuration": 60
