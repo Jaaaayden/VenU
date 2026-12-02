@@ -61,6 +61,16 @@ Answer with one JSON object and nothing else:
 {"reply": "<your message in ${languageName(pair.from)}>", "translation": "<the same message in ${languageName(pair.to)}>"}` : ''}`;
 }
 
+/**
+ * The conversation as one message. As separate turns, the plain-text earlier replies lead the model
+ * to answer in plain text too, and from the second reply on the JSON fails.
+ */
+function transcript({ history, message }: GroqInput): string {
+  if (!history.length) return message;
+  const lines = history.map(turn => `${turn.role === 'user' ? 'Visitor' : 'You'}: ${turn.content}`);
+  return `CONVERSATION SO FAR\n${lines.join('\n')}\n\nVISITOR'S NEW MESSAGE\n${message}`;
+}
+
 /** Reads {"reply", "translation"}; null when it isn't that, or both are the same text (not translated). */
 function parseTranslated(content: string): { reply: string; translation: string } | null {
   let value: unknown;
@@ -108,11 +118,12 @@ export function createGroqReply(
             model: GROQ_MODEL,
             messages: [
               { role: 'system', content: volunteerPrompt(input, asked) },
-              ...input.history.map(({ role, content }) => ({ role, content })),
-              { role: 'user', content: input.message },
+              ...(asked
+                ? [{ role: 'user', content: transcript(input) }]
+                : [...input.history.map(({ role, content }) => ({ role, content })), { role: 'user', content: input.message }]),
             ],
-            // Two languages, and some scripts take several tokens a word.
-            max_tokens: asked ? 1200 : 300,
+            // Two languages. Kept low: Groq's free plan allows 8K tokens a minute.
+            max_tokens: asked ? 600 : 300,
             temperature: 0.7,
             top_p: 0.8,
             ...(asked ? { response_format: { type: 'json_object' } } : {}),
