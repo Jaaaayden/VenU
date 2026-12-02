@@ -67,7 +67,7 @@ export function createDemoBackend(base: VolunteerBackend, options: DemoBackendOp
             { role: 'user', content: message, ...(messageLanguage ? { language: messageLanguage } : {}) },
             { role: 'assistant', content: reply.text, ...(assistantLanguage ? { language: assistantLanguage } : {}) },
           ];
-          return { text: reply.text, language: assistantLanguage };
+          return { text: reply.text, language: assistantLanguage, ...(reply.translation ? { translation: reply.translation } : {}) };
         });
         conversation.replyQueue = task.then(() => undefined, () => undefined);
         return task;

@@ -11,6 +11,7 @@ const input: VolunteerChatInput & { volunteer: DemoVolunteerProfile } = {
   history: [{ role: 'user', content: 'I need directions', language: 'es' }],
   message: 'Where is the quiet room?',
   messageLanguage: 'es',
+  replyLanguage: null,
   volunteer: {
     name: 'Alex',
     gender: 'woman',
@@ -52,6 +53,54 @@ describe('Groq volunteer replies', () => {
         { role: 'user', content: 'I need directions' },
         { role: 'user', content: 'Where is the quiet room?' },
       ],
+    });
+  });
+
+  describe('when the volunteer writes in another language', () => {
+    const english = { ...input, replyLanguage: 'en' };
+    function groq(contents: (string | number)[]) {
+      const bodies: { messages: { content: string }[]; response_format?: unknown }[] = [];
+      const fetchRequest: typeof fetch = async (_url, init) => {
+        bodies.push(JSON.parse(String(init?.body)));
+        const next = contents[bodies.length - 1]!;
+        return typeof next === 'number'
+          ? new Response('', { status: next })
+          : new Response(JSON.stringify({ choices: [{ message: { content: next } }] }), { status: 200 });
+      };
+      return { bodies, reply: createGroqReply('test-only-key', fetchRequest)! };
+    }
+
+    it('asks for both languages in one call', async () => {
+      const { bodies, reply } = groq([JSON.stringify({ reply: 'On my way.', translation: 'Voy en camino.' })]);
+      await expect(reply(english)).resolves.toEqual({ reply: 'On my way.', language: 'en', translation: { text: 'Voy en camino.', language: 'es' } });
+      expect(bodies).toHaveLength(1);
+      expect(bodies[0]!.response_format).toEqual({ type: 'json_object' });
+      expect(bodies[0]!.messages[0]!.content).toContain('You write in English');
+      expect(bodies[0]!.messages[0]!.content).toContain('a Spanish translation');
+    });
+
+    it.each([
+      ['not JSON', 'Voy en camino.'],
+      ['half of it', '{"reply":"On my way."}'],
+      ['the same text twice', '{"reply":"Voy en camino.","translation":"Voy en camino."}'],
+      ['refused by Groq', 400],
+    ])('falls back to a plain reply: %s', async (_name, first) => {
+      const { bodies, reply } = groq([first, 'Voy en camino.']);
+      await expect(reply(english)).resolves.toEqual({ reply: 'Voy en camino.', language: 'es' });
+      expect(bodies).toHaveLength(2);
+      expect(bodies[1]!.response_format).toBeUndefined();
+    });
+
+    it('never asks again after a rate limit', async () => {
+      const { bodies, reply } = groq([429]);
+      await expect(reply(english)).rejects.toThrow('Groq returned HTTP 429');
+      expect(bodies).toHaveLength(1);
+    });
+
+    it('translates nothing for a visitor who reads that language', async () => {
+      const { bodies, reply } = groq(['Voy en camino.']);
+      await expect(reply({ ...input, replyLanguage: 'es-MX' })).resolves.toEqual({ reply: 'Voy en camino.', language: 'es' });
+      expect(bodies[0]!.response_format).toBeUndefined();
     });
   });
 

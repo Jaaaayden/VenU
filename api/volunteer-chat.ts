@@ -18,6 +18,8 @@ interface VolunteerChatInput {
   history: RagChatTurn[];
   message: string;
   messageLanguage: string | null;
+  /** The language the volunteer writes in. Set: the reply comes with a translation for a visitor who reads another one. */
+  replyLanguage: string | null;
 }
 
 interface DemoVolunteerProfile {
@@ -31,6 +33,8 @@ interface DemoVolunteerProfile {
 interface RagChatReply {
   reply: string;
   language?: string;
+  /** `reply` in the visitor's language, when the volunteer writes in another one. */
+  translation?: { text: string; language: string };
 }
 
 // ---------------------------------------------------------------------------
@@ -93,6 +97,7 @@ function parseVolunteerChatInput(value: unknown): VolunteerChatInput | null {
   const assistance = value.assistance;
   const message = value.message;
   const messageLanguage = value.message_language;
+  const replyLanguage = value.reply_language;
   const history = parseHistory(value.history);
   if (!isRecord(visitor) || !isRecord(venue) || !isRecord(assistance) || !history) return null;
   if (!text(visitor.name, 40) || !language(visitor.language)) return null;
@@ -104,6 +109,7 @@ function parseVolunteerChatInput(value: unknown): VolunteerChatInput | null {
   if (!text(assistance.note, 500)) return null;
   if (!text(message, 1000, true)) return null;
   if (messageLanguage !== null && messageLanguage !== undefined && !language(messageLanguage)) return null;
+  if (replyLanguage !== null && replyLanguage !== undefined && !language(replyLanguage)) return null;
 
   return {
     volunteerId: value.volunteer_id,
@@ -113,6 +119,7 @@ function parseVolunteerChatInput(value: unknown): VolunteerChatInput | null {
     history,
     message,
     messageLanguage: typeof messageLanguage === 'string' ? messageLanguage : null,
+    replyLanguage: typeof replyLanguage === 'string' ? replyLanguage : null,
   };
 }
 
@@ -126,7 +133,24 @@ const MAX_REPLY_LENGTH = 1000;
 
 type GroqInput = VolunteerChatInput & { volunteer: DemoVolunteerProfile };
 
-function volunteerPrompt(input: GroqInput): string {
+const baseOf = (code: string) => code.toLowerCase().split('-')[0] ?? '';
+
+/** 'es' → 'Spanish'; a code the runtime doesn't know stays as it is. */
+function languageName(code: string): string {
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'language' }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+/** The two languages of a translated reply, or null when the visitor reads what the volunteer writes. */
+function translatedPair(input: GroqInput): { from: string; to: string } | null {
+  const to = input.messageLanguage ?? input.visitor.language;
+  return input.replyLanguage && baseOf(input.replyLanguage) !== baseOf(to) ? { from: input.replyLanguage, to } : null;
+}
+
+function volunteerPrompt(input: GroqInput, pair: { from: string; to: string } | null): string {
   const { volunteer, visitor, venue, assistance } = input;
   return `You are an AI demo chat assistant speaking in a warm, natural volunteer style.
 
@@ -148,11 +172,28 @@ Request note: ${assistance.note || 'None'}
 GUIDELINES
 - You ARE ${volunteer.name}. Stay in character at all times — never break the roleplay or mention being an AI.
 - Speak warmly and naturally as this volunteer would, drawing on their languages, assistance areas, and personality.
-- Reply in the visitor's language when possible.
+${pair ? `- You write in ${languageName(pair.from)}, whatever language the visitor writes in. The app shows the visitor a ${languageName(pair.to)} translation, so never comment on the language difference.` : "- Reply in the visitor's language when possible."}
 - You are physically present at the venue and ready to help. You can say you are on your way or nearby.
 - No venue reference documents are provided. For specific directions or policies you are unsure about, say you will find out or point them toward nearby venue staff.
 - For immediate danger or a medical emergency, direct the visitor to emergency services and nearby venue staff.
-- Keep replies concise and helpful.`;
+- Keep replies concise and helpful.${pair ? `
+
+OUTPUT
+Answer with one JSON object and nothing else:
+{"reply": "<your message in ${languageName(pair.from)}>", "translation": "<the same message in ${languageName(pair.to)}>"}` : ''}`;
+}
+
+/** Reads {"reply", "translation"}; null when it isn't that, or both are the same text (not translated). */
+function parseTranslated(content: string): { reply: string; translation: string } | null {
+  let value: unknown;
+  try {
+    value = JSON.parse(content);
+  } catch {
+    return null;
+  }
+  if (!isRecord(value) || typeof value.reply !== 'string' || typeof value.translation !== 'string') return null;
+  if (!value.reply.trim() || !value.translation.trim()) return null;
+  return value.reply.trim() === value.translation.trim() ? null : { reply: value.reply, translation: value.translation };
 }
 
 function limitReply(value: string): string {
@@ -172,36 +213,58 @@ function createGroqReply(apiKey: string | undefined): ((input: GroqInput) => Pro
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45_000);
     try {
-      const response = await fetch(GROQ_CHAT_URL, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${key}`,
-          'Content-Type': 'application/json',
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          model: GROQ_MODEL,
-          messages: [
-            { role: 'system', content: volunteerPrompt(input) },
-            ...input.history.map(({ role, content }) => ({ role, content })),
-            { role: 'user', content: input.message },
-          ],
-          max_tokens: 300,
-          temperature: 0.7,
-          top_p: 0.8,
-        }),
-      });
-      if (!response.ok) throw new Error(`Groq returned HTTP ${response.status}`);
+      const pair = translatedPair(input);
+      const ask = async (asked: typeof pair) => {
+        const response = await fetch(GROQ_CHAT_URL, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${key}`,
+            'Content-Type': 'application/json',
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            model: GROQ_MODEL,
+            messages: [
+              { role: 'system', content: volunteerPrompt(input, asked) },
+              ...input.history.map(({ role, content }) => ({ role, content })),
+              { role: 'user', content: input.message },
+            ],
+            // Two languages, and some scripts take several tokens a word.
+            max_tokens: asked ? 1200 : 300,
+            temperature: 0.7,
+            top_p: 0.8,
+            ...(asked ? { response_format: { type: 'json_object' } } : {}),
+          }),
+        });
+        // 400: Groq couldn't make valid JSON (or the model can't do JSON); the plain reply below still works.
+        if (asked && response.status === 400) return null;
+        if (!response.ok) throw new Error(`Groq returned HTTP ${response.status}`);
 
-      const data: unknown = await response.json();
-      const firstChoice = isRecord(data) && Array.isArray(data.choices) ? data.choices[0] : null;
-      const message = isRecord(firstChoice) ? firstChoice.message : null;
-      if (!isRecord(message) || typeof message.content !== 'string') {
-        throw new Error('Groq response did not contain a text reply');
+        const data: unknown = await response.json();
+        const firstChoice = isRecord(data) && Array.isArray(data.choices) ? data.choices[0] : null;
+        const message = isRecord(firstChoice) ? firstChoice.message : null;
+        if (!isRecord(message) || typeof message.content !== 'string') {
+          throw new Error('Groq response did not contain a text reply');
+        }
+        return message.content;
+      };
+
+      if (pair) {
+        const content = await ask(pair);
+        const translated = content === null ? null : parseTranslated(content);
+        if (translated) {
+          return {
+            reply: limitReply(translated.reply),
+            language: pair.from,
+            translation: { text: limitReply(translated.translation), language: pair.to },
+          };
+        }
       }
 
+      const content = await ask(null);
+      if (content === null) throw new Error('Groq returned no reply');
       return {
-        reply: limitReply(message.content),
+        reply: limitReply(content),
         language: input.messageLanguage ?? input.visitor.language,
       };
     } finally {
@@ -314,6 +377,7 @@ async function handleVolunteerChat(request: Request): Promise<Response> {
     return jsonResponse(200, {
       reply,
       ...(result.language ? { language: result.language } : {}),
+      ...(result.translation ? { translation: result.translation } : {}),
     });
   } catch {
     console.error('volunteer-chat provider request failed');

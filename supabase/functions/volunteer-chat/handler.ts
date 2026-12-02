@@ -12,6 +12,8 @@ export interface VolunteerChatInput {
   history: RagChatTurn[];
   message: string;
   messageLanguage: string | null;
+  /** The language the volunteer writes in. Set: the reply comes with a translation for a visitor who reads another one. */
+  replyLanguage: string | null;
 }
 
 export interface DemoVolunteerProfile {
@@ -25,6 +27,8 @@ export interface DemoVolunteerProfile {
 export interface RagChatReply {
   reply: string;
   language?: string;
+  /** `reply` in the visitor's language, when the volunteer writes in another one. */
+  translation?: { text: string; language: string };
 }
 
 const HELP_TYPES = new Set(['physical', 'directions', 'language', 'quiet', 'lost', 'other']);
@@ -83,6 +87,7 @@ export function parseVolunteerChatInput(value: unknown): VolunteerChatInput | nu
   const assistance = value.assistance;
   const message = value.message;
   const messageLanguage = value.message_language;
+  const replyLanguage = value.reply_language;
   const history = parseHistory(value.history);
   if (!isRecord(visitor) || !isRecord(venue) || !isRecord(assistance) || !history) return null;
   if (!text(visitor.name, 40) || !language(visitor.language)) return null;
@@ -94,6 +99,7 @@ export function parseVolunteerChatInput(value: unknown): VolunteerChatInput | nu
   if (!text(assistance.note, 500)) return null;
   if (!text(message, 1000, true)) return null;
   if (messageLanguage !== null && messageLanguage !== undefined && !language(messageLanguage)) return null;
+  if (replyLanguage !== null && replyLanguage !== undefined && !language(replyLanguage)) return null;
 
   return {
     volunteerId: value.volunteer_id,
@@ -103,6 +109,7 @@ export function parseVolunteerChatInput(value: unknown): VolunteerChatInput | nu
     history,
     message,
     messageLanguage: typeof messageLanguage === 'string' ? messageLanguage : null,
+    replyLanguage: typeof replyLanguage === 'string' ? replyLanguage : null,
   };
 }
 
@@ -169,6 +176,7 @@ export function createVolunteerChatHandler({
       return json(200, {
         reply,
         ...(result.language ? { language: result.language } : {}),
+        ...(result.translation ? { translation: result.translation } : {}),
       });
     } catch {
       log('volunteer-chat provider request failed');

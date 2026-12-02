@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { createMockBackend } from '../backend';
 import { createDemoBackend } from '../demo-backend';
 import type { RagChatInput } from '../rag-chat';
-import type { DemoVolunteerCandidate, HelpRequest } from '../types';
+import type { ChatMessage, DemoVolunteerCandidate, HelpRequest } from '../types';
 
 jest.mock('@react-native-async-storage/async-storage', () => jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 
@@ -98,6 +98,30 @@ describe('guest demo matching backend', () => {
       { text: 'Reply 1', lang: 'es' },
       { text: 'Reply 2', lang: 'es' },
     ]);
+  });
+
+  it('shows a translated reply, and keeps what the volunteer wrote as the history', async () => {
+    const inputs: RagChatInput[] = [];
+    const translation = { text: 'Voy en camino.', lang: 'es' };
+    const backend = createDemoBackend(createMockBackend(), {
+      delayMs: () => 0,
+      random: () => 0,
+      generateReply: async input => {
+        inputs.push(input);
+        return { text: 'On my way.', language: 'en', translation };
+      },
+    });
+    const pending = backend.findVolunteer(request, new AbortController().signal);
+    await jest.advanceTimersByTimeAsync(0);
+    await pending;
+    const replies: ChatMessage[] = [];
+    backend.onMessage(request.id, message => replies.push(message));
+
+    await backend.sendMessage(request.id, 'Hola', 'es');
+    await backend.sendMessage(request.id, 'Gracias', 'es');
+
+    expect(replies[0]).toMatchObject({ text: 'On my way.', lang: 'en', translation });
+    expect(inputs[1]?.history[1]).toEqual({ role: 'assistant', content: 'On my way.', language: 'en' });
   });
 
   it('withdraws a timed-out demo search locally, and passes any other request to the real service', async () => {

@@ -77,6 +77,8 @@ export interface ChatMessage {
   sentAt: number;
   /** Language the sender wrote in, when known (e.g. 'en'). Lets the reader skip translating their own language. */
   lang?: string;
+  /** A translation that came with the message (the guest demo's AI volunteer), shown without asking the translator. */
+  translation?: { text: string; lang: string };
   /** Yours, and the service refused it (e.g. offline): "Not sent · Tap to retry" shows under it. */
   failed?: boolean;
 }

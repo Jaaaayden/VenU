@@ -34,15 +34,23 @@ export function useReaderLanguage(): string {
  * Anything translated like a chat message: a message, or a visitor's request note or a facility
  * report, under an id of its own, e.g. { id: 'note:req-1', from: 'them', text: 'Hola, estoy en la puerta 5' }.
  */
-export type Translatable = Pick<ChatMessage, 'id' | 'from' | 'text' | 'lang'>;
+export type Translatable = Pick<ChatMessage, 'id' | 'from' | 'text' | 'lang' | 'translation'>;
 
-/** Messages that never need a request: yours, empty ones, ones already in the reader's language. */
+/** The translation that came with the message, if it's in the reader's language. */
+function suppliedFor(message: Translatable, reader: string): string | null {
+  return message.from === 'them' && message.translation?.lang === reader ? message.translation.text : null;
+}
+
+/** Messages that never need a request: yours, empty ones, ones already in the reader's language or sent with a translation into it. */
 export function needsTranslation(message: Translatable, reader: string): boolean {
+  if (suppliedFor(message, reader) !== null) return false;
   if (message.from === 'me' || !message.text.trim()) return false;
   return !message.lang || chatLanguage([message.lang]) !== reader;
 }
 
 export function viewOf(entry: Entry | undefined, message: Translatable, reader: string): MessageTranslation {
+  const supplied = suppliedFor(message, reader);
+  if (supplied !== null) return { kind: 'translated', text: supplied, source: message.lang ? baseLanguage(message.lang) : null, partial: false };
   if (!needsTranslation(message, reader)) return { kind: 'original' };
   if (!entry || entry.status === 'loading') return { kind: 'loading' };
   if (entry.status === 'error') return { kind: 'failed' };
